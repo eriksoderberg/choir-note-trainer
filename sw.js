@@ -1,4 +1,4 @@
-const V='choir-b9ab97a6',F=['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'],C='https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Unbounded:wght@600;800&display=swap',T='choir-type';
+const V='choir-9020d48f',F=['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'],C='https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Unbounded:wght@600;800&display=swap',T='choir-type';
 const type=async()=>{const c=await caches.open(T);if(await c.match(C))return;const r=await fetch(C),t=await r.clone().text(),u=[...t.matchAll(/\/\* latin \*\/[^}]*url\(([^)]+)\)/g)].map(m=>m[1]);await c.addAll([...new Set(u)]);await c.put(C,r)};
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>type().catch(()=>{})))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('choir-')&&x!==V&&x!=='choir-type').map(x=>caches.delete(x)))).then(()=>clients.claim())));
