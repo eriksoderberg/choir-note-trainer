@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-app="1"><head><meta charset="utf-8">
 <title>Choir</title>
-<meta name="claude:search" content="Ear training game for notes, intervals, chords, modes and chord progressions. It plays a sound and the player picks one of four answers, earning XP, stars and a daily streak, while a small choir of singing characters shows the notes on a piano keyboard. A writing room lets the player combine chords and melody into a loop and export MIDI. Bright sky blue with gold coins and stars. In English and Swedish. Similar to a language learning app, for music.">
+<meta name="claude:search" content="Ear training game for notes, intervals, chords, modes and chord progressions. It plays a sound and the player picks one of four answers, earning XP, stars and a daily streak, while a small choir of singing characters shows the notes on a piano keyboard. A story called Choir school explains chord names such as dim, sus and 9, and a shop sells hats, wigs, glasses, shoes and balloons for the singers. A writing room lets the player combine chords and melody into a loop and export MIDI. Bright sky blue with gold coins and stars. In English and Swedish.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
@@ -34,7 +34,7 @@ main{scroll-margin-top:90px;width:100%;max-width:760px;margin:0 auto;padding:10p
 .cf{animation:cf .9s ease-out forwards}@keyframes cf{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(320deg);opacity:0}}
 .hop .b{animation:hop .32s ease-out 3 alternate!important}@keyframes hop{to{transform:translateY(-16px)}}.pads .ok{animation:pop .35s}@keyframes pop{50%{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){.cf{display:none}}
-.cr{transition:transform .45s cubic-bezier(.3,1.6,.6,1)}.cr .m{opacity:0}.cr.sing .m{opacity:1}.cr.sing .sm{opacity:0}.ey{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}.cr:nth-of-type(2n) .ey{animation-delay:1.3s}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}.k{cursor:pointer}.stage{touch-action:manipulation}.cr.sing .b{animation:bob .4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-4px)}}
+.cr{transition:transform .45s cubic-bezier(.3,1.6,.6,1)}.cr .m{opacity:0}.cr.sing .m{opacity:1}.cr.sing .sm{opacity:0}.ey{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}.cr:nth-of-type(2n) .ey{animation-delay:1.3s}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}.k{cursor:pointer}.toy{transition:opacity .2s}.small .toy{opacity:0}.pads.three{grid-template-columns:1fr}.pads.three button{min-height:58px}#school{flex:1;display:flex;flex-direction:column;gap:12px;padding-bottom:20px}#school .txt{font-size:19px;line-height:1.45;font-weight:600}#sdots{flex:1;display:flex;justify-content:center;gap:6px}#sdots i{width:26px;height:8px;border-radius:4px;background:#1c8fbe}#sdots .y{background:var(--gold)}#buy:disabled{opacity:1;background:#8fdaf5}.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cats [aria-pressed=true]{background:var(--gold)}.nm{font:800 8.500px Unbounded,Figtree,sans-serif;fill:#0b2a3c;stroke:#fff;stroke-width:2.500px;paint-order:stroke;text-anchor:middle}.stage{touch-action:manipulation}.cr.sing .b{animation:bob .4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-4px)}}
 nav{position:fixed;inset:auto 0 0;background:var(--card);display:grid;grid-template-columns:repeat(4,1fr);padding:6px max(8px,calc(50vw - 372px)) calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:13px;padding:5px 2px}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}nav [aria-current=page]{background:var(--gold);color:var(--ink)}
 .bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;flex:1 1 120px}.bar i{display:block;height:100%;background:var(--blue);transition:width .4s}
@@ -76,9 +76,11 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
  <section class="card stack"><div class="row sp"><h2>Today</h2><span id="goalT" class="small"></span></div>
  <div class="bar"><i id="goalB"></i></div>
  <button class="go" id="cont" style="min-height:56px;font-size:18px"></button><button id="mix" style="background:var(--soft)">Mix: practise the tricky ones</button></section>
+ <section class="card stack" id="tale" style="gap:8px"></section>
  <div id="worlds" class="stack"></div>
 </main>
 <main id="meet" class="stack" hidden></main>
+<main id="school" hidden></main>
 <main id="round" hidden>
  <div class="row" style="flex-wrap:nowrap"><button id="quit" aria-label="Leave round">✕</button><div id="dots" role="img"></div><button id="lamp" class="small" style="padding:8px 10px;white-space:nowrap"></button><b id="combo" hidden></b></div>
  <div id="wrap"><div id="stage"></div><div id="cheer"></div></div><div id="say" aria-live="polite"></div><div class="pads" id="pads"></div>
@@ -99,6 +101,88 @@ let toastT;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clea
 const PWA=document.documentElement.dataset.app==='1';
 /* ---------- language: every text is written in English and shown through this table ---------- */
 const SV={
+ "Hair": "Hår",
+ "Glasses": "Glasögon",
+ "Shoes": "Skor",
+ "Balloons": "Ballonger",
+ "Nothing": "Inget",
+ "Afro": "Afro",
+ "Punk": "Punkfrilla",
+ "Bob": "Rosa page",
+ "Rock hair": "Rockhår",
+ "Rainbow wig": "Regnbågsperuk",
+ "Round glasses": "Runda glasögon",
+ "Sunglasses": "Solglasögon",
+ "Heart glasses": "Hjärtglasögon",
+ "Star glasses": "Stjärnglasögon",
+ "Ski goggles": "Skidglasögon",
+ "Sneakers": "Gympaskor",
+ "Rubber boots": "Gummistövlar",
+ "Disco boots": "Discostövlar",
+ "Roller skates": "Rullskridskor",
+ "Red balloon": "Röd ballong",
+ "Heart balloon": "Hjärtballong",
+ "Three balloons": "Tre ballonger",
+ "Note balloon": "Notballong",
+ "Trying on": "Provar",
+ "Buy": "Köp",
+ "Choir school": "Körskolan",
+ "Why is it called sus, dim or 9? Meet the choir.": "Varför heter det sus, dim eller 9? Träffa kören.",
+ "Meet the choir": "Träffa kören",
+ "Happy or sad": "Glad eller ledsen",
+ "Squeeze and stretch": "Krymp och sträck",
+ "Hanging Tess": "Hängande Tess",
+ "Siv joins": "Siv kommer",
+ "Nina upstairs": "Nina där uppe",
+ "Read any chord": "Läs alla ackord",
+ "Chapter done!": "Kapitlet klart!",
+ "Next chapter": "Nästa kapitel",
+ "Try again": "Försök igen",
+ "Story: why that name?": "Sagan: varför heter det så?",
+ "This is Rut. She is the root. The chord gets its first name from her. She stands on C, so it’s a C chord.": "Det här är Rut. Hon är grundtonen. Ackordet får sitt förnamn av henne. Hon står på C, så det är ett C-ackord.",
+ "Count up the scale from Rut: 1, 2, 3, 4, 5, 6, 7. Those numbers are the whole secret.": "Räkna uppåt i skalan från Rut: 1, 2, 3, 4, 5, 6, 7. De siffrorna är hela hemligheten.",
+ "Tess stands on 3. She is called the third.": "Tess står på 3. Hon kallas tersen.",
+ "Finn stands on 5. He is called the fifth. Three singers make a triad!": "Finn står på 5. Han kallas kvinten. Tre sångare blir en treklang!",
+ "Who stands on 3?": "Vem står på 3?",
+ "All smiles: this is C major. From Rut to Tess is 4 keys, counting black ones too.": "Alla ler: det här är C-dur. Från Rut till Tess är det 4 tangenter, även de svarta räknas.",
+ "Now Tess takes one step down, to ♭3. The whole choir turns sad. This is C minor.": "Nu tar Tess ett steg ner, till ♭3. Hela kören blir ledsen. Det här är C-moll.",
+ "We write it Cm. The little m means: Tess stepped down.": "Vi skriver Cm. Det lilla m:et betyder: Tess klev ner.",
+ "Who decides if a chord is happy or sad?": "Vem bestämmer om ett ackord är glatt eller ledset?",
+ "It’s a sad day. Tess is already low.": "Det är en ledsen dag. Tess står redan lågt.",
+ "Finn steps down too. Everyone is squeezed together! Diminished means “made smaller”: Cdim.": "Finn kliver också ner. Alla kläms ihop! Dim betyder förminskat: Cdim.",
+ "Back to happy C major. Finn feels brave…": "Tillbaka till glada C-dur. Finn känner sig modig…",
+ "…and steps up! Now it’s stretched. Augmented means “made bigger”: Caug.": "…och kliver upp! Nu är det utsträckt. Aug betyder överstigande, alltså större: Caug.",
+ "What does Finn do in a dim chord?": "Vad gör Finn i ett dim-ackord?",
+ "He steps down": "Han kliver ner",
+ "He steps up": "Han kliver upp",
+ "He goes home": "Han går hem",
+ "Happy C major again. But Tess is restless.": "Glada C-dur igen. Men Tess är rastlös.",
+ "She climbs to 4 and hangs there! Sus is short for suspended: hanging. Csus4.": "Hon klättrar till 4 och hänger där! Sus är kort för suspended: hängande. Csus4.",
+ "You can hear that she wants to come down. Ahh, home on 3.": "Du hör att hon vill ner. Ahh, hemma på 3.",
+ "She can hang on 2 as well: Csus2. No Tess on 3, so it’s neither happy nor sad.": "Hon kan hänga på 2 också: Csus2. Ingen Tess på 3, så det är varken glatt eller ledset.",
+ "Where does Tess hang in sus4?": "Var hänger Tess i sus4?",
+ "On 2": "På 2",
+ "On 3": "På 3",
+ "On 4": "På 4",
+ "Siv wants to sing too. She stands on 7, one key below Rut’s high note. Dreamy! That is Cmaj7.": "Siv vill också sjunga. Hon står på 7, en tangent under Ruts höga ton. Drömskt! Det är Cmaj7.",
+ "Siv takes one step down, to ♭7. Now it’s bluesy. That is plain C7.": "Siv tar ett steg ner, till ♭7. Nu blir det bluesigt. Det är vanliga C7.",
+ "Easy to remember: 7 = low Siv. maj7 = high Siv.": "Lätt att minnas: 7 = låg Siv. maj7 = hög Siv.",
+ "Sad Tess and low Siv together: Cm7. Smooth!": "Ledsen Tess och låg Siv ihop: Cm7. Mjukt!",
+ "Siv is low. What is the chord called?": "Siv står lågt. Vad heter ackordet?",
+ "The scale doesn’t stop at 7. On 8 it’s Rut again, one floor up. And 9? That is 2, upstairs!": "Skalan slutar inte på 7. På 8 är det Rut igen, en våning upp. Och 9? Det är 2, en våning upp!",
+ "The trick: take away 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.": "Tricket: dra bort 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.",
+ "Nina lives up on 9. In C9 the whole gang sings, low Siv too.": "Nina bor uppe på 9. I C9 sjunger hela gänget, låga Siv också.",
+ "In Cadd9, Siv stays home. Add means: just add Nina.": "I Cadd9 stannar Siv hemma. Add betyder: lägg bara till Nina.",
+ "11 is the same note as which number?": "11 är samma ton som vilken siffra?",
+ "Every name is a recipe. Read it from left to right. C: Rut stands on C.": "Varje namn är ett recept. Läs från vänster till höger. C: Rut står på C.",
+ "m: Tess steps down. Cm.": "m: Tess kliver ner. Cm.",
+ "7: low Siv joins. Cm7.": "7: låga Siv kommer. Cm7.",
+ "♭5: Finn steps down. Cm7♭5. Scary name, easy recipe!": "♭5: Finn kliver ner. Cm7♭5. Läskigt namn, lätt recept!",
+ "One more: Cdim7. Everyone squeezes, and Siv takes one extra step down.": "En till: Cdim7. Alla kläms ihop, och Siv tar ett extra steg ner.",
+ "Fm7: who has stepped down?": "Fm7: vem har klivit ner?",
+ "Tess and Siv": "Tess och Siv",
+ "Only Finn": "Bara Finn",
+ "Only Rut": "Bara Rut",
  "Minor 2nd": "Liten sekund",
  "Major 2nd": "Stor sekund",
  "Minor 3rd": "Liten ters",
@@ -495,7 +579,7 @@ const SV={
  "Use": "Använd"
  };
 const low={root:'grundtonen',second:'sekunden',third:'tersen',fourth:'kvarten',fifth:'kvinten',sixth:'sexten',seventh:'septiman',octave:'oktaven','minor third':'lilla tersen','minor sixth':'lilla sexten','minor seventh':'lilla septiman'},ky=q=>q==='major'?'dur':'moll',lc=x=>x[0].toLowerCase()+x.slice(1),
-RX=[[/^(Next|Start): (.+?), (.+)$/,(a,b,c)=>(a==='Next'?'Nästa: ':'Börja: ')+tr(b)+', '+lc(tr(c))],
+RX=[[/^Buy for (\d+)$/,a=>'Köp för '+a],[/^Trying on: (.+)$/,a=>'Provar: '+lc(tr(a))],[/^Chapter (\d+)$/,a=>'Kapitel '+a],[/^(\d+), (.+)$/,(a,b)=>a+', '+tr(b)],[/^(Next|Start): (.+?), (.+)$/,(a,b,c)=>(a==='Next'?'Nästa: ':'Börja: ')+tr(b)+', '+lc(tr(c))],
 [/^(\d+) of (\d+) answers(, done)?$/,(a,b,c)=>a+' av '+b+' svar'+(c?', klart':'')],
 [/^(\S+) is the (.+) of (\S+) (major|minor)$/,(a,b,c,d)=>a+' är '+(low[b]||b)+' i '+c+'-'+ky(d)],
 [/^Listen: (\S+) (major|minor) scale$/,(a,b)=>'Lyssna: '+a+'-'+ky(b)+'skala'],[/^Listen: (\S+) (major|minor)$/,(a,b)=>'Lyssna: '+a+'-'+ky(b)],
@@ -637,18 +721,42 @@ const SCENES={day:['Sunny hills',0,'#b4e9fc','<circle cx="318" cy="38" r="22" fi
 beach:['Beach',150,'#ffd9a0','<circle cx="180" cy="92" r="40" fill="#ff8f4a"/><rect y="94" width="360" height="40" fill="#37a9d8"/><path d="M130 102h100M145 110h70M158 118h44" stroke="#ffd9a0" stroke-width="3" stroke-linecap="round"/><path d="M0 126q180-18 360 4v28H0Z" fill="#f7dc9b"/><path d="M322 132q-8-34 4-66" fill="none" stroke="#8a5a2e" stroke-width="7" stroke-linecap="round"/><path d="M326 66q-34-18-48 10 26-12 48-10ZM326 66q-12-32-42-26 26 8 42 26ZM326 66q18-28 40-12-24 0-40 12ZM326 66q28-4 34 22-14-18-34-22Z" fill="#35a85a"/>'],
 snow:['Snow day',250,'#a9d4f5',cloud+hills('#e3f3ff','#ffffff')+[40,70,300,330].map((v,i)=>`<path d="M${v} ${72+i%2*8}l14 28h-7l10 20h-34l10-20h-7Z" fill="#2f8f72"/>`).join('')+dotsAt(PTS,2.5)],
 night:['Starry night',400,'#26408f',dotsAt(PTS,1.6)+'<path d="M310 18a24 24 0 1 0 20 38 20 20 0 0 1-20-38Z" fill="#ffe48a"/>'+hills('#2f6fae','#2a9d8a')]};
-const wallet=()=>Math.max(0,st.xp-Object.keys(st.own).reduce((a,k)=>a+((HATS[k]||SCENES[k]||[0,0])[1]),0));
+const HAIR={"": ["Nothing", 0, "", ""],
+"bob": ["Bob", 90, "<path d='M-12.500-20a12.500 13 0 0 1 25 0q-1.500-4.500-3-6-9 2-19 0-1.500 1.500-3 6Z' fill='#ff6fb5'/>", "<path d='M-15-11V-21a15 14.500 0 0 1 30 0V-11q0 2-2 2H-13q-2 0-2-2Z' fill='#ff6fb5'/>"],
+"afro": ["Afro", 150, "<path d='M-12.500-20a12.500 13 0 0 1 25 0q-2-5-12.500-5.500T-12.500-20Z' fill='#4a2a1a'/>", "<circle cx='0' cy='-29' r='16.500' fill='#4a2a1a'/><circle cx='-13' cy='-22' r='7' fill='#4a2a1a'/><circle cx='13' cy='-22' r='7' fill='#4a2a1a'/>"],
+"punk": ["Punk", 180, "<path d='M-6-30.500L-8-41-3-36-1-46 2-36.500 8-42 6-30.500Q0-33.500-6-30.500Z' fill='#3ddc6f' stroke='#1a9a48' stroke-width='.8' stroke-linejoin='round'/>", ""],
+"rock": ["Rock hair", 220, "<path d='M-12.500-20a12.500 13 0 0 1 25 0q-3-6-9-7.500-3 4.500-16 7.500Z' fill='#ffd45a'/>", "<path d='M-16-3V-21a16 15 0 0 1 32 0V-3q-4 2-6-1H-10q-2 3-6 1Z' fill='#f2b92e'/>"],
+"bow": ["Rainbow wig", 350, "<circle cx='-7' cy='-30' r='4.500' fill='#ffb11f'/><circle cx='0' cy='-32.500' r='4.800' fill='#5fe08f'/><circle cx='7' cy='-30' r='4.500' fill='#3f8cff'/>", "<circle cx='-13' cy='-21' r='6.500' fill='#ff4f6d'/><circle cx='-12' cy='-30' r='6.500' fill='#ff8a1f'/><circle cx='-5' cy='-37' r='6.500' fill='#ffd84a'/><circle cx='5' cy='-37' r='6.500' fill='#35c46f'/><circle cx='12' cy='-30' r='6.500' fill='#3f6cff'/><circle cx='13' cy='-21' r='6.500' fill='#9b5cf6'/>"]};
+const FACE={"": ["Nothing", 0, ""],
+"round": ["Round glasses", 70, "<circle cx='-4.800' cy='-21' r='4.600' fill='#fff' fill-opacity='.18' stroke='#0b2a3c' stroke-width='1.300'/><circle cx='4.800' cy='-21' r='4.600' fill='#fff' fill-opacity='.18' stroke='#0b2a3c' stroke-width='1.300'/><path d='M-9.300-21.500l-2.700-1M9.300-21.500l2.700-1' stroke='#0b2a3c' stroke-width='1.300'/>"],
+"sun": ["Sunglasses", 110, "<path d='M-12-23.500H12' stroke='#0b2a3c' stroke-width='1.600'/><path d='M-10-24.500h9.300v3a4.600 4.600 0 0 1-9.300 0ZM.7-24.500H10v3a4.600 4.600 0 0 1-9.300 0Z' fill='#0b2a3c'/><path d='M-8.500-22l2-1.500M2.200-22l2-1.500' stroke='#fff' stroke-width='1' stroke-linecap='round' opacity='.8'/>"],
+"heart": ["Heart glasses", 160, "<g transform='translate(-4.700 -21)'><path d='M0 4.500C-7-.5-5-5.500-2-5q1.500.3 2 2 .5-1.700 2-2C5-5.500 7-.5 0 4.500Z' fill='#ff4f6d' stroke='#b3122f' stroke-width='1'/></g><g transform='translate(4.700 -21)'><path d='M0 4.500C-7-.5-5-5.500-2-5q1.500.3 2 2 .5-1.700 2-2C5-5.500 7-.5 0 4.500Z' fill='#ff4f6d' stroke='#b3122f' stroke-width='1'/></g><path d='M-1-21.500h2' stroke='#b3122f' stroke-width='1.500'/>"],
+"star": ["Star glasses", 200, "<g transform='translate(-4.700 -21)'><path d='M0-6l1.700 3.700 4 .5-3 2.700.8 4L0 2.900-3.500 4.900l.8-4-3-2.700 4-.5Z' fill='#ffc61f' stroke='#d97a00' stroke-width='1'/></g><g transform='translate(4.700 -21)'><path d='M0-6l1.700 3.700 4 .5-3 2.700.8 4L0 2.900-3.500 4.900l.8-4-3-2.700 4-.5Z' fill='#ffc61f' stroke='#d97a00' stroke-width='1'/></g><path d='M-1-21.500h2' stroke='#d97a00' stroke-width='1.500'/>"],
+"ski": ["Ski goggles", 260, "<path d='M-12.300-23.500h24.600v4.500h-24.600Z' fill='#0b2a3c'/><rect x='-10.500' y='-26.500' width='21' height='10.500' rx='5' fill='#ff8a1f' stroke='#fff' stroke-width='1.600'/><path d='M-7-19.500l4-5M-3.500-19l4-5' stroke='#fff' stroke-width='1.300' stroke-linecap='round' opacity='.75'/>"]};
+const SHOES={"": ["Nothing", 0, ""],
+"sneak": ["Sneakers", 80, "<g transform='translate(-6 0)'><path d='M-4-5.500h4q1 2.500 5 3.500v1.500h-9Z' fill='#ff4f6d'/><rect x='-4.300' y='-1.200' width='9.600' height='1.800' rx='.9' fill='#fff'/><path d='M0-4.200l1.500-.8M1.200-3l1.500-.9' stroke='#fff' stroke-width='.8'/></g><g transform='translate(5 0)'><path d='M-4-5.500h4q1 2.500 5 3.500v1.500h-9Z' fill='#ff4f6d'/><rect x='-4.300' y='-1.200' width='9.600' height='1.800' rx='.9' fill='#fff'/><path d='M0-4.200l1.500-.8M1.200-3l1.500-.9' stroke='#fff' stroke-width='.8'/></g>"],
+"boots": ["Rubber boots", 120, "<g transform='translate(-6 0)'><path d='M-3.700-8h6.200v4q3 .8 3 4h-9.200Z' fill='#ffc61f'/><rect x='-4.200' y='-9' width='7.200' height='2' rx='1' fill='#d97a00'/></g><g transform='translate(5 0)'><path d='M-3.700-8h6.200v4q3 .8 3 4h-9.200Z' fill='#ffc61f'/><rect x='-4.200' y='-9' width='7.200' height='2' rx='1' fill='#d97a00'/></g>"],
+"disco": ["Disco boots", 240, "<g transform='translate(-6 0)'><path d='M-3.700-9h6v4.500q3 .8 3 2.500h-9Z' fill='#9b5cf6'/><rect x='-3.900' y='-2' width='9.400' height='2.400' rx='.6' fill='#ffd84a'/><circle cx='-1' cy='-6' r='.9' fill='#fff'/><circle cx='1.500' cy='-3.500' r='.8' fill='#fff'/></g><g transform='translate(5 0)'><path d='M-3.700-9h6v4.500q3 .8 3 2.500h-9Z' fill='#9b5cf6'/><rect x='-3.900' y='-2' width='9.400' height='2.400' rx='.6' fill='#ffd84a'/><circle cx='-1' cy='-6' r='.9' fill='#fff'/><circle cx='1.500' cy='-3.500' r='.8' fill='#fff'/></g>"],
+"skate": ["Roller skates", 300, "<g transform='translate(-6 0)'><path d='M-3.700-8.500h6v3.500q3 .5 3 2.700h-9Z' fill='#fff' stroke='#0b2a3c' stroke-width='.7'/><path d='M-3.700-6h6' stroke='#ff4f6d' stroke-width='1.300'/><circle cx='-2' cy='-.6' r='1.700' fill='#ff4f6d'/><circle cx='3.500' cy='-.6' r='1.700' fill='#ff4f6d'/></g><g transform='translate(5 0)'><path d='M-3.700-8.500h6v3.500q3 .5 3 2.700h-9Z' fill='#fff' stroke='#0b2a3c' stroke-width='.7'/><path d='M-3.700-6h6' stroke='#ff4f6d' stroke-width='1.300'/><circle cx='-2' cy='-.6' r='1.700' fill='#ff4f6d'/><circle cx='3.500' cy='-.6' r='1.700' fill='#ff4f6d'/></g>"]};
+const TOYS={"": ["Nothing", 0, ""],
+"balloon": ["Red balloon", 50, "<path d='M12-9Q14-24 17 -40' fill='none' stroke='#0b2a3c' stroke-width='.7'/><path d='M17 -40.5l-1.600 2.600h3.200Z' fill='#ff4f6d'/><ellipse cx='17' cy='-47' rx='6' ry='7' fill='#ff4f6d'/><ellipse cx='15' cy='-49.5' rx='1.300' ry='2.200' fill='#fff' opacity='.7'/>"],
+"hballoon": ["Heart balloon", 130, "<path d='M12-9Q14-24 17-41' fill='none' stroke='#0b2a3c' stroke-width='.7'/><path transform='translate(17 -48) scale(1.450)' d='M0 4.500C-7-.5-5-5.500-2-5q1.500.3 2 2 .5-1.700 2-2C5-5.500 7-.5 0 4.500Z' fill='#ff5fa8'/><ellipse cx='13.500' cy='-51' rx='1.200' ry='1.800' fill='#fff' opacity='.7'/>"],
+"three": ["Three balloons", 210, "<path d='M12-9Q8-24 11 -38' fill='none' stroke='#0b2a3c' stroke-width='.7'/><path d='M11 -38.5l-1.600 2.600h3.200Z' fill='#ffc61f'/><ellipse cx='11' cy='-45' rx='6' ry='7' fill='#ffc61f'/><ellipse cx='9' cy='-47.5' rx='1.300' ry='2.200' fill='#fff' opacity='.7'/><path d='M12-9Q19-24 22 -36' fill='none' stroke='#0b2a3c' stroke-width='.7'/><path d='M22 -36.5l-1.600 2.600h3.200Z' fill='#3f8cff'/><ellipse cx='22' cy='-43' rx='6' ry='7' fill='#3f8cff'/><ellipse cx='20' cy='-45.5' rx='1.300' ry='2.200' fill='#fff' opacity='.7'/><path d='M12-9Q14-24 17 -45' fill='none' stroke='#0b2a3c' stroke-width='.7'/><path d='M17 -45.5l-1.600 2.600h3.200Z' fill='#ff4f6d'/><ellipse cx='17' cy='-52' rx='6' ry='7' fill='#ff4f6d'/><ellipse cx='15' cy='-54.5' rx='1.300' ry='2.200' fill='#fff' opacity='.7'/>"],
+"nballoon": ["Note balloon", 280, "<path d='M12-9Q14-24 17-40' fill='none' stroke='#0b2a3c' stroke-width='.7'/><circle cx='17' cy='-48' r='8' fill='#ffc61f' stroke='#d97a00' stroke-width='1'/><path d='M15.500-45v-7l5-1.200v7' fill='none' stroke='#0b2a3c' stroke-width='1.200'/><circle cx='14.300' cy='-45' r='1.500' fill='#0b2a3c'/><circle cx='19.300' cy='-46.200' r='1.500' fill='#0b2a3c'/>"]};
+const SLOTS={hat:['Hats',HATS],hair:['Hair',HAIR],face:['Glasses',FACE],shoes:['Shoes',SHOES],toy:['Balloons',TOYS],scene:['Stages',SCENES]},GOODS=Object.assign({},...Object.values(SLOTS).map(x=>x[1]));
+let trying={};const look=()=>({...st,...trying});
+const wallet=()=>Math.max(0,st.xp-Object.keys(st.own).reduce((a,k)=>a+((GOODS[k]||[0,0])[1]),0));
 
 /* ---------- saved progress ---------- */
-const KEY='choir-v1',blank=()=>({ep:0,xp:0,stars:{},items:{},conf:{},days:{},streak:0,last:'',best:0,freeze:1,briefs:{},songs:[],cur:'',free:false,inst:'keys',lights:{},lang:'',own:{},hat:'',scene:'day',t:0});
+const KEY='choir-v1',blank=()=>({ep:0,xp:0,stars:{},items:{},conf:{},days:{},streak:0,last:'',best:0,freeze:1,briefs:{},songs:[],cur:'',free:false,inst:'keys',lights:{},lang:'',own:{},hat:'',hair:'',face:'',shoes:'',toy:'',school:{},scene:'day',t:0});
 const num=x=>Number.isFinite(+x)?+x:0,day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const FL={tri:['Triad',[0,2,4]],sev:['7th',[0,2,4,6],'c3'],sus2:['Sus2',[0,1,4],'c2'],sus4:['Sus4',[0,3,4],'c2'],add9:['Add9',[0,2,4,8],'c4'],nin:['9th',[0,2,4,6,8],'c4']};
 const MD={ion:0,aeo:0,dor:'m1',mix:'m1',lyd:'m2',phr:'m2',loc:'m3',har:'m4'};
 const INST={keys:['Electric keys',1],organ:['Organ',1],strings:['Strings',3],pluck:['Pluck synth',5],glass:['Glass',7]};
 const cleanSong=s=>({id:String(s.id),name:String(s.name||'Untitled').slice(0,40),root:mod(num(s.root)|0,12),mode:s.mode in MD?s.mode:'ion',bpm:Math.min(180,Math.max(50,num(s.bpm)||96)),feel:['held','pulse','arp'].includes(s.feel)?s.feel:'held',beat:!!s.beat,del:!!s.del,t:num(s.t),bars:(s.bars||[]).slice(0,8).map(b=>({c:mod(num(b.c)|0,7),q:b.q in FL?b.q:'tri',m:Array.from({length:8},(_,i)=>{const v=b.m?.[i];return v==null?null:mod(num(v)|0,8)})}))});
-const clean=o=>{const s={...blank(),...(o||{})};['ep','xp','streak','best','freeze','t'].forEach(k=>s[k]=num(s[k]));s.last=String(s.last);if(!['sv','en'].includes(s.lang))s.lang='';if(!(s.hat in HATS))s.hat='';if(!(s.scene in SCENES))s.scene='day';if(!(s.inst in INST))s.inst='keys';s.songs=(s.songs||[]).map(cleanSong).filter(x=>x.bars.length||x.del);return s};
+const clean=o=>{const s={...blank(),...(o||{})};['ep','xp','streak','best','freeze','t'].forEach(k=>s[k]=num(s[k]));s.last=String(s.last);if(!['sv','en'].includes(s.lang))s.lang='';for(const k in SLOTS)if(!(s[k] in SLOTS[k][1]))s[k]=k==='scene'?'day':'';if(!(s.inst in INST))s.inst='keys';s.songs=(s.songs||[]).map(cleanSong).filter(x=>x.bars.length||x.del);return s};
 const merge=(a,b)=>{a=clean(a);b=clean(b);if(a.ep!==b.ep)return a.ep>b.ep?a:b;const n=a.t>=b.t?a:b,o=n===a?b:a,r=clean(JSON.parse(JSON.stringify(n)));
- r.xp=Math.max(a.xp,b.xp);r.best=Math.max(a.best,b.best);for(const k of['stars','conf','days','briefs','own'])for(const i in o[k])r[k][i]=Math.max(num(r[k][i]),num(o[k][i]));
+ r.xp=Math.max(a.xp,b.xp);r.best=Math.max(a.best,b.best);for(const k of['stars','conf','days','briefs','own','school'])for(const i in o[k])r[k][i]=Math.max(num(r[k][i]),num(o[k][i]));
  for(const i in o.items)if(!r.items[i]||num(o.items[i].n)>num(r.items[i].n))r.items[i]=o.items[i];
  if(o.last>r.last){r.last=o.last;r.streak=o.streak}else if(o.last===r.last)r.streak=Math.max(a.streak,b.streak);
  for(const s of o.songs){const j=r.songs.findIndex(x=>x.id===s.id);if(j<0)r.songs.push(s);else if(s.t>r.songs[j].t)r.songs[j]=s}return r};
@@ -694,11 +802,11 @@ const CC=['#ff7059','#ffd23f','#5b7cff','#ff8fc4','#8b5cf6','#fff','#ff9f1c','#f
 const WK=[0,.5,1,1.5,2,3,3.5,4,4.5,5,5.5,6],blk=x=>[1,3,6,8,10].includes(mod(x,12));
 let choir=null;
 const kx=(x,s)=>{const o=Math.floor((x-s)/12);return(o*7+WK[mod(x,12)])*24+12};
-function critter(i,c=CC[i%8],hat=st.hat){return`<g class="cr" data-i="${i}"><g class="b"><ellipse cx="-5" cy="-1.500" rx="4.500" ry="2.500" fill="#0b2a3c"/><ellipse cx="5" cy="-1.500" rx="4.500" ry="2.500" fill="#0b2a3c"/><path d="M-12-7V-20a12 12.500 0 0 1 24 0V-7a5 5 0 0 1-5 5H-7a-5 5 0 0 1-5-5Z" fill="${c}"/><path d="M6-30.800A12 12.500 0 0 1 12-20V-7a5 5 0 0 1-5 5H3q5-4 5-14 0-9-2-14.800Z" fill="#0b2a3c" opacity=".14"/><g class="ey"><circle cx="-4.500" cy="-21" r="3.600" fill="#fff"/><circle cx="4.500" cy="-21" r="3.600" fill="#fff"/><circle cx="-4" cy="-20.700" r="2.100" fill="#0b2a3c"/><circle cx="4" cy="-20.700" r="2.100" fill="#0b2a3c"/><circle cx="-3.300" cy="-21.500" r=".7" fill="#fff"/><circle cx="4.700" cy="-21.500" r=".7" fill="#fff"/></g><circle cx="-8.500" cy="-15" r="1.900" fill="#ff4f6d" opacity=".45"/><circle cx="8.500" cy="-15" r="1.900" fill="#ff4f6d" opacity=".45"/><path class="sm" d="M-4-14q4 4.500 8 0" fill="none" stroke="#0b2a3c" stroke-width="1.700" stroke-linecap="round"/><g class="m"><ellipse cx="0" cy="-11.500" rx="3.800" ry="4.300" fill="#7a1233"/><ellipse cx="0" cy="-9" rx="2.300" ry="1.500" fill="#ff7d8d"/></g>${HATS[hat]?.[2]||''}</g></g>`}
+function critter(i,c=CC[i%8],w=look()){return`<g class="cr" data-i="${i}"><g class="b"><g class="toy">${TOYS[w.toy]?.[2]||''}</g>${HAIR[w.hair]?.[3]||''}${SHOES[w.shoes]?.[2]||'<ellipse cx="-5" cy="-1.500" rx="4.500" ry="2.500" fill="#0b2a3c"/><ellipse cx="5" cy="-1.500" rx="4.500" ry="2.500" fill="#0b2a3c"/>'}<path d="M-12-7V-20a12 12.500 0 0 1 24 0V-7a5 5 0 0 1-5 5H-7a-5 5 0 0 1-5-5Z" fill="${c}"/><path d="M6-30.800A12 12.500 0 0 1 12-20V-7a5 5 0 0 1-5 5H3q5-4 5-14 0-9-2-14.800Z" fill="#0b2a3c" opacity=".14"/><g class="ey"><circle cx="-4.500" cy="-21" r="3.600" fill="#fff"/><circle cx="4.500" cy="-21" r="3.600" fill="#fff"/><circle cx="-4" cy="-20.700" r="2.100" fill="#0b2a3c"/><circle cx="4" cy="-20.700" r="2.100" fill="#0b2a3c"/><circle cx="-3.300" cy="-21.500" r=".7" fill="#fff"/><circle cx="4.700" cy="-21.500" r=".7" fill="#fff"/></g><circle cx="-8.500" cy="-15" r="1.900" fill="#ff4f6d" opacity=".45"/><circle cx="8.500" cy="-15" r="1.900" fill="#ff4f6d" opacity=".45"/><path class="sm" d="M-4-14q4 4.500 8 0" fill="none" stroke="#0b2a3c" stroke-width="1.700" stroke-linecap="round"/><g class="m"><ellipse cx="0" cy="-11.500" rx="3.800" ry="4.300" fill="#7a1233"/><ellipse cx="0" cy="-9" rx="2.300" ry="1.500" fill="#ff7d8d"/></g>${HAIR[w.hair]?.[2]||''}${FACE[w.face]?.[2]||''}${HATS[w.hat]?.[2]||''}</g></g>`}
 function drawChoir(el,start,hi={},n=3){let w='',b='';for(let i=0;i<=24;i++){const x=start+i,X=kx(x,start),h=x in hi;if(!blk(x))w+=`<rect class="k" data-m="${x}" x="${X-11.5}" y="150" width="23" height="62" rx="4" fill="${h?'#ffd84a':'#ffffff'}" stroke="#5b7a8a" stroke-width="1"/>${h&&hi[x]?`<text x="${X}" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#0b2a3c">${hi[x]}</text>`:''}`;else b+=`<rect class="k" data-m="${x}" x="${X-8}" y="150" width="16" height="36" rx="3" fill="${h?'#ffd84a':'#0b2a3c'}" stroke="#0b2a3c" stroke-width="1.500"/>${h&&hi[x]?`<text x="${X}" y="180" text-anchor="middle" font-size="${hi[x].length>2?9:11}" font-weight="800" fill="#0b2a3c">${hi[x]}</text>`:''}`}
- el.innerHTML=`<svg class="stage" style="background:${SCENES[st.scene][2]}" viewBox="0 0 360 212" role="img" aria-label="Choir on a piano keyboard${Object.values(hi).filter(Boolean).length?', showing '+Object.values(hi).join(', '):''}">${SCENES[st.scene][3]}${Array.from({length:8},(_,i)=>critter(i)).join('')}${w}${b}</svg>`;
+ el.innerHTML=`<svg class="stage" style="background:${SCENES[look().scene][2]}" viewBox="0 0 360 212" role="img" aria-label="Choir on a piano keyboard${Object.values(hi).filter(Boolean).length?', showing '+Object.values(hi).join(', '):''}">${SCENES[look().scene][3]}${Array.from({length:8},(_,i)=>critter(i)).join('')}${w}${b}</svg>`;
  choir={el,start,n,reveal:false};seat(null)}
-function seat(notes){if(!choir)return;const g=choir.el.querySelectorAll('.cr');g.forEach((c,i)=>{let x,y=150,s=1,sh;if(notes){sh=i<notes.length;const k=notes[i];x=sh?kx(k,choir.start):180;y=sh&&blk(k)?122:150}else{sh=i<choir.n;s=2.1;x=180+(i-(choir.n-1)/2)*78;y=148}
+function seat(notes){if(!choir)return;const g=choir.el.querySelectorAll('.cr');choir.el.querySelector('svg').classList.toggle('small',!!notes);g.forEach((c,i)=>{let x,y=150,s=1,sh;if(notes){const k=notes[i];sh=i<notes.length&&k!=null;x=sh?kx(k,choir.start):180;y=sh&&blk(k)?122:150}else{sh=i<choir.n;s=2.1;x=180+(i-(choir.n-1)/2)*78;y=148}
  c.style.opacity=sh?1:0;c.style.transform=`translate(${x}px,${y}px) scale(${s})`})}
 const fit=n=>n.map(x=>{while(x<choir.start)x+=12;while(x>choir.start+24)x-=12;return x});
 function light(notes){if(!choir)return;const f=fit(notes);choir.el.querySelectorAll('.k').forEach(k=>k.classList.toggle('lit',f.includes(+k.dataset.m)))}
@@ -745,13 +853,14 @@ const rec=id=>st.items[id]||{n:0,ok:0,e:.3};
 const weak=(pool,last)=>{const a=pool.filter(x=>x!==last).map(x=>[x,(1.15-num(rec(x).e))**1.5]);let r=Math.random()*a.reduce((s,x)=>s+x[1],0);for(const[x,w]of a)if((r-=w)<=0)return x;return a[0][0]};
 
 /* ---------- views ---------- */
-const views=['home','meet','round','done','write','shop','me'];let view='home',R=null;
-function show(v){stopLoop();hush();view=v;views.forEach(x=>$(x).hidden=x!==v);$('nav').hidden=v==='round';$('hud').hidden=v==='write';hud();document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v||(b.dataset.v==='home'&&['meet','done'].includes(v))?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);if(PWA&&['meet','round','done'].includes(v)&&!history.state?.sub)history.pushState({sub:1},'');({home,write,shop,me})[v]?.()}
+const views=['home','school','meet','round','done','write','shop','me'];let view='home',R=null;
+function show(v){stopLoop();hush();view=v;views.forEach(x=>$(x).hidden=x!==v);trying={};$('nav').hidden=v==='round'||v==='school';$('hud').hidden=v==='write';hud();document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v||(b.dataset.v==='home'&&['meet','done'].includes(v))?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);if(PWA&&['meet','round','done','school'].includes(v)&&!history.state?.sub)history.pushState({sub:1},'');({home,write,shop,me})[v]?.()}
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const seen=()=>Object.values(LV).filter(l=>st.stars[l.id]!==undefined);
 function home(){const td=num(st.days[day()]);$('goalT').textContent=Math.min(td,GOAL)+' of '+GOAL+' answers'+(td>=GOAL?', done':'');$('goalB').style.width=Math.min(100,td/GOAL*100)+'%';
  const nl=nextLv();$('cont').textContent=nl?(seen().length?'Next: ':'Start: ')+nl.w+', '+nl.n:'Play a mix';$('mix').hidden=!seen().length||!nl;
  drawChoir($('homeStage'),60);
+ $('tale').innerHTML=schoolCard();
  $('worlds').innerHTML=W.map(([w,d,ls])=>`<section class="card stack" style="gap:8px"><div><h2>${w}</h2><p class="small">${d}</p></div><div class="lv">${ls.map(([id],i)=>{const l=LV[id],o=open(l),k=num(st.stars[id]);return`<button data-l="${id}" class="${!o?'lock':l===nl?'nx':k?'got':''}" aria-label="${l.n}, ${o?k+' of 3 stars':'locked'}"><span class="nd">${o?i+1:'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.600"/></svg>'}</span><span class="st">${o?[1,2,3].map(j=>STAR(j<=k,1)).join(''):''}</span><span>${l.n}</span></button>`}).join('')}</div></section>`).join('')}
 const PATH=['n1','c1','n2','k1','i1','r1','k3','c2','n3','i2','r2','m1','k2','c3','r3','n4','m2','r4','k4','i3','c4','r5','m3','k5','m4'],nextLv=()=>PATH.map(i=>LV[i]).find(l=>open(l)&&!num(st.stars[l.id]));
 $('cont').onclick=()=>{const l=nextLv();l?meet(l):$('mix').onclick()};
@@ -759,8 +868,9 @@ $('hud').onclick=e=>{if(e.target.closest('button')&&view!=='round')location.hash
 document.addEventListener('pointerdown',e=>{const k=e.target.closest?.('.k');if(!k)return;audio();tone(+k.dataset.m,ac.currentTime+.01,.5,.32,st.inst,out);k.classList.add('lit');setTimeout(()=>k.classList.remove('lit'),350)});
 $('worlds').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=LV[b.dataset.l];open(l)?meet(l):toast('First get a star in “'+LV[l.prev].n+'”')};
 $('mix').onclick=()=>{const s=seen();if(!s.length)return meet(LV.n1);const c=[];s.forEach(l=>l.pool.forEach(x=>c.push([l,x,num(rec(x).e)+Math.random()*.35])));c.sort((a,b)=>a[2]-b[2]);const u=new Set(),qs=[];for(const[l,x]of c)if(!u.has(x)&&qs.length<10){u.add(x);qs.push([l,x])}while(qs.length<10){const[l,x]=pick(c);qs.push([l,x])}begin(null,shuf(qs))};
-function meet(l){show('meet');$('meet').innerHTML=`<div class="row"><button data-b>Back</button></div><h1 style="font-size:28px">${l.n}</h1><div id="mst"></div><p>${{deg:'You hear a scale, then one note. Name its place in the scale.',num:'You hear a key, then one chord. Name it.',prog:'Example in C: 2-5-1 is Dm, G, C.',int:'Two notes. How far apart?',chord:'One chord. Name its type.',mode:'One scale. Name it.',key:'Name the lit key.',spell:'Name the lit chord.',diat:'Name the chord.'}[l.t]}</p><button class="go" data-s>Start</button><div class="meet">${l.pool.map(x=>`<button data-x="${x}"><b>${I[x].n}</b><span>${I[x].feel}</span></button>`).join('')}</div>`;
- drawChoir($('mst'),60);$('meet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('b'in b.dataset)show('home');else if('s'in b.dataset)begin(l);else{const x=b.dataset.x,it=I[x];let ev,hi={};
+const STORY={n1:0,c1:2,c2:3,c3:4,c4:5,k3:1,k4:6};
+function meet(l){show('meet');$('meet').innerHTML=`<div class="row"><button data-b>Back</button></div><h1 style="font-size:28px">${l.n}</h1><div id="mst"></div>${l.id in STORY?'<button data-story>Story: why that name?</button>':''}<p>${{deg:'You hear a scale, then one note. Name its place in the scale.',num:'You hear a key, then one chord. Name it.',prog:'Example in C: 2-5-1 is Dm, G, C.',int:'Two notes. How far apart?',chord:'One chord. Name its type.',mode:'One scale. Name it.',key:'Name the lit key.',spell:'Name the lit chord.',diat:'Name the chord.'}[l.t]}</p><button class="go" data-s>Start</button><div class="meet">${l.pool.map(x=>`<button data-x="${x}"><b>${I[x].n}</b><span>${I[x].feel}</span></button>`).join('')}</div>`;
+ drawChoir($('mst'),60);$('meet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('b'in b.dataset)show('home');else if('story'in b.dataset)school(STORY[l.id]);else if('s'in b.dataset)begin(l);else{const x=b.dataset.x,it=I[x];let ev,hi={};
   if(it.t==='key'){const n=60+num(x.slice(1));hi[n]=it.n.slice(0,2);ev=[{t:0,d:1.2,n:[n]}]}
   else if(it.t==='spell'){I[it.q].iv.forEach((s,i)=>hi[60+s]=spell('C',I[it.q].dg[i],s));ev=[{t:0,d:1.8,n:I[it.q].iv.map(s=>60+s)}]}
   else if(it.t==='diat'){const n=vo(MAJ[it.g],Q[GQ[it.g]]);n.forEach(k=>hi[k]=KEYN[k%12]);ev=[{t:0,d:1.8,n}]}
@@ -881,9 +991,53 @@ let dl=PWA?{save:async({filename,data})=>{const a=document.createElement('a');a.
 async function exportMidi(){const n=song.name.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'Song';try{await dl.save(PWA?{filename:n+'.mid',data:new Blob([midi(song)],{type:'audio/midi'})}:{filename:n+' MIDI.zip',data:new Blob([zip(n+'.mid',midi(song))])});toast('Exported.')}catch(e){if(e?.code!=='declined')toast('Couldn’t save the file here. Try opening this page in a browser.')}}
 
 /* ---------- shop view ---------- */
-function shop(){const tile=(k,o,kind)=>{const own=!o[1]||num(st.own[k]),sel=st[kind]===k;return`<button data-k="${k}" data-t="${kind}" class="${sel?'sel':''}" aria-pressed="${sel}">${kind==='hat'?`<svg viewBox="-22 -52 44 54" style="background:var(--soft)">${critter(0,'#ff7059',k)}</svg>`:`<svg viewBox="70 0 160 160" style="background:${o[2]}">${o[3]}</svg>`}<span>${o[0]}</span><b>${sel?'On':own?'Wear':COIN+o[1]}</b></button>`.replace('Wear',kind==='hat'?'Wear':'Use')};
- $('shop').innerHTML=`<h1 style="text-align:center">Shop</h1><div id="sst"></div><h2>Hats</h2><div class="shop">${Object.entries(HATS).map(([k,o])=>tile(k,o,'hat')).join('')}</div><h2>Stages</h2><div class="shop">${Object.entries(SCENES).map(([k,o])=>tile(k,o,'scene')).join('')}</div>`;drawChoir($('sst'),60)}
-$('shop').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const{k,t}=b.dataset,o=(t==='hat'?HATS:SCENES)[k],own=!o[1]||num(st.own[k]);if(!own){const w=wallet();if(w<o[1])return toast(o[1]-w+' more coins needed');st.own[k]=1}st[t]=k;save();shop();hud(1);if(!own){choir.reveal=false;party();play([60,64,67,72].map((n,i)=>({t:i*.1,d:i===3?.8:.1,n:[n]})))}};
+let cat='hat';
+function shop(){const L=SLOTS[cat][1],tk=Object.keys(trying)[0],t=tk&&SLOTS[tk][1][trying[tk]],w=wallet();
+ $('shop').innerHTML=`<h1 style="text-align:center">Shop</h1><div id="sst"></div><button class="go" id="buy" ${!t||w<t[1]?'disabled':''} ${t?'':'style="visibility:hidden"'}>${!t?'':w<t[1]?t[1]-w+' more coins needed':'Buy for '+t[1]}</button>
+ <div class="cats">${Object.entries(SLOTS).map(([k,v])=>`<button data-cat="${k}" aria-pressed="${k===cat}">${v[0]}</button>`).join('')}</div>
+ <div class="shop">${Object.entries(L).map(([k,o])=>{const own=!o[1]||num(st.own[k]),on=look()[cat]===k;return`<button data-k="${k}" class="${on?'sel':''}" aria-pressed="${on}">${cat==='scene'?`<svg viewBox="70 0 160 160" style="background:${o[2]}">${o[3]}</svg>`:`<svg viewBox="${cat==='toy'?'-27 -63 62 66':'-24 -51 48 54'}" style="background:var(--soft)">${critter(0,'#ff7059',{[cat]:k})}</svg>`}<span>${o[0]}</span><b>${on?own?'On':'Trying on':own?cat==='scene'?'Use':'Wear':COIN+o[1]}</b></button>`}).join('')}</div>`;drawChoir($('sst'),60)}
+$('shop').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.cat){cat=d.cat;trying={}}else if(d.k!=null){const o=SLOTS[cat][1][d.k];if(!o[1]||num(st.own[d.k])){trying={};st[cat]=d.k;save()}else trying={[cat]:d.k}}
+ else if(b.id==='buy'){const k=Object.keys(trying)[0],v=trying[k];if(!v||wallet()<GOODS[v][1])return;st.own[v]=1;st[k]=v;trying={};save();shop();hud(1);party();play([60,64,67,72].map((n,i)=>({t:i*.1,d:i===3?.8:.1,n:[n]})));return}
+ const y=scrollY;shop();scrollTo(0,y)};
+
+/* ---------- choir school: a story told by the singers ---------- */
+const WHO=['Rut','Tess','Finn','Siv','Nina'],SEMI={'1':0,'♭3':3,'3':4,'2':2,'4':5,'♭5':6,'5':7,'♯5':8,'♭♭7':9,'♭7':10,'7':11,'9':14},EIGHT=[0,2,4,5,7,9,11];
+/* slide: [text, singers' places, how it sounds]; the last row of a chapter is its question */
+const TALE=[
+['Meet the choir',[['This is Rut. She is the root. The chord gets its first name from her. She stands on C, so it’s a C chord.','1'],['Count up the scale from Rut: 1, 2, 3, 4, 5, 6, 7. Those numbers are the whole secret.','1','count7'],['Tess stands on 3. She is called the third.','1 3'],['Finn stands on 5. He is called the fifth. Three singers make a triad!','1 3 5']],['Who stands on 3?',['Rut','Tess','Finn'],1]],
+['Happy or sad',[['All smiles: this is C major. From Rut to Tess is 4 keys, counting black ones too.','1 3 5'],['Now Tess takes one step down, to ♭3. The whole choir turns sad. This is C minor.','1 ♭3 5','move'],['We write it Cm. The little m means: Tess stepped down.','1 ♭3 5']],['Who decides if a chord is happy or sad?',['Rut','Tess','Finn'],1]],
+['Squeeze and stretch',[['It’s a sad day. Tess is already low.','1 ♭3 5'],['Finn steps down too. Everyone is squeezed together! Diminished means “made smaller”: Cdim.','1 ♭3 ♭5','move'],['Back to happy C major. Finn feels brave…','1 3 5'],['…and steps up! Now it’s stretched. Augmented means “made bigger”: Caug.','1 3 ♯5','move']],['What does Finn do in a dim chord?',['He steps up','He steps down','He goes home'],1]],
+['Hanging Tess',[['Happy C major again. But Tess is restless.','1 3 5'],['She climbs to 4 and hangs there! Sus is short for suspended: hanging. Csus4.','1 4 5','move'],['You can hear that she wants to come down. Ahh, home on 3.','1 3 5','move'],['She can hang on 2 as well: Csus2. No Tess on 3, so it’s neither happy nor sad.','1 2 5','move']],['Where does Tess hang in sus4?',['On 2','On 3','On 4'],2]],
+['Siv joins',[['Siv wants to sing too. She stands on 7, one key below Rut’s high note. Dreamy! That is Cmaj7.','1 3 5 7'],['Siv takes one step down, to ♭7. Now it’s bluesy. That is plain C7.','1 3 5 ♭7','move'],['Easy to remember: 7 = low Siv. maj7 = high Siv.','1 3 5 ♭7','swap'],['Sad Tess and low Siv together: Cm7. Smooth!','1 ♭3 5 ♭7','move']],['Siv is low. What is the chord called?',['Cmaj7','C7','Csus4'],1]],
+['Nina upstairs',[['The scale doesn’t stop at 7. On 8 it’s Rut again, one floor up. And 9? That is 2, upstairs!','1 - - - 9','count9'],['The trick: take away 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.','1 - - - 9','two'],['Nina lives up on 9. In C9 the whole gang sings, low Siv too.','1 3 5 ♭7 9'],['In Cadd9, Siv stays home. Add means: just add Nina.','1 3 5 - 9','move']],['11 is the same note as which number?',['2','4','6'],1]],
+['Read any chord',[['Every name is a recipe. Read it from left to right. C: Rut stands on C.','1 3 5'],['m: Tess steps down. Cm.','1 ♭3 5','move'],['7: low Siv joins. Cm7.','1 ♭3 5 ♭7','move'],['♭5: Finn steps down. Cm7♭5. Scary name, easy recipe!','1 ♭3 ♭5 ♭7','move'],['One more: Cdim7. Everyone squeezes, and Siv takes one extra step down.','1 ♭3 ♭5 ♭♭7','move']],['Fm7: who has stepped down?',['Only Finn','Only Rut','Tess and Siv'],2]]];
+let sl=null;
+const place=x=>x.split(' ').map(k=>k==='-'?null:60+SEMI[k]);
+function sit(now,from){const hi={};if(now)now.split(' ').forEach(k=>{if(k!=='-')hi[60+SEMI[k]]=k});drawChoir($('scst'),60,hi);
+ choir.el.querySelectorAll('.cr').forEach((c,i)=>{if(WHO[i])c.querySelector('.b').insertAdjacentHTML('beforeend',`<text class="nm" y="-36">${WHO[i]}</text>`)});
+ zoom();choir.reveal=true;choir.fixed=place(now);if(from){seat(place(from));void choir.el.offsetWidth}seat(choir.fixed)}
+const zoom=()=>choir.el.querySelector('svg').setAttribute('viewBox','0 66 218 146');
+const both=(n,t=0,d=1.4)=>({t,d,n:n.filter(x=>x!=null)});
+function tell(){const[,slides]=TALE[sl.c],[,pos,how]=slides[sl.i],now=place(pos),prev=sl.i?slides[sl.i-1][1]:null,seq=n=>n.filter(x=>x!=null).map((x,i)=>({t:i*.45,d:.45,n:[x]}));
+ if(how==='move'||how==='swap'){const was=how==='swap'?'1 3 5 7':prev;sit(was);play([both(place(was),0,1),both(now,1.35,1.8)]);timers.push(setTimeout(()=>{sit(pos,was);light(now.filter(x=>x!=null));sing(now.filter(x=>x!=null))},1400));return}
+ sit(pos);if(how?.startsWith('count')){const k=how==='count9'?[...EIGHT,12,14]:EIGHT;const hi={};k.forEach((v,i)=>hi[60+v]=String(i+1));drawChoir($('scst'),60,hi);zoom();choir.reveal=true;choir.fixed=now;choir.el.querySelectorAll('.cr').forEach((c,i)=>{if(WHO[i])c.querySelector('.b').insertAdjacentHTML('beforeend',`<text class="nm" y="-36">${WHO[i]}</text>`)});seat(now);play(k.map((v,i)=>({t:i*.42,d:.45,n:[60+v]})))}
+ else if(how==='two')play([{t:0,d:.8,n:[62]},{t:.9,d:1.3,n:[74]}]);
+ else{const a=seq(now);play(a.length>1?[...a,both(now,a.length*.45)]:[{...a[0],d:1.3}])}}
+function school(c){sl={c,i:0,q:false,done:false};show('school');lesson()}
+function lesson(){const[name,slides,quiz]=TALE[sl.c],n=slides.length+1;
+ $('school').innerHTML=`<div class="row" style="flex-wrap:nowrap"><button id="scq" aria-label="Back">✕</button><div id="sdots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<=(sl.q?n-1:sl.i)?'y':''}"></i>`).join('')}</div></div><h2 style="text-align:center">${name}</h2><div id="scst"></div>
+ ${sl.q?`<div class="card"><p class="txt" id="sct">${quiz[0]}</p></div><div class="pads three dn">${quiz[1].map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div>`:`<div class="card"><p class="txt" id="sct" aria-live="polite">${slides[sl.i][0]}</p></div>`}
+ <div class="foot">${sl.q?'':`<button id="scb" ${sl.i?'':'disabled'}>Back</button><button id="scp">Play again</button><button id="scn" class="go">Next</button>`}</div>`;
+ if(sl.q){drawChoir($('scst'),60);hush()}else tell()}
+$('school').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[,slides,quiz]=TALE[sl.c];
+ if(b.id==='scq')show('home');else if(b.id==='scp')tell();else if(b.id==='scb'){sl.i--;lesson()}else if(b.id==='scn'){if(sl.i<slides.length-1)sl.i++;else sl.q=true;lesson()}
+ else if(b.dataset.go==='next')school(sl.c+1);else if(b.dataset.go==='home')show('home');
+ else if(b.dataset.o!=null&&!sl.done){if(+b.dataset.o!==quiz[2]){b.className='no';b.disabled=true;toast('Try again');return}
+  sl.done=true;b.className='ok';const first=!num(st.school[sl.c]);if(first){st.school[sl.c]=1;st.xp+=30;save();coins(b)}$('sct').textContent='Chapter done!';$('toast').hidden=true;party();play([60,64,67,72].map((n,i)=>({t:i*.12,d:i===3?1:.12,n:[n]})));
+  $('school').querySelector('.foot').innerHTML=(sl.c<TALE.length-1?'<button data-go="next" class="go">Next chapter</button>':'')+'<button data-go="home">All levels</button>'}};
+const schoolCard=()=>{const nx=TALE.findIndex((_,i)=>!num(st.school[i]));return`<div><h2>Choir school</h2><p class="small">Why is it called sus, dim or 9? Meet the choir.</p></div><div class="lv">${TALE.map(([n],i)=>`<button data-c="${i}" class="${num(st.school[i])?'got':i===nx?'nx':''}" aria-label="${i+1}, ${n}"><span class="nd">${num(st.school[i])?'✓':i+1}</span><span>${n}</span></button>`).join('')}</div>`};
+$('tale').onclick=e=>{const b=e.target.closest('[data-c]');if(b)school(+b.dataset.c)};
 
 /* ---------- progress ---------- */
 let resetArm=0;
@@ -906,7 +1060,7 @@ $('nav').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){if(loca
 const route=()=>{const h=location.hash.slice(1);show(['write','shop','me'].includes(h)?h:'home')};addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(loop){stopLoop();if(view==='write')write()}hush();if(view==='round')cue(1);push()}});
 window.claude?.hot?.snapshot?.(()=>({view,bar}));
-if(PWA){addEventListener('popstate',()=>{if(['meet','round','done'].includes(view))show('home')});navigator.serviceWorker?.register('sw.js');navigator.storage?.persist?.()}
+if(PWA){addEventListener('popstate',()=>{if(['meet','round','done','school'].includes(view))show('home')});navigator.serviceWorker?.register('sw.js');navigator.storage?.persist?.()}
 $('flags').innerHTML=flags();route();speak();
 const quiet=()=>{speak();hud();if(view==='home')home();else if(view==='write'&&!loop&&!['INPUT','SELECT'].includes(document.activeElement?.tagName))write();else if(view==='me')me();else if(view==='shop')shop()};
 (async()=>{try{const use=window.claude?.use;if(!use)return;use('downloads').then(d=>{dl=d;quiet()}).catch(()=>{});const[db,u]=await Promise.all([use('db'),use('user')]);const id=db&&u&&await u.id();if(!id)return;ref=db.collection('data/users/'+id).doc('progress');
