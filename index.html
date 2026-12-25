@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-app="1"><head><meta charset="utf-8">
 <title>Choir</title>
-<meta name="claude:search" content="Ear training game for notes, intervals, chords, modes and chord progressions. It plays a sound and the player picks one of four answers, earning XP, stars and a daily streak, while a small choir of singing characters shows the notes on a piano keyboard. A writing room lets the player combine chords and melody into a loop and export MIDI. Bright sky blue with gold coins and stars. Similar to a language learning app, for music.">
+<meta name="claude:search" content="Ear training game for notes, intervals, chords, modes and chord progressions. It plays a sound and the player picks one of four answers, earning XP, stars and a daily streak, while a small choir of singing characters shows the notes on a piano keyboard. A writing room lets the player combine chords and melody into a loop and export MIDI. Bright sky blue with gold coins and stars. In English and Swedish. Similar to a language learning app, for music.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
@@ -58,6 +58,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 .grid .on{background:var(--blue)!important}.grid .tl{background:#ffe59a!important}.grid .ph{box-shadow:inset 0 0 0 40px rgb(11 42 60/.28)}.grid .on.ph{box-shadow:0 0 0 3px var(--ink)}.grid .hd{text-align:center;border-radius:8px;min-height:20px;line-height:20px}.grid .hd.ph{background:var(--ink);color:#fff;box-shadow:none}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#1c8fbe;border-radius:16px;padding:4px;gap:4px}.tabs button{background:none;color:#fff;padding:4px 2px}.tabs [aria-selected=true]{background:#fff;color:var(--ink)}#write{gap:10px}#write .card{gap:12px}#wh{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}#wh button{padding:8px 6px}#wh .live{background:var(--ink);color:#fff}
 .card select,.card input{background:var(--soft)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.flags{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;gap:2px}.flags[style]{transform:none}.flags button{background:none;padding:0;width:44px;display:grid;place-items:center}.flags svg{width:34px;height:23px;border-radius:5px;opacity:.55}.flags [aria-pressed=true] svg{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
 .it{display:grid;grid-template-columns:minmax(0,1fr) 34% 44px;gap:10px;align-items:center}
 .it .bar{flex:none}#toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:480px;margin:auto;background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-weight:600;z-index:9}
 .stars{display:flex;justify-content:center;gap:6px}.stars svg{width:84px;height:84px;animation:star .5s backwards cubic-bezier(.3,1.7,.6,1)}.stars svg:nth-child(2){width:104px;height:104px;animation-delay:.25s}.stars svg:nth-child(3){animation-delay:.5s}@keyframes star{from{transform:scale(0) rotate(-90deg)}}
@@ -70,7 +71,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 </style>
 <div id="hud" aria-label="Your coins, stars and streak"></div>
 <main id="home" class="stack">
- <h1 style="text-align:center;font-size:38px">Choir</h1>
+ <div style="position:relative"><h1 style="text-align:center;font-size:38px">Choir</h1><div class="flags" id="flags"></div></div>
  <div id="homeStage"></div>
  <section class="card stack"><div class="row sp"><h2>Today</h2><span id="goalT" class="small"></span></div>
  <div class="bar"><i id="goalB"></i></div>
@@ -96,6 +97,447 @@ esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),shuf=a=>{a=[...
 let toastT;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,3500)};
 
 const PWA=document.documentElement.dataset.app==='1';
+/* ---------- language: every text is written in English and shown through this table ---------- */
+const SV={
+ "Minor 2nd": "Liten sekund",
+ "Major 2nd": "Stor sekund",
+ "Minor 3rd": "Liten ters",
+ "Major 3rd": "Stor ters",
+ "Perfect 4th": "Ren kvart",
+ "Tritone": "Tritonus",
+ "Perfect 5th": "Ren kvint",
+ "Minor 6th": "Liten sext",
+ "Major 6th": "Stor sext",
+ "Minor 7th": "Liten septima",
+ "Major 7th": "Stor septima",
+ "Octave": "Oktav",
+ "Major": "Dur",
+ "Minor": "Moll",
+ "Diminished": "Förminskat",
+ "Augmented": "Överstigande",
+ "Major 7": "Maj7",
+ "Minor 7": "Moll 7",
+ "Dominant 7": "Dominant 7",
+ "Half-diminished": "Halvförminskat",
+ "Diminished 7": "Förminskat 7",
+ "Major 6": "Dur 6",
+ "Major 9": "Maj9",
+ "Minor 9": "Moll 9",
+ "Ionian (major)": "Jonisk (dur)",
+ "Dorian": "Dorisk",
+ "Phrygian": "Frygisk",
+ "Lydian": "Lydisk",
+ "Mixolydian": "Mixolydisk",
+ "Aeolian (minor)": "Eolisk (moll)",
+ "Aeolian": "Eolisk",
+ "Locrian": "Lokrisk",
+ "Harmonic minor": "Harmonisk moll",
+ "Minor pentatonic": "Mollpentatonisk",
+ "Blues scale": "Bluesskala",
+ "Root": "Grundton",
+ "Second": "Sekund",
+ "Third": "Ters",
+ "Fourth": "Kvart",
+ "Fifth": "Kvint",
+ "Sixth": "Sext",
+ "Seventh": "Septima",
+ "Minor third": "Liten ters",
+ "Minor sixth": "Liten sext",
+ "Minor seventh": "Liten septima",
+ "Root major": "Ettan, dur",
+ "Second minor": "Tvåan, moll",
+ "Third minor": "Trean, moll",
+ "Fourth major": "Fyran, dur",
+ "Fifth major": "Femman, dur",
+ "Sixth minor": "Sexan, moll",
+ "Root chord": "Ettan",
+ "Second chord": "Tvåan",
+ "Third chord": "Trean",
+ "Fourth chord": "Fyran",
+ "Fifth chord": "Femman",
+ "Sixth chord": "Sexan",
+ "Seventh chord": "Sjuan",
+ "One key apart. Tight and nervous.": "En tangent isär. Spänt och nervöst.",
+ "Slide into a chord tone from a half step away for tension.": "Glid in till en ackordton från ett halvt steg bort.",
+ "A plain step, like starting a scale.": "Ett vanligt steg, som början på en skala.",
+ "Most singable melodies move mainly by steps like this.": "De flesta sångbara melodier rör sig så här.",
+ "Small and wistful.": "Litet och vemodigt.",
+ "The note that makes a chord minor.": "Tonen som gör ett ackord till moll.",
+ "Open and bright, like a doorbell run upward.": "Öppet och ljust, som en dörrklocka uppåt.",
+ "The note that makes a chord major.": "Tonen som gör ett ackord till dur.",
+ "A call, like a fanfare starting.": "Ett rop, som början på en fanfar.",
+ "A strong pickup into the first beat.": "Stark upptakt till första slaget.",
+ "Unstable. It wants to go somewhere.": "Instabilt. Det vill vidare.",
+ "It sits inside every dominant 7 chord and drives it home.": "Finns i alla dominantseptimackord och driver dem hem.",
+ "Hollow, solid, wide open.": "Ihåligt, stadigt, vidöppet.",
+ "Safe under almost anything: bass lines, power chords.": "Funkar under nästan allt: basgångar, powerackord.",
+ "A longing, dramatic reach.": "Längtansfullt och dramatiskt.",
+ "A leap that asks to fall back by a step.": "Ett hopp som vill falla tillbaka ett steg.",
+ "Warm and generous.": "Varmt och generöst.",
+ "A friendly leap for the opening of a chorus.": "Ett vänligt hopp i början av en refräng.",
+ "Bluesy, unfinished.": "Bluesigt, oavslutat.",
+ "Add it to a chord for soul and groove.": "Lägg till den i ett ackord för soul och groove.",
+ "Smooth, relaxed minor.": "Mjuk, avslappnad moll.",
+ "The default minor chord of soul, house and lo-fi.": "Standardackordet i soul, house och lo-fi.",
+ "Almost the octave, with a sharp ache.": "Nästan oktaven, men det skaver.",
+ "Dreamy on top of a major chord.": "Drömskt ovanpå ett durackord.",
+ "The same note, higher.": "Samma ton, fast högre.",
+ "Double a melody at the octave to make it bigger.": "Dubbla en melodi i oktaver för att göra den större.",
+ "Bright, settled.": "Ljust och tryggt.",
+ "The plain statement. Good for arrivals.": "Tydligt. Bra när musiken ska landa.",
+ "Darker, inward, still settled.": "Mörkare och inåtvänt, men stabilt.",
+ "Swap a major for its relative minor to shade a line.": "Byt ett durackord mot dess parallellmoll för mörkare färg.",
+ "Small, tense, creeping.": "Litet, spänt, smygande.",
+ "A passing chord a half step below the next one.": "Genomgångsackord ett halvt steg under nästa.",
+ "Floating, dreamlike, no ground.": "Svävande, drömskt, utan mark.",
+ "Put it between 1 and 4.": "Lägg det mellan 1 och 4.",
+ "Open and airy, neither major nor minor.": "Öppet och luftigt, varken dur eller moll.",
+ "Keeps a verse from giving the mood away.": "Håller stämningen hemlig i en vers.",
+ "Leaning, wants to drop.": "Lutar sig framåt, vill falla.",
+ "Play it, then resolve the fourth down to the third.": "Spela det och låt kvarten falla till tersen.",
+ "Soft, nostalgic, late evening.": "Mjukt, nostalgiskt, sen kväll.",
+ "Turn chord 1 or 4 into this for warmth.": "Gör ettan eller fyran till detta för värme.",
+ "Bluesy and pushing forward.": "Bluesigt och framåtdrivande.",
+ "Use it as the 5 chord. It pulls home.": "Använd det som femma. Det drar hem.",
+ "Sad and uncertain.": "Sorgset och osäkert.",
+ "The 2 in a minor 2-5-1.": "Tvåan i en 2-5-1 i moll.",
+ "Pure suspense.": "Ren spänning.",
+ "Every note can become a leading note: a door to other keys.": "Varje ton kan leda vidare till en ny tonart.",
+ "Major with sparkle.": "Dur med glitter.",
+ "Pop shimmer without the jazz of a 7th.": "Popskimmer utan jazzkänsla.",
+ "Sweet, vintage.": "Sött, retro.",
+ "A softer ending than a plain major chord.": "Ett mjukare slut än ett vanligt durackord.",
+ "Lush and wide.": "Fylligt och brett.",
+ "Hold it long and let it breathe.": "Håll det länge och låt det andas.",
+ "Deep, velvety minor.": "Djup, sammetslen moll.",
+ "One chord can carry a whole groove.": "Ett enda ackord kan bära ett helt groove.",
+ "Familiar, bright, resolved.": "Välbekant, ljus, trygg.",
+ "Lean on chords 1, 4 and 5.": "Luta dig mot ackorden 1, 4 och 5.",
+ "Minor with a raised 6: cool, hopeful.": "Moll med höjd sexa: cool, hoppfull.",
+ "Loop 1 minor and 4 major.": "Loopa 1 i moll och 4 i dur.",
+ "Minor with a flat 2: dark, close.": "Moll med sänkt tvåa: mörk, tät.",
+ "Move between 1 and ♭2.": "Växla mellan 1 och ♭2.",
+ "Major with a sharp 4: weightless.": "Dur med höjd fyra: tyngdlös.",
+ "Move between 1 and 2, both major.": "Växla mellan 1 och 2, båda i dur.",
+ "Major with a flat 7: loose, rocking.": "Dur med sänkt sjua: lös, rockig.",
+ "Use 1, ♭7 and 4.": "Använd 1, ♭7 och 4.",
+ "Natural minor: serious, melancholic.": "Ren moll: allvarlig, melankolisk.",
+ "Use 1, ♭6 and ♭7.": "Använd 1, ♭6 och ♭7.",
+ "Flat 2 and flat 5: nothing feels like home.": "Sänkt tvåa och femma: inget känns som hemma.",
+ "Best in short, unsettling moments.": "Bäst i korta, oroliga stunder.",
+ "Minor with a big gap before the top.": "Moll med ett stort glapp före toppen.",
+ "Gives you a major 5 chord in a minor key.": "Ger dig en femma i dur i en molltonart.",
+ "Five notes, no friction.": "Fem toner, ingen friktion.",
+ "Very hard to play a wrong note: ideal for riffs.": "Svårt att spela fel: perfekt för riff.",
+ "Pentatonic with a gritty extra note.": "Pentatonisk med en smutsig extraton.",
+ "Pass through the ♭5, don’t stay on it.": "Passera ♭5, stanna inte där.",
+ "Home. At rest.": "Hemma. I vila.",
+ "End phrases here.": "Avsluta fraser här.",
+ "Steps down to the root.": "Kliver ner till grundtonen.",
+ "Good passing note.": "Bra genomgångston.",
+ "Makes it happy or sad.": "Gör det glatt eller sorgset.",
+ "Hold it to state the mood.": "Håll den för att visa stämningen.",
+ "Leans down to the third.": "Lutar ner mot tersen.",
+ "Use it off the beat, then move to the third.": "Använd den mellan slagen, gå sedan till tersen.",
+ "Strong and stable.": "Stark och stabil.",
+ "Pause here to ask a question.": "Stanna här för att ställa en fråga.",
+ "Settles down to the fifth.": "Sjunker ner till kvinten.",
+ "Adds longing at the top of a phrase.": "Ger längtan i toppen av en fras.",
+ "Pulls up to the octave.": "Drar upp mot oktaven.",
+ "Place it right before the octave.": "Lägg den precis före oktaven.",
+ "The root, but higher.": "Grundtonen, fast högre.",
+ "A big, final landing.": "En stor, slutgiltig landning.",
+ "Falls to the fifth.": "Faller till kvinten.",
+ "Drifts up to the octave.": "Glider upp till oktaven.",
+ "Home.": "Hemma.",
+ "Start or finish here.": "Börja eller sluta här.",
+ "A gentle lift away from home.": "Ett mjukt lyft bort från hemma.",
+ "Leads naturally to the fifth chord.": "Leder naturligt till femman.",
+ "Between home and away, a bit hidden.": "Mellan hemma och borta, lite gömt.",
+ "A soft link from the root chord to the sixth or fourth.": "En mjuk länk från ettan till sexan eller fyran.",
+ "Opens outward.": "Öppnar sig utåt.",
+ "The classic lift into a chorus.": "Det klassiska lyftet in i en refräng.",
+ "Tension that wants home.": "Spänning som vill hem.",
+ "Place it right before the root chord.": "Lägg det precis före ettan.",
+ "Home’s sad twin.": "Ettans sorgsna tvilling.",
+ "Swap it for the root chord to surprise the listener.": "Byt ut ettan mot den och överraska lyssnaren.",
+ "The big pop loop. Never quite ends.": "Den stora poploopen. Tar aldrig riktigt slut.",
+ "Write long melody notes over it.": "Skriv långa meloditoner över den.",
+ "Retro, sweet, circles back.": "Retro, söt, går runt.",
+ "The 5 at the end throws you to the start.": "Femman på slutet kastar dig till början.",
+ "Starts in shadow, turns to light.": "Börjar i skugga, vänder till ljus.",
+ "Same chords as the pop loop, sadder first bar.": "Samma ackord som poploopen, sorgsnare start.",
+ "Sets up, pushes, lands. The 1 plays twice.": "Laddar, trycker på, landar. Ettan spelas två gånger.",
+ "Make them 7ths and it’s jazz.": "Gör dem till septimackord så blir det jazz.",
+ "Rock energy, back and forth.": "Rockenergi, fram och tillbaka.",
+ "Works with pentatonic riffs.": "Passar pentatoniska riff.",
+ "Climbs step by step.": "Klättrar steg för steg.",
+ "Let the melody climb with the bass.": "Låt melodin klättra med basen.",
+ "Walks down the stairs, then pulls up.": "Går nerför trappan och drar upp igen.",
+ "The descending bass is the hook.": "Den fallande basen är kroken.",
+ "Epic, open minor.": "Episk, öppen moll.",
+ "Great for a wide synth line.": "Perfekt för en bred synt.",
+ "Classical minor: closed and dramatic.": "Klassisk moll: sluten och dramatisk.",
+ "The major 5 chord is borrowed from harmonic minor.": "Femman i dur är lånad från harmonisk moll.",
+ "Sinks deeper, then demands an answer.": "Sjunker djupare och kräver ett svar.",
+ "Leave space on the 5.": "Lämna plats på femman.",
+ "Minor that grooves with a lift.": "Moll som svänger med ett lyft.",
+ "Funk and house live here.": "Här bor funk och house.",
+ "Major with a swagger.": "Dur med attityd.",
+ "Use the ♭7 in the riff.": "Använd ♭7 i riffet.",
+ "A half step up and back: menace.": "Ett halvt steg upp och ner: hotfullt.",
+ "Dark techno and metal territory.": "Här bor mörk techno och metal.",
+ "Lifts off and hovers.": "Lyfter och svävar.",
+ "Film-score wonder.": "Filmmusikens magi.",
+ "Steady, stoic minor.": "Stadig, stoisk moll.",
+ "Drive it with drums.": "Driv på med trummor.",
+ "Just left of the two black keys.": "Precis till vänster om de två svarta.",
+ "Just right of the two black keys.": "Precis till höger om de två svarta.",
+ "Between the two black keys.": "Mellan de två svarta.",
+ "Just left of the three black keys.": "Precis till vänster om de tre svarta.",
+ "Just right of the three black keys.": "Precis till höger om de tre svarta.",
+ "Inside the group of three black keys.": "Inne bland de tre svarta.",
+ "One key, two names.": "En tangent, två namn.",
+ "Knowing names fast lets you find any chord without searching.": "Kan du namnen hittar du ackorden direkt.",
+ "Knowing this in every key lets you move a song to fit a voice.": "Då kan du flytta en låt så att den passar en röst.",
+ "Leads to the fifth chord.": "Leder till femman.",
+ "A soft link chord.": "Ett mjukt länkackord.",
+ "Pulls home.": "Drar hem.",
+ "The relative minor.": "Parallelltonarten i moll.",
+ "Tense: a fifth chord in disguise.": "Spänt: en förklädd femma.",
+ "Notes": "Toner",
+ "Name notes in a scale": "Namnge toner i en skala",
+ "First four": "Fyra första",
+ "First five": "Fem första",
+ "Major scale": "Durskala",
+ "Minor scale": "Mollskala",
+ "Keys": "Tangenter",
+ "Find notes on the keyboard": "Hitta toner på pianot",
+ "White keys": "Vita",
+ "All twelve": "Alla tolv",
+ "Triads": "Treklanger",
+ "7th chords": "Septim-ackord",
+ "Chords in a key": "Ackord i tonart",
+ "Intervals": "Intervall",
+ "Two notes: how far apart?": "Två toner: hur långt isär?",
+ "Four easy": "Fyra lätta",
+ "Small steps": "Små steg",
+ "Chords": "Ackord",
+ "Name the chord type": "Namnge ackordtypen",
+ "Four basics": "Fyra typer",
+ "Sus chords": "Sus-ackord",
+ "Rich chords": "Rika ackord",
+ "Modes": "Skalor",
+ "Name the scale": "Namnge skalan",
+ "Four common": "Fyra vanliga",
+ "Six modes": "Sex skalor",
+ "All seven": "Alla sju",
+ "Extra scales": "Extra skalor",
+ "Progressions": "Ackordföljder",
+ "Name the chord moves": "Namnge ackordföljden",
+ "Four chords": "Fyra ackord",
+ "Six chords": "Sex ackord",
+ "Major loops": "Durloopar",
+ "Minor loops": "Mollloopar",
+ "Two-chord loops": "Två ackord",
+ "Come home": "Kom hem",
+ "End with chord 5, then chord 1.": "Sluta med ackord 5 och sedan 1.",
+ "Leave room": "Lämna plats",
+ "Every bar: 1 to 4 melody notes.": "Varje takt: 1 till 4 meloditoner.",
+ "Land it": "Landa rätt",
+ "Start every bar on a darker row.": "Börja varje takt på en mörkare rad.",
+ "Say it twice": "Säg det två gånger",
+ "Bars 1 and 3: same rhythm, new notes.": "Takt 1 och 3: samma rytm, nya toner.",
+ "Lean and release": "Spänn och släpp",
+ "Play a sus4, then the same chord as a triad.": "Spela sus4, sedan samma ackord som treklang.",
+ "Dorian colour": "Dorisk färg",
+ "Dorian: use chord 4, and the sixth in the melody.": "Dorisk: använd ackord 4, och sexten i melodin.",
+ "Warm it up": "Värm upp det",
+ "Use three 7th or 9th chords.": "Använd tre septim- eller nionackord.",
+ "Take off": "Lyft",
+ "Lydian: use chord 2, and the fourth in the melody.": "Lydisk: använd ackord 2, och kvarten i melodin.",
+ "Triad": "Treklang",
+ "7th": "Septim",
+ "9th": "Nona",
+ "No hat": "Ingen hatt",
+ "Cap": "Keps",
+ "Party hat": "Partyhatt",
+ "Flower": "Blomma",
+ "Headphones": "Hörlurar",
+ "Top hat": "Hög hatt",
+ "Crown": "Krona",
+ "Sunny hills": "Soliga kullar",
+ "Beach": "Strand",
+ "Snow day": "Snödag",
+ "Starry night": "Stjärnnatt",
+ "Electric keys": "Elpiano",
+ "Organ": "Orgel",
+ "Strings": "Stråkar",
+ "Pluck synth": "Plocksynt",
+ "Glass": "Glas",
+ "Your coins, stars and streak": "Dina mynt, stjärnor och dagar i rad",
+ "Today": "Idag",
+ "Mix: practise the tricky ones": "Mix: öva på de kluriga",
+ "Leave round": "Lämna rundan",
+ "Play again": "Spela igen",
+ "Next": "Nästa",
+ "Finish": "Klar",
+ "Hint": "Ledtråd",
+ "Train": "Träna",
+ "Write": "Skriv",
+ "Shop": "Butik",
+ "Progress": "Framsteg",
+ "Yes!": "Ja!",
+ "Great!": "Toppen!",
+ "Nice!": "Snyggt!",
+ "Good ear!": "Bra öra!",
+ "Almost!": "Nästan!",
+ "So close!": "Så nära!",
+ "Keep going!": "Kämpa på!",
+ "Choir on a piano keyboard": "Kör på ett piano",
+ "Play a mix": "Spela en mix",
+ "Key lights on": "Tangentljus på",
+ "Key lights off": "Tangentljus av",
+ "On": "På",
+ "Off": "Av",
+ "By ear: +5 coins": "På gehör: +5 mynt",
+ "Everything is open, levels included.": "Allt är öppet, även nivåerna.",
+ "Exported.": "Exporterat.",
+ "Couldn’t save the file here. Try opening this page in a browser.": "Kunde inte spara filen här. Öppna sidan i en webbläsare.",
+ "Copy all of this:": "Kopiera allt detta:",
+ "Paste your progress here:": "Klistra in dina framsteg här:",
+ "Copied. Now paste it in the other Choir.": "Kopierat. Klistra in det i den andra Choir.",
+ "Progress added": "Framsteg tillagda",
+ "That code didn’t work. Copy it again.": "Koden fungerade inte. Kopiera den igen.",
+ "Tap again to delete": "Tryck igen för att radera",
+ "Tap again to erase coins, stars and stats. Songs stay.": "Tryck igen för att radera mynt, stjärnor och statistik. Låtarna finns kvar.",
+ "Which note of the scale?": "Vilken ton i skalan?",
+ "Which chord of the key?": "Vilket ackord i tonarten?",
+ "How far apart?": "Hur långt isär?",
+ "Which chord type?": "Vilken ackordtyp?",
+ "Which scale?": "Vilken skala?",
+ "Which progression?": "Vilken ackordföljd?",
+ "Which note?": "Vilken ton?",
+ "Which chord?": "Vilket ackord?",
+ "Correct": "Rätt",
+ "Answer": "Svar",
+ "You chose": "Du valde",
+ "Tip": "Tips",
+ "Back": "Tillbaka",
+ "Start": "Starta",
+ "You hear a scale, then one note. Name its place in the scale.": "Du hör en skala, sedan en ton. Var i skalan ligger den?",
+ "You hear a key, then one chord. Name it.": "Du hör en tonart, sedan ett ackord. Vilket?",
+ "Example in C: 2-5-1 is Dm, G, C.": "Exempel i C: 2-5-1 är Dm, G, C.",
+ "Two notes. How far apart?": "Två toner. Hur långt isär?",
+ "One chord. Name its type.": "Ett ackord. Vilken typ?",
+ "One scale. Name it.": "En skala. Vilken?",
+ "Name the lit key.": "Vad heter tangenten som lyser?",
+ "Name the lit chord.": "Vad heter ackordet som lyser?",
+ "Name the chord.": "Vad heter ackordet?",
+ "Perfect!": "Perfekt!",
+ "Well done!": "Bra jobbat!",
+ "Getting there!": "På god väg!",
+ "Good practice!": "Bra övat!",
+ "Next level": "Nästa nivå",
+ "Try it in Write": "Prova i Skriv",
+ "All levels": "Alla nivåer",
+ "Compare": "Jämför",
+ "answer": "svar",
+ "you chose": "du valde",
+ "This week": "Den här veckan",
+ "Sounds you mix up": "Ljud du blandar ihop",
+ "Tap both. Hear the difference.": "Tryck på båda. Hör skillnaden.",
+ "Sounds you know": "Ljud du kan",
+ "Play your first round and every sound you meet appears here.": "Spela din första runda så dyker ljuden upp här.",
+ "Instrument for everything": "Instrument för allt",
+ "Language": "Språk",
+ "Copy progress": "Kopiera framsteg",
+ "Paste progress": "Klistra in framsteg",
+ "Add this progress": "Lägg till framstegen",
+ "Reset progress": "Nollställ framsteg",
+ "Saved on this phone.": "Sparat på den här enheten.",
+ "Saved in this browser.": "Sparat i den här webbläsaren.",
+ "Saved to your account.": "Sparat på ditt konto.",
+ "Saved in this browser. Account sync will retry on your next change.": "Sparat i webbläsaren. Försöker synka igen vid nästa ändring.",
+ "Chord colour": "Ackordfärg",
+ "Random chords": "Slumpa ackord",
+ "Random melody": "Slumpa melodi",
+ "Chord": "Ackord",
+ "Melody": "Melodi",
+ "Sound": "Ljud",
+ "Song": "Låt",
+ "Song •": "Låt •",
+ "Key": "Tonart",
+ "Scale": "Skala",
+ "Instrument": "Instrument",
+ "Chords play": "Ackordspel",
+ "Held": "Långa",
+ "Pulsing": "Pulserande",
+ "One by one": "En och en",
+ "Drums": "Trummor",
+ "Speed": "Tempo",
+ "Name": "Namn",
+ "Open another song": "Öppna en annan låt",
+ "Length in bars": "Längd i takter",
+ "Collect 40 coins": "Hämta 40 mynt",
+ "Export MIDI": "Exportera MIDI",
+ "New song": "Ny låt",
+ "Delete": "Radera",
+ "Unlock all chords and scales": "Lås upp alla ackord och skalor",
+ "MIDI file, two tracks.": "MIDI-fil, två spår.",
+ "Zip with one MIDI file, two tracks.": "Zip med en MIDI-fil, två spår.",
+ "▶ Play song": "▶ Spela låt",
+ "■ Stop": "■ Stopp",
+ "Undo": "Ångra",
+ "Hats": "Hattar",
+ "Stages": "Scener",
+ "Wear": "Ta på",
+ "Use": "Använd"
+ };
+const low={root:'grundtonen',second:'sekunden',third:'tersen',fourth:'kvarten',fifth:'kvinten',sixth:'sexten',seventh:'septiman',octave:'oktaven','minor third':'lilla tersen','minor sixth':'lilla sexten','minor seventh':'lilla septiman'},ky=q=>q==='major'?'dur':'moll',lc=x=>x[0].toLowerCase()+x.slice(1),
+RX=[[/^(Next|Start): (.+?), (.+)$/,(a,b,c)=>(a==='Next'?'Nästa: ':'Börja: ')+tr(b)+', '+lc(tr(c))],
+[/^(\d+) of (\d+) answers(, done)?$/,(a,b,c)=>a+' av '+b+' svar'+(c?', klart':'')],
+[/^(\S+) is the (.+) of (\S+) (major|minor)$/,(a,b,c,d)=>a+' är '+(low[b]||b)+' i '+c+'-'+ky(d)],
+[/^Listen: (\S+) (major|minor) scale$/,(a,b)=>'Lyssna: '+a+'-'+ky(b)+'skala'],[/^Listen: (\S+) (major|minor)$/,(a,b)=>'Lyssna: '+a+'-'+ky(b)],
+[/^(\S+ chord) in (\S+) major\?$/,(a,b)=>tr(a)+' i '+b+'-dur?'],
+[/^(\S+) (major|minor): (.+)$/,(a,b,c)=>a+'-'+ky(b)+': '+c],
+[/^(\S+) to (\S+)$/,(a,b)=>a+' till '+b],
+[/^([A-G][♯♭]*) ([a-z][a-z0-9 -]*): (.+)$/,(a,b,c)=>a+' '+lc(tr(b[0].toUpperCase()+b.slice(1)))+': '+c],
+[/^([A-G][♯♭]*) (Ionian.*|Dorian|Phrygian|Lydian|Mixolydian|Aeolian.*|Locrian|Harmonic minor|Minor pentatonic|Blues scale)$/,(a,b)=>a+' '+lc(tr(b))],
+[/^([-♭\d]+) \((.+)\)$/,(a,b)=>a+' ('+lc(tr(b))+')'],
+[/^(\d+) in a row(!?)$/,(a,b)=>a+' i rad'+b],
+[/^Daily goal reached\. Streak: (\d+) days?$/,a=>'Dagens mål klart! '+a+(a==='1'?' dag':' dagar')+' i rad'],
+[/^First get a star in “(.+)”$/,a=>'Ta först en stjärna i ”'+tr(a)+'”'],
+[/^Earn a star in Chords, “(.+)”, to use this\.$/,a=>'Ta en stjärna i Ackord, ”'+tr(a)+'”, för att använda detta.'],
+[/^Level (\d+)\. New instrument: (.+)$/,(a,b)=>'Nivå '+a+'. Nytt instrument: '+tr(b)],[/^Level (\d+) reached$/,a=>'Nivå '+a+' klar'],[/^Level (\d+)$/,a=>'Nivå '+a],
+[/^(\d+) of 10 right, \+(\d+) coins\.( 7 right gives a star\.)?$/,(a,b,c)=>a+' av 10 rätt, +'+b+' mynt.'+(c?' 7 rätt ger en stjärna.':'')],
+[/^Unlocked in Write: (.+)\.$/,a=>'Upplåst i Skriv: '+a.split(', ').map(tr).join(', ')+'.'],[/^“(.+)” is open\.$/,a=>'”'+tr(a)+'” är öppen.'],
+[/^(.+) shape$/,a=>tr(a)+' på pianot'],
+[/^(\S+) chords$/,a=>a+'-ackord'],
+[/^Earn (\d+) more coins for level (\d+)\.$/,(a,b)=>'Tjäna '+a+' mynt till för nivå '+b+'.'],
+[/^day streak, best (\d+)\. (\d+) rest days? saved\.$/,(a,b)=>'dagar i rad, bäst '+a+'. '+b+(b==='1'?' vilodag sparad.':' vilodagar sparade.')],
+[/^Goal: (\d+) answers a day\.$/,a=>'Mål: '+a+' svar om dagen.'],[/^(\d+)% right over (\d+) answers\.$/,(a,b)=>a+' % rätt på '+b+' svar.'],
+[/^(.+) in a (major|minor) key$/,(a,b)=>tr(a)+' i '+ky(b)],
+[/^(\d+) more coins needed$/,a=>a+' mynt till behövs'],[/^\+40 coins\. “(.+)” done\.$/,a=>'+40 mynt. ”'+tr(a)+'” klar.'],
+[/^(.+) \(locked\)$/,a=>tr(a)+' (låst)'],[/^(.+) \(level (\d+)\)$/,(a,b)=>tr(a)+' (nivå '+b+')'],
+[/^Chord for bar (\d+)$/,a=>'Ackord i takt '+a],[/^Outlined = fits well after bar (\d+)\.$/,a=>'Ram = passar bra efter takt '+a+'.'],
+[/^Copy to bar (\d+)$/,a=>'Kopiera till takt '+a],[/^Copied to bar (\d+)$/,a=>'Kopierat till takt '+a],[/^Clear bar (\d+)$/,a=>'Rensa takt '+a],[/^Looping bar (\d+)$/,a=>'Loopar takt '+a],[/^↻ Loop bar (\d+)$/,a=>'↻ Loopa takt '+a],
+[/^Darker rows fit (.+)\.$/,a=>'Mörkare rader passar '+a+'.'],[/^Bar (\d+)(, .+)?$/,(a,b)=>'Takt '+a+(b||'')],[/^Challenge: (.+)$/,a=>'Utmaning: '+tr(a)],
+[/^Question (\d+) of 10, (\d+) right$/,(a,b)=>'Fråga '+a+' av 10, '+b+' rätt'],[/^(\d) of 3 stars$/,a=>a+' av 3 stjärnor'],[/^(.+), (\d) of 3 stars$/,(a,b)=>tr(a)+', '+b+' av 3 stjärnor'],[/^(.+), locked$/,a=>tr(a)+', låst'],
+[/^(.+), step (\d)$/,(a,b)=>a+', steg '+b],[/^Hear (.+)$/,a=>'Hör '+lc(tr(a))],[/^Choir on a piano keyboard, showing (.+)$/,a=>'Kör på ett piano, visar '+a]];
+function tr(x){if(SV[x])return SV[x];for(const[k,f]of RX){const m=x.match(k);if(m)return f(...m.slice(1))}window.__miss?.add(x);return x}
+let sv=false;
+const say=x=>{const m=x.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[2]?m[1]+tr(m[2])+m[3]:x};
+function swap(n){if(n.nodeType===3){if(n._t===n.data&&n._o!==undefined)return;if(n.parentElement?.closest('script,style,textarea,#wO'))return;n._o=n.data;n._t=say(n.data);if(n._t!==n.data)n.data=n._t}
+ else if(n.nodeType===1){const a=n.getAttribute('aria-label');if(a&&a!==n._at){n._ao=a;n._at=say(a);if(a!==n._at)n.setAttribute('aria-label',n._at)}n.childNodes.forEach(swap)}}
+function back(n){if(n.nodeType===3){if(n._o!==undefined){if(n.data===n._t)n.data=n._o;n._o=n._t=undefined}}else if(n.nodeType===1){if(n._at){n.setAttribute('aria-label',n._ao);n._at=n._ao=undefined}n.childNodes.forEach(back)}}
+const eye=new MutationObserver(l=>l.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(swap);else swap(m.target)}));
+function speak(){const on=st.lang?st.lang==='sv':/^sv/i.test(navigator.language||'');document.documentElement.lang=on?'sv':'en';document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lang==='sv')===on));if(on===sv)return;sv=on;
+ if(on){swap(document.body);eye.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label']})}else{eye.disconnect();back(document.body)}}
+const FLAG={en:'<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="7.500"/></svg>',sv:'<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#006aa7"/><path d="M22 0V40M0 20H60" stroke="#fecc02" stroke-width="8"/></svg>'},
+flags=()=>[['en','English'],['sv','Svenska']].map(([k,n])=>`<button data-lang="${k}" aria-label="${n}" aria-pressed="${(k==='sv')===sv}">${FLAG[k]}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-lang]');if(b){st.lang=b.dataset.lang;save();speak()}});
+
 /* ---------- theory ---------- */
 const L='CDEFGAB',LS=[0,2,4,5,7,9,11],MAJ=[0,2,4,5,7,9,11,12,14];
 const acc=d=>d>0?'♯'.repeat(d):'♭'.repeat(-d);
@@ -114,7 +556,7 @@ add('int',[
 ['P5','Perfect 5th',[0,7],[1,5],'Hollow, solid, wide open.','Safe under almost anything: bass lines, power chords.'],
 ['m6','Minor 6th',[0,8],[1,6],'A longing, dramatic reach.','A leap that asks to fall back by a step.'],
 ['M6','Major 6th',[0,9],[1,6],'Warm and generous.','A friendly leap for the opening of a chorus.'],
-['m7','Minor 7th',[0,10],[1,7],'Bluesy, unfinished.','Add it to a chord for soul and groove.'],
+['mi7','Minor 7th',[0,10],[1,7],'Bluesy, unfinished.','Add it to a chord for soul and groove.'],
 ['M7','Major 7th',[0,11],[1,7],'Almost the octave, with a sharp ache.','Dreamy on top of a major chord.'],
 ['P8','Octave',[0,12],[1,8],'The same note, higher.','Double a melody at the octave to make it bigger.']]);
 add('chord',[
@@ -126,7 +568,7 @@ add('chord',[
 ['sus4','Sus4',[0,5,7],[1,4,5],'Leaning, wants to drop.','Play it, then resolve the fourth down to the third.'],
 ['maj7','Major 7',[0,4,7,11],[1,3,5,7],'Soft, nostalgic, late evening.','Turn chord 1 or 4 into this for warmth.'],
 ['m7','Minor 7',[0,3,7,10],[1,3,5,7],'Smooth, relaxed minor.','The default minor chord of soul, house and lo-fi.'],
-['d7','Dominant 7',[0,4,7,10],[1,3,5,7],'Bluesy and pushing forward.','Use it as the 5 chord. It pulls home.'],
+['dom7','Dominant 7',[0,4,7,10],[1,3,5,7],'Bluesy and pushing forward.','Use it as the 5 chord. It pulls home.'],
 ['m7b5','Half-diminished',[0,3,6,10],[1,3,5,7],'Sad and uncertain.','The 2 in a minor 2-5-1.'],
 ['dim7','Diminished 7',[0,3,6,9],[1,3,5,7],'Pure suspense.','Every note can become a leading note: a door to other keys.'],
 ['add9','Add9',[0,4,7,14],[1,3,5,9],'Major with sparkle.','Pop shimmer without the jazz of a 7th.'],
@@ -169,14 +611,14 @@ P('v3','i ♭II (Phrygian)',[[0,m],[1,M],[0,m],[1,M]],'A half step up and back: 
 P('v4','I II (Lydian)',[[0,M],[2,M],[0,M],[2,M]],'Lifts off and hovers.','Film-score wonder.');
 P('v5','i ♭VII (Aeolian)',[[0,m],[10,M],[0,m],[10,M]],'Steady, stoic minor.','Drive it with drums.',1);
 for(let i=0;i<12;i++)I['k'+i]={id:'k'+i,t:'key',n:['C','C♯ / D♭','D','D♯ / E♭','E','F','F♯ / G♭','G','G♯ / A♭','A','A♯ / B♭','B'][i],feel:[0,2,4,5,7,9,11].includes(i)?(i===0?'Just left of the two black keys.':i===5?'Just left of the three black keys.':i===4?'Just right of the two black keys.':i===11?'Just right of the three black keys.':i===2?'Between the two black keys.':'Inside the group of three black keys.'):'One key, two names.',use:'Knowing names fast lets you find any chord without searching.'};
-['maj','min','dim','sus4','maj7','m7','d7'].forEach(q=>I['s'+q]={id:'s'+q,t:'spell',q,n:I[q].n+' shape',feel:I[q].feel,use:I[q].use});
+['maj','min','dim','sus4','maj7','m7','dom7'].forEach(q=>I['s'+q]={id:'s'+q,t:'spell',q,n:I[q].n+' shape',feel:I[q].feel,use:I[q].use});
 ['I','ii','iii','IV','V','vi','vii°'].forEach((n,i)=>I['g'+i]={id:'g'+i,t:'diat',g:i,n:DN[i]+' chord',feel:['Home.','Leads to the fifth chord.','A soft link chord.','Opens outward.','Pulls home.','The relative minor.','Tense: a fifth chord in disguise.'][i],use:'Knowing this in every key lets you move a song to fit a voice.'});
 
 const rng=(p,a)=>a.map(x=>p+x),W=[
 ['Notes','Name notes in a scale',[['n1','First four','deg',['d1','d3','d5','d8']],['n2','First five','deg',rng('d',[1,2,3,4,5])],['n3','Major scale','deg',rng('d',[1,2,3,4,5,6,7,8])],['n4','Minor scale','deg',rng('n',[1,2,3,4,5,6,7,8])]]],
-['Keys','Find notes on the keyboard',[['k1','White keys','key',rng('k',[0,2,4,5,7,9,11])],['k2','All twelve','key',rng('k',[0,1,2,3,4,5,6,7,8,9,10,11])],['k3','Triads','spell',['smaj','smin','sdim','ssus4']],['k4','7th chords','spell',['smaj7','sm7','sd7']],['k5','Chords in a key','diat',rng('g',[0,1,2,3,4,5,6])]]],
-['Intervals','Two notes: how far apart?',[['i1','Four easy','int',['M2','M3','P5','P8']],['i2','Small steps','int',['m2','M2','m3','M3','P4','P5']],['i3','All twelve','int',['m2','M2','m3','M3','P4','TT','P5','m6','M6','m7','M7','P8']]]],
-['Chords','Name the chord type',[['c1','Four basics','chord',['maj','min','dim','aug']],['c2','Sus chords','chord',['maj','min','sus2','sus4']],['c3','7th chords','chord',['maj7','m7','d7','m7b5','dim7']],['c4','Rich chords','chord',['add9','six','maj9','m9','maj7','m7']]]],
+['Keys','Find notes on the keyboard',[['k1','White keys','key',rng('k',[0,2,4,5,7,9,11])],['k2','All twelve','key',rng('k',[0,1,2,3,4,5,6,7,8,9,10,11])],['k3','Triads','spell',['smaj','smin','sdim','ssus4']],['k4','7th chords','spell',['smaj7','sm7','sdom7']],['k5','Chords in a key','diat',rng('g',[0,1,2,3,4,5,6])]]],
+['Intervals','Two notes: how far apart?',[['i1','Four easy','int',['M2','M3','P5','P8']],['i2','Small steps','int',['m2','M2','m3','M3','P4','P5']],['i3','All twelve','int',['m2','M2','m3','M3','P4','TT','P5','m6','M6','mi7','M7','P8']]]],
+['Chords','Name the chord type',[['c1','Four basics','chord',['maj','min','dim','aug']],['c2','Sus chords','chord',['maj','min','sus2','sus4']],['c3','7th chords','chord',['maj7','m7','dom7','m7b5','dim7']],['c4','Rich chords','chord',['add9','six','maj9','m9','maj7','m7']]]],
 ['Modes','Name the scale',[['m1','Four common','mode',['ion','aeo','dor','mix']],['m2','Six modes','mode',['ion','lyd','mix','dor','aeo','phr']],['m3','All seven','mode',['ion','dor','phr','lyd','mix','aeo','loc']],['m4','Extra scales','mode',['har','pen','blu','aeo','phr']]]],
 ['Progressions','Name the chord moves',[['r1','Four chords','num',rng('c',[0,3,4,5])],['r2','Six chords','num',rng('c',[0,1,2,3,4,5])],['r3','Major loops','prog',rng('p',[1,2,3,4,5,6])],['r4','Minor loops','prog',rng('q',[1,2,3,4])],['r5','Two-chord loops','prog',rng('v',[1,2,3,4,5])]]]];
 const LV={};W.forEach(([w,,ls])=>ls.forEach(([id,n,t,pool],i)=>LV[id]={id,n,t,pool,w,prev:i?ls[i-1][0]:null,next:ls[i+1]?.[0]}));
@@ -198,13 +640,13 @@ night:['Starry night',400,'#26408f',dotsAt(PTS,1.6)+'<path d="M310 18a24 24 0 1 
 const wallet=()=>Math.max(0,st.xp-Object.keys(st.own).reduce((a,k)=>a+((HATS[k]||SCENES[k]||[0,0])[1]),0));
 
 /* ---------- saved progress ---------- */
-const KEY='choir-v1',blank=()=>({ep:0,xp:0,stars:{},items:{},conf:{},days:{},streak:0,last:'',best:0,freeze:1,briefs:{},songs:[],cur:'',free:false,inst:'keys',lights:{},own:{},hat:'',scene:'day',t:0});
+const KEY='choir-v1',blank=()=>({ep:0,xp:0,stars:{},items:{},conf:{},days:{},streak:0,last:'',best:0,freeze:1,briefs:{},songs:[],cur:'',free:false,inst:'keys',lights:{},lang:'',own:{},hat:'',scene:'day',t:0});
 const num=x=>Number.isFinite(+x)?+x:0,day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const FL={tri:['Triad',[0,2,4]],sev:['7th',[0,2,4,6],'c3'],sus2:['Sus2',[0,1,4],'c2'],sus4:['Sus4',[0,3,4],'c2'],add9:['Add9',[0,2,4,8],'c4'],nin:['9th',[0,2,4,6,8],'c4']};
 const MD={ion:0,aeo:0,dor:'m1',mix:'m1',lyd:'m2',phr:'m2',loc:'m3',har:'m4'};
 const INST={keys:['Electric keys',1],organ:['Organ',1],strings:['Strings',3],pluck:['Pluck synth',5],glass:['Glass',7]};
 const cleanSong=s=>({id:String(s.id),name:String(s.name||'Untitled').slice(0,40),root:mod(num(s.root)|0,12),mode:s.mode in MD?s.mode:'ion',bpm:Math.min(180,Math.max(50,num(s.bpm)||96)),feel:['held','pulse','arp'].includes(s.feel)?s.feel:'held',beat:!!s.beat,del:!!s.del,t:num(s.t),bars:(s.bars||[]).slice(0,8).map(b=>({c:mod(num(b.c)|0,7),q:b.q in FL?b.q:'tri',m:Array.from({length:8},(_,i)=>{const v=b.m?.[i];return v==null?null:mod(num(v)|0,8)})}))});
-const clean=o=>{const s={...blank(),...(o||{})};['ep','xp','streak','best','freeze','t'].forEach(k=>s[k]=num(s[k]));s.last=String(s.last);if(!(s.hat in HATS))s.hat='';if(!(s.scene in SCENES))s.scene='day';if(!(s.inst in INST))s.inst='keys';s.songs=(s.songs||[]).map(cleanSong).filter(x=>x.bars.length||x.del);return s};
+const clean=o=>{const s={...blank(),...(o||{})};['ep','xp','streak','best','freeze','t'].forEach(k=>s[k]=num(s[k]));s.last=String(s.last);if(!['sv','en'].includes(s.lang))s.lang='';if(!(s.hat in HATS))s.hat='';if(!(s.scene in SCENES))s.scene='day';if(!(s.inst in INST))s.inst='keys';s.songs=(s.songs||[]).map(cleanSong).filter(x=>x.bars.length||x.del);return s};
 const merge=(a,b)=>{a=clean(a);b=clean(b);if(a.ep!==b.ep)return a.ep>b.ep?a:b;const n=a.t>=b.t?a:b,o=n===a?b:a,r=clean(JSON.parse(JSON.stringify(n)));
  r.xp=Math.max(a.xp,b.xp);r.best=Math.max(a.best,b.best);for(const k of['stars','conf','days','briefs','own'])for(const i in o[k])r[k][i]=Math.max(num(r[k][i]),num(o[k][i]));
  for(const i in o.items)if(!r.items[i]||num(o.items[i].n)>num(r.items[i].n))r.items[i]=o.items[i];
@@ -270,7 +712,7 @@ const vo=(r,iv)=>iv.map(s=>60+mod(r+s,12)).sort((a,b)=>a-b),bs=r=>{const p=mod(r
 const cad=(r,mi)=>[[0,mi?m:M],[5,mi?m:M],[7,M],[0,mi?m:M]].map(([s,q],i)=>({t:i*.5,d:.45,n:vo(r+s,Q[q]),b:bs(r+s),v:.75,quiet:1}));
 const scaleIn=(r,mi,q=1)=>(mi?[0,2,3,5,7,8,10,12]:[0,2,4,5,7,9,11,12]).map((x,i)=>({t:i*.24*q,d:i===7?.5*q:.24*q,n:[r+x],v:.6,quiet:1}));
 const chd=(rn,rm,q)=>({n:I[q].iv.map(s=>rm+s),nm:I[q].iv.map((s,i)=>spell(rn,I[q].dg[i],s))});
-const SX={maj:'',min:'m',dim:'dim',sus4:'sus4',maj7:'maj7',m7:'m7',d7:'7'};
+const SX={maj:'',min:'m',dim:'dim',sus4:'sus4',maj7:'maj7',m7:'m7',dom7:'7'};
 const GQ=[M,m,m,M,M,m,'dim'];
 function ask(l,id,fx,fast){const it=I[id],t=it.t;let[rn,rm]=fx||pick(ROOTS);if(it.minor||(it.iv&&['chord','mode'].includes(t)&&(it.iv.includes(3)||it.iv.includes(1)))||(t==='spell'&&I[it.q].iv.includes(3)))rn={'D♭':'C♯','A♭':'G♯'}[rn]||rn;const q={id,l,t,it};
  const others=l.pool.filter(x=>x!==id).map(x=>({x,w:(1+num(st.conf[id+'>'+x]))*(.4+Math.random())})).sort((a,b)=>b.w-a.w).slice(0,3).map(o=>o.x);
@@ -293,7 +735,7 @@ function ask(l,id,fx,fast){const it=I[id],t=it.t;let[rn,rm]=fx||pick(ROOTS);if(i
  if(t==='num'||t==='prog'){q.p=t==='num'?'':'Which progression?';if(t==='num'){q.now=['Listen: '+rn+' major','Which chord of the key?'];q.opts.sort((a,b)=>a.k.slice(1)-b.k.slice(1))};q.h='Hint';const pr=it.pr,off=t==='num'?0:.95;q.hev=()=>pr.map(([s],i)=>({t:i*off,d:.9,n:[60+mod(rm+s,12)]}));q.start=60;q.hi={};
   const dg={0:1,1:2,2:2,3:3,4:3,5:4,7:5,8:6,9:6,10:7},cn=pr.map(([s,k])=>spell(rn,dg[s],s)+(k===m?'m':''));if(t==='num')vo(rm+pr[0][0],Q[pr[0][1]]).forEach(x=>q.hi[x]='');q.info=rn+(it.minor?' minor':' major')+': '+cn.join(' ')}
  if(t==='key'){const x=60+num(id.slice(1))+(Math.random()<.5?12:0);q.p='Which note?';q.start=60;q.pre={[x]:''};q.hi={[x]:it.n.length>1?it.n.slice(0,2):it.n};q.ev=k=>[{t:0,d:1.2,n:[k===id?x:60+num(k.slice(1))]}];q.info=it.n}
- if(t==='spell'){const wq=['maj','min','dim','sus4'].includes(it.q)?['maj','min','dim','sus4']:['maj7','m7','d7'],c=chd(rn,rm,it.q);q.p='Which chord?';q.pre={};q.hi={};c.n.forEach((x,i)=>{q.pre[x]='';q.hi[x]=c.nm[i]});
+ if(t==='spell'){const wq=['maj','min','dim','sus4'].includes(it.q)?['maj','min','dim','sus4']:['maj7','m7','dom7'],c=chd(rn,rm,it.q);q.p='Which chord?';q.pre={};q.hi={};c.n.forEach((x,i)=>{q.pre[x]='';q.hi[x]=c.nm[i]});
   const lab=(r,k)=>r+SX[k],o=new Map([[lab(rn,it.q),[rm,it.q]]]);const cand=shuf([...wq.filter(k=>k!==it.q).map(k=>[rn,rm,k]),...shuf(ROOTS.filter(r=>r[0]!==rn)).slice(0,3).map(r=>[r[0],r[1],it.q])]);for(const[r,mi,k]of cand)if(o.size<4)o.set(lab(r,k),[mi,k]);
   q.ans=lab(rn,it.q);q.opts=shuf([...o.keys()]).map(k=>({k,n:k}));q.ev=k=>{const[mi,z]=o.get(k||q.ans);return[{t:0,d:1.8,n:I[z].iv.map(s=>mi+s)}]};q.info=q.ans+': '+c.nm.join(' ')}
  if(t==='diat'){const g=it.g,ks=GQ.map((k,i)=>spell(rn,i+1,MAJ[i])+SX[k]),c=chd(ks[g].replace(/m$|dim$/,''),60+mod(rm+MAJ[g],12),GQ[g]);q.p=it.n+' in '+rn+' major?';q.ans=ks[g];q.opts=shuf([ks[g],...shuf(ks.filter((_,i)=>i!==g)).slice(0,3)]).map(k=>({k,n:k}));q.start=60;
@@ -448,15 +890,15 @@ let resetArm=0;
 function me(){const L0=lvl(),a=60*(L0-1)**2,z=60*L0**2,it=Object.entries(st.items).filter(([k])=>I[k]),cf=Object.entries(st.conf).sort((a,b)=>num(b[1])-num(a[1])).map(([k,n])=>[...k.split('>'),num(n)]).filter(([x,y])=>I[x]&&I[y]&&I[x].t!=='key').slice(0,4),t=it.reduce((s,[,r])=>s+num(r.n),0),k=it.reduce((s,[,r])=>s+num(r.ok),0),wk=[-6,-5,-4,-3,-2,-1,0].map(o=>[day(o),num(st.days[day(o)])]),mx=Math.max(GOAL,...wk.map(x=>x[1]));
  $('me').innerHTML=`<h1>Level ${L0}</h1><section class="card stack"><div class="bar"><i style="width:${(st.xp-a)/(z-a)*100}%"></i></div><p>Earn ${z-st.xp} more coins for level ${L0+1}.</p>
  <p><b>${streakNow()}</b> day streak, best ${st.best}. ${st.freeze} rest ${st.freeze===1?'day':'days'} saved.</p></section>
- <section class="card stack"><h2>This week</h2><div class="row" style="flex-wrap:nowrap;align-items:end;gap:6px">${wk.map(([d,n])=>`<div style="flex:1;text-align:center" class="small"><b>${n}</b><div style="height:${8+n/mx*80}px;background:var(${n>=GOAL?'--blue':'--soft'});border-radius:8px"></div>${new Date(d+'T12:00').toLocaleDateString('en',{weekday:'short'})}</div>`).join('')}</div><p class="small">Goal: ${GOAL} answers a day.</p></section>
+ <section class="card stack"><h2>This week</h2><div class="row" style="flex-wrap:nowrap;align-items:end;gap:6px">${wk.map(([d,n])=>`<div style="flex:1;text-align:center" class="small"><b>${n}</b><div style="height:${8+n/mx*80}px;background:var(${n>=GOAL?'--blue':'--soft'});border-radius:8px"></div>${new Date(d+'T12:00').toLocaleDateString(sv?'sv':'en',{weekday:'short'})}</div>`).join('')}</div><p class="small">Goal: ${GOAL} answers a day.</p></section>
  ${cf.length?`<section class="card stack"><h2>Sounds you mix up</h2><p>Tap both. Hear the difference.</p>${cf.map(([x,y])=>`<div class="two"><button data-x="${x}" style="background:var(--soft)">${I[x].n}</button><button data-x="${y}" style="background:var(--soft)">${I[y].n}</button></div>`).join('')}</section>`:''}
  <section class="card stack"><h2>Sounds you know</h2>${it.length?`<p>${Math.round(k/t*100)}% right over ${t} answers.</p>`+it.sort((a,b)=>num(a[1].e)-num(b[1].e)).map(([i,r])=>`<div class="it"><span>${I[i].n}${I[i].t==='deg'?I[i].minor?' in a minor key':' in a major key':''}</span><div class="bar"><i style="width:${num(r.e)*100}%"></i></div><button data-x="${i}" aria-label="Hear ${I[i].n}" style="background:var(--soft);padding:0">▶</button></div>`).join(''):'<p>Play your first round and every sound you meet appears here.</p>'}</section>
- <section class="card stack"><label>Instrument for everything<select id="mI">${insts()}</select></label><p class="small">${sync}.</p><div class="two"><button id="mC" style="background:var(--soft)">Copy progress</button><button id="mP" style="background:var(--soft)">Paste progress</button></div><div id="mBox" class="stack" hidden><label id="mL"><span></span><textarea id="mT" rows="3" style="width:100%;border:2px solid #9fd6ec;border-radius:12px;padding:10px;font-size:16px"></textarea></label><button id="mG" class="go">Add this progress</button></div><button id="mR" style="background:var(--soft)">Reset progress</button></section>`.replace('..','.')}
+ <section class="card stack"><div class="row sp"><b>Language</b><div class="flags" style="position:static">${flags()}</div></div><label>Instrument for everything<select id="mI">${insts()}</select></label><p class="small">${sync}.</p><div class="two"><button id="mC" style="background:var(--soft)">Copy progress</button><button id="mP" style="background:var(--soft)">Paste progress</button></div><div id="mBox" class="stack" hidden><label id="mL"><span></span><textarea id="mT" rows="3" style="width:100%;border:2px solid #9fd6ec;border-radius:12px;padding:10px;font-size:16px"></textarea></label><button id="mG" class="go">Add this progress</button></div><button id="mR" style="background:var(--soft)">Reset progress</button></section>`.replace('..','.')}
 $('me').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){const x=b.dataset.x,it=I[x],l=Object.values(LV).find(l=>l.pool.includes(x));choir=null;const s=ROOTS.splice(0,ROOTS.length,['C',60]),q=ask(l,x);ROOTS.splice(0,1,...s);play(q.ev(q.ans))}
  else if(b.id==='mC'){const c='CHOIR1.'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(st))));const manual=()=>{$('mBox').hidden=false;$('mG').hidden=true;$('mL').firstChild.textContent='Copy all of this:';$('mT').value=c;$('mT').select()};navigator.clipboard?.writeText?navigator.clipboard.writeText(c).then(()=>toast('Copied. Now paste it in the other Choir.'),manual):manual()}
  else if(b.id==='mP'){$('mBox').hidden=false;$('mG').hidden=false;$('mL').firstChild.textContent='Paste your progress here:';$('mT').value='';$('mT').focus()}
  else if(b.id==='mG'){try{const t=$('mT').value.trim();if(!t.startsWith('CHOIR1.'))throw 0;const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.slice(7)),c=>c.charCodeAt(0))));o.ep=st.ep;if(st.songs.every(x=>!x.t))st.songs=[];st=merge(st,o);hist=[];save();hud();me();toast('Progress added')}catch(e){toast('That code didn’t work. Copy it again.')}}
- else if(b.id==='mR'){if(Date.now()-resetArm>4000){resetArm=Date.now();b.textContent='Tap again to erase coins, stars and stats. Songs stay.';return}resetArm=0;st={...blank(),ep:st.ep+1,songs:st.songs,cur:st.cur,inst:'keys'};save();hud();me()}};
+ else if(b.id==='mR'){if(Date.now()-resetArm>4000){resetArm=Date.now();b.textContent='Tap again to erase coins, stars and stats. Songs stay.';return}resetArm=0;st={...blank(),ep:st.ep+1,songs:st.songs,cur:st.cur,inst:'keys',lang:st.lang};save();hud();me()}};
 $('me').onchange=e=>{if(e.target.id==='mI'){st.inst=e.target.value;save();choir=null;play([{t:0,d:1.5,n:[60,64,67]}])}};
 
 /* ---------- boot ---------- */
@@ -465,8 +907,8 @@ const route=()=>{const h=location.hash.slice(1);show(['write','shop','me'].inclu
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(loop){stopLoop();if(view==='write')write()}hush();if(view==='round')cue(1);push()}});
 window.claude?.hot?.snapshot?.(()=>({view,bar}));
 if(PWA){addEventListener('popstate',()=>{if(['meet','round','done'].includes(view))show('home')});navigator.serviceWorker?.register('sw.js');navigator.storage?.persist?.()}
-route();
-const quiet=()=>{hud();if(view==='home')home();else if(view==='write'&&!loop&&!['INPUT','SELECT'].includes(document.activeElement?.tagName))write();else if(view==='me')me();else if(view==='shop')shop()};
+$('flags').innerHTML=flags();route();speak();
+const quiet=()=>{speak();hud();if(view==='home')home();else if(view==='write'&&!loop&&!['INPUT','SELECT'].includes(document.activeElement?.tagName))write();else if(view==='me')me();else if(view==='shop')shop()};
 (async()=>{try{const use=window.claude?.use;if(!use)return;use('downloads').then(d=>{dl=d;quiet()}).catch(()=>{});const[db,u]=await Promise.all([use('db'),use('user')]);const id=db&&u&&await u.id();if(!id)return;ref=db.collection('data/users/'+id).doc('progress');
  const un=ref.onSnapshot(s=>{if(ready||s.metadata?.fromCache)return;ready=true;if(s.exists){if((s.data().songs||[]).some(x=>!x.del))st.songs=st.songs.filter(x=>x.t);st=merge(st,JSON.parse(JSON.stringify(s.data())));hist=[];try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}quiet()}sync='Saved to your account';if(st.xp||st.songs.length){dirty=true;push()}setTimeout(()=>un?.(),0)},()=>{})}catch(e){}})();
 }
