@@ -94,7 +94,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 <main id="me" class="stack" hidden></main>
 <main id="shop" class="stack" hidden></main>
 <nav id="nav"><button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z"/></svg>Train</button><button data-v="write"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/></svg>Write</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l1 11H4ZM8.500 9V7a3.500 3.500 0 0 1 7 0v2"/></svg>Shop</button><button data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-10"/></svg>Progress</button></nav>
-<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.507</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
+<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.508</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -892,8 +892,8 @@ function coins(from){if(calm()||!from)return hud();const a=from.getBoundingClien
 
 /* ---------- sound ---------- */
 let ac,out,noise,bus,timers=[];
-/* seconds of silence before the first note. A new view gets longer, so drawing it never eats the attack. Lights and singers wait just as long */
-let lead=.15;const wait=(f,ms)=>setTimeout(f,ms+(lead-.08)*1000),fresh=f=>{lead=.33;try{f()}finally{lead=.15}};
+/* seconds of silence before the first note, so drawing a view, coins and confetti never eats the attack. Lights and singers wait just as long */
+let lead=.33;const wait=(f,ms)=>setTimeout(f,ms+(lead-.08)*1000);
 const V={keys:{w:[['triangle',1,.6,0],['sine',2,.22,3],['sine',1,.35,-3]],a:.004,dec:1.3,sus:.12,lp:[3800,900]},organ:{w:[['sine',1,.5,0],['sine',2,.3,0],['sine',3,.14,0],['sine',4,.08,0]],a:.012,dec:.1,sus:.8,lp:[5000,5000]},strings:{w:[['sawtooth',1,.24,-7],['sawtooth',1,.24,7]],a:.09,dec:.3,sus:.8,lp:[1500,1800]},pluck:{w:[['sawtooth',1,.36,-4],['square',1,.16,4]],a:.003,dec:.5,sus:.05,lp:[5200,500]},glass:{w:[['sine',1,.6,0],['sine',4,.12,0],['sine',2,.12,4]],a:.003,dec:1.8,sus:.05,lp:[8000,4000]}};
 function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();try{navigator.audioSession.type='playback'}catch(e){}
  const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.connect(ac.destination);out=ac.createGain();out.gain.value=.7;out.connect(c);
@@ -901,12 +901,18 @@ function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)(
  const r=ac.createConvolver(),g=ac.createGain();r.buffer=b;g.gain.value=.16;out.connect(r).connect(g).connect(c);
  noise=ac.createBuffer(1,ac.sampleRate*.3|0,ac.sampleRate);const z=noise.getChannelData(0);for(let i=0;i<z.length;i++)z[i]=Math.random()*2-1}
  if(ac.state!=='running')ac.resume();return ac}
+/* headphones and phones doze off in total silence and then swallow the next attack. A hum far too soft to hear (25 Hz plus a trace of noise) keeps them awake. It stops when the app is hidden or left alone for 3 minutes */
+let hum=null,humAt=0,humT;
+function awake(){audio();clearTimeout(humT);humT=setTimeout(doze,18e4);if(hum)return;const n=ac.sampleRate*2|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=.002*Math.sin(100*Math.PI*i/n)+(Math.random()-.5)*2e-4;
+ hum=ac.createBufferSource();hum.buffer=b;hum.loop=true;hum.connect(ac.destination);hum.start();humAt=performance.now()}
+function doze(){clearTimeout(humT);if(hum){hum.stop();hum.disconnect();hum=null}}
+document.addEventListener('pointerdown',awake,true);document.addEventListener('visibilitychange',()=>{if(document.hidden)doze()});
 function hush(){timers.forEach(clearTimeout);timers=[];if(bus){const b=bus;bus=null;b.gain.setTargetAtTime(0,ac.currentTime,.02);setTimeout(()=>b.disconnect(),200)}sing([],1)}
 function tone(mi,t,d,v,inst,to){const p=V[inst]||V.keys,f=440*2**((mi-69)/12),g=ac.createGain(),lp=ac.createBiquadFilter(),end=t+d;lp.type='lowpass';lp.frequency.setValueAtTime(Math.max(p.lp[0],f*2.5),t);lp.frequency.exponentialRampToValueAtTime(Math.max(p.lp[1],f*1.5),t+p.dec);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+p.a);g.gain.setTargetAtTime(v*p.sus,t+p.a,p.dec/2);g.gain.setTargetAtTime(0,end,.07);lp.connect(g).connect(to);
  p.w.forEach(([ty,r,a,de])=>{const o=ac.createOscillator(),k=ac.createGain();o.type=ty;o.frequency.value=f*r;o.detune.value=de;k.gain.value=a;o.connect(k).connect(lp);o.start(t);o.stop(end+.5)})}
 /* events: {t,n:[midi],d,b:bass,show} */
-function play(ev){audio();hush();bus=ac.createGain();bus.connect(out);const t0=ac.currentTime+lead;let end=0;
+function play(ev){awake();lead=Math.max(.33,.9-(performance.now()-humAt)/1000);hush();bus=ac.createGain();bus.connect(out);const t0=ac.currentTime+lead;let end=0;
  ev.forEach(e=>{const v=.42/Math.sqrt(e.n.length);e.n.forEach(x=>tone(x,t0+e.t,e.d,v*(e.v||1),st.inst,bus));if(e.b)tone(e.b,t0+e.t,e.d,.26,st.inst,bus);
   timers.push(wait(()=>sing(e.n,0,e.quiet,e.show),(e.t+.08)*1000));end=Math.max(end,e.t+e.d)});timers.push(wait(()=>sing([],1),end*1000+80))}
 
@@ -1006,7 +1012,7 @@ function begin(l,qs){R={l,qs,log:[],i:0,ok:0,combo:0,top:0,xp:0,miss:[],last:nul
 function nextQ(){if(R.i>=10)return finish();const bk=R.l&&R.back.findIndex(b=>b[1]<=R.i&&b[0]!==R.last),[l,id]=R.qs?R.qs[R.i]:[R.l,bk>=0?R.back.splice(bk,1)[0][0]:weak(R.l.pool,R.last)];R.last=id;R.q=ask(l,id,R.key,R.key&&R.i>0);$('pads').className='pads';R.a=null;R.hp=false;const q=R.q;R.lit=HEAR.includes(q.t)&&lightsOn(q.l);R.eye=R.lit;lamp();dots();$('cheer').textContent='';$('combo').textContent=R.combo>1?R.combo+' in a row':'';
  drawChoir($('stage'),q.start,q.pre||(q.steps?Object.fromEntries(Object.entries(q.steps).filter(e=>e[1]==='~1')):{})); /* only home is marked until the answer is given */
 if(q.pre){choir.reveal=true;fix(q.pre)}
- $('say').innerHTML=`<h2 id="cue">${q.p}</h2>`;$('pads').innerHTML=q.opts.map((o,i)=>`<button data-k="${i}">${o.n}</button>`).join('');$('again').hidden=!!q.mute;$('help').hidden=!q.hev;$('help').textContent=q.h||'';$('next').hidden=true;if(!q.mute)fresh(playQ);else hush()}
+ $('say').innerHTML=`<h2 id="cue">${q.p}</h2>`;$('pads').innerHTML=q.opts.map((o,i)=>`<button data-k="${i}">${o.n}</button>`).join('');$('again').hidden=!!q.mute;$('help').hidden=!q.hev;$('help').textContent=q.h||'';$('next').hidden=true;if(!q.mute)playQ();else hush()}
 const cue=on=>{const q=R?.q;if(!q?.now||R.a||!$('cue'))return;$('cue').textContent=q.now[on];[...$('pads').children].forEach(b=>b.disabled=!on)};
 function playQ(){const q=R.q,ev=q.ev(q.ans);play(ev);if(q.now&&!R.a){cue(0);timers.push(wait(()=>cue(1),(ev.at(-1).t+.08)*1000))}}
 $('lamp').onclick=()=>{const l=R.q.l,on=!lightsOn(l);st.lights={...st.lights,[l.id]:on};save();R.lit=on;if(on&&!R.a)R.eye=true;lamp();toast(on?'Key lights on':'By ear: +5 coins');if(!R.a)playQ()};
@@ -1098,7 +1104,7 @@ function drum(t,k){if(k==='k'){const o=ac.createOscillator(),g=ac.createGain();o
 const chordHits=(s,i)=>s.feel==='held'?(i===0?[8]:null):s.feel==='pulse'?([0,3,6].includes(i)?[i===6?2:3]:null):[1];
 const noteLen=(m,i)=>{let n=1;while(n<4&&i+n<8&&m[i+n]==null)n++;return n};
 function go(m){if(loop?.mode===m)stopLoop();else if(loop){loop.mode=m;loop.b=bar}else startLoop(m);write()}
-function startLoop(m){audio();hush();choir=null;const g=ac.createGain();g.connect(out);at=null;loop={g,mode:m,b:m==='bar'?bar:0,i:0,t:ac.currentTime+.15,h:[]};loop.id=setInterval(sched,30);sched()}
+function startLoop(m){awake();hush();choir=null;const g=ac.createGain();g.connect(out);at=null;loop={g,mode:m,b:m==='bar'?bar:0,i:0,t:ac.currentTime+.15,h:[]};loop.id=setInterval(sched,30);sched()}
 function sched(){while(loop&&loop.t<ac.currentTime+.16){const s=song,e=30/s.bpm,n=s.bars.length,bi=loop.b%n,i=loop.i,b=s.bars[bi],c=chord(s,b),t=loop.t,h=chordHits(s,i),v=cv(c);
  if(i===0||(i===4&&s.feel!=='held'))tone(bs(c.r),t,e*(s.feel==='held'?7.6:3.6),.3,st.inst,loop.g);
  if(h){if(s.feel==='arp')tone(v[i%v.length],t,e*1.5,.18,st.inst,loop.g);else v.forEach(x=>tone(x,t,e*h[0]*.92,.3/Math.sqrt(v.length),st.inst,loop.g))}
@@ -1186,7 +1192,7 @@ function lesson(){const[name,slides,quiz]=TALE[sl.c],n=slides.length+1;
  $('school').innerHTML=`<div class="row" style="flex-wrap:nowrap"><button id="scq" aria-label="Back">✕</button><div id="sdots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<=(sl.q?n-1:sl.i)?'y':''}"></i>`).join('')}</div></div><h2 style="text-align:center">${name}</h2><div id="scst"></div>
  ${sl.q?`<div class="card"><p class="txt" id="sct">${quiz[0]}</p></div><div class="pads three dn">${quiz[1].map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div>`:`<div class="card"><p class="txt" id="sct" aria-live="polite">${slides[sl.i][0]}</p></div>`}
  <div class="foot">${sl.q?'':`<button id="scb" ${sl.i?'':'disabled'}>Back</button><button id="scp">Play again</button><button id="scn" class="go">Next</button>`}</div>`;
- fresh(()=>{if(sl.q){hush();if(isScale(quiz[3]))play(climb(quiz[3]));else{sit(quiz[3],null,sl.c===0);play([both(place(quiz[3]))])}}else tell()})}
+ if(sl.q){hush();if(isScale(quiz[3]))play(climb(quiz[3]));else{sit(quiz[3],null,sl.c===0);play([both(place(quiz[3]))])}}else tell()}
 $('school').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[,slides,quiz]=TALE[sl.c];
  if(b.id==='scq')show('home');else if(b.id==='scp')tell();else if(b.id==='scb'){sl.i--;lesson()}else if(b.id==='scn'){if(sl.i<slides.length-1)sl.i++;else sl.q=true;lesson()}
  else if(b.dataset.go==='next')school(sl.c+1);else if(b.dataset.go==='home')show('home');
