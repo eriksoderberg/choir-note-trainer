@@ -60,7 +60,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 .card select,.card input{background:var(--soft)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:14px;font-weight:600;display:grid;gap:4px}
 .flags{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;gap:2px}.flags[style]{transform:none}.flags button{background:none;padding:0;width:44px;display:grid;place-items:center}.flags svg{width:34px;height:23px;border-radius:5px;opacity:.55}.flags [aria-pressed=true] svg{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
 #info{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;background:none;display:grid;place-items:center}#info span{width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--sh);display:grid;place-items:center;font:italic 700 22px/1 Georgia,'Times New Roman',serif;color:var(--ink);padding-right:2px}
-#about{border:0;border-radius:24px;padding:20px;width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink)}#about::backdrop{background:rgb(11 42 60/.55)}#about h2{color:var(--ink);text-shadow:none}#about dl{margin:16px 0;display:grid;gap:12px}#about dt{font-size:14px}#about dd{margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}#about dd button{background:var(--soft);flex:none;font-size:14px}
+#about{border:0;border-radius:24px;padding:20px;width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink)}#about::backdrop{background:rgb(11 42 60/.55)}#about h2{color:var(--ink);text-shadow:none}#abP{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;margin-top:16px;text-decoration:none;font-size:18px}#abP svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#about dl{margin:16px 0;display:grid;gap:12px}#about dt{font-size:14px}#about dd{margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}#about dd button{background:var(--soft);flex:none;font-size:14px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) 34% 44px;gap:10px;align-items:center}
 .it .bar{flex:none}#toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:480px;margin:auto;background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-weight:600;z-index:9}
 .stars{display:flex;justify-content:center;gap:6px}.stars svg{width:84px;height:84px;animation:star .5s backwards cubic-bezier(.3,1.7,.6,1)}.stars svg:nth-child(2){width:104px;height:104px;animation-delay:.25s}.stars svg:nth-child(3){animation-delay:.5s}@keyframes star{from{transform:scale(0) rotate(-90deg)}}
@@ -93,7 +93,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 <main id="me" class="stack" hidden></main>
 <main id="shop" class="stack" hidden></main>
 <nav id="nav"><button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z"/></svg>Train</button><button data-v="write"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/></svg>Write</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l1 11H4ZM8.500 9V7a3.500 3.500 0 0 1 7 0v2"/></svg>Shop</button><button data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-10"/></svg>Progress</button></nav>
-<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><dl><div><dt>Buy the choir a coffee with PayPal, or send feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small" style="margin-bottom:16px">Developed by Erik Söderberg 2026</p><button class="go" id="abX" style="width:100%">Close</button></dialog>
+<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.1</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -107,7 +107,8 @@ const SV={
  "About Choir": "Om Choir",
  "Developed by Erik Söderberg 2026": "Utvecklat av Erik Söderberg 2026",
  "Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!": "Att känna igen noter på papper är bra, men jag ville också kunna känna igen dem bara genom att höra dem. Så jag gjorde den här lilla kören att öva med. Hoppas att du också gillar den!",
- "Buy the choir a coffee with PayPal, or send feedback:": "Bjud kören på en kaffe via PayPal, eller skicka feedback:",
+ "Buy the choir a coffee": "Bjud kören på en kaffe",
+ "Feedback:": "Feedback:",
  "Copy": "Kopiera",
  "Copied": "Kopierat",
  "Close": "Stäng",
@@ -872,8 +873,8 @@ const rec=id=>st.items[id]||{n:0,ok:0,e:.3};
 const weak=(pool,last)=>{const a=pool.filter(x=>x!==last).map(x=>[x,(1.15-num(rec(x).e))**1.5]);let r=Math.random()*a.reduce((s,x)=>s+x[1],0);for(const[x,w]of a)if((r-=w)<=0)return x;return a[0][0]};
 
 /* ---------- views ---------- */
-const views=['home','school','meet','round','done','write','shop','me'];let view='home',R=null;
-function show(v){stopLoop();hush();view=v;views.forEach(x=>$(x).hidden=x!==v);trying={};$('nav').hidden=v==='round'||v==='school';$('hud').hidden=v==='write';hud();document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v||(b.dataset.v==='home'&&['meet','done'].includes(v))?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);if(PWA&&['meet','round','done','school'].includes(v)&&!history.state?.sub)history.pushState({sub:1},'');({home,write,shop,me})[v]?.()}
+const views=['home','school','meet','round','done','write','shop','me'];let renew=()=>{},view='home',R=null;
+function show(v){stopLoop();hush();view=v;views.forEach(x=>$(x).hidden=x!==v);trying={};$('nav').hidden=v==='round'||v==='school';$('hud').hidden=v==='write';hud();document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v||(b.dataset.v==='home'&&['meet','done'].includes(v))?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);if(v==='home')setTimeout(()=>renew());if(PWA&&['meet','round','done','school'].includes(v)&&!history.state?.sub)history.pushState({sub:1},'');({home,write,shop,me})[v]?.()}
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const seen=()=>Object.values(LV).filter(l=>st.stars[l.id]!==undefined);
 function home(){const td=num(st.days[day()]);$('goalT').textContent=Math.min(td,GOAL)+' of '+GOAL+' answers'+(td>=GOAL?', done':'');$('goalB').style.width=Math.min(100,td/GOAL*100)+'%';
@@ -1079,7 +1080,12 @@ $('nav').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){if(loca
 const route=()=>{const h=location.hash.slice(1);show(['write','shop','me'].includes(h)?h:'home')};addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(loop){stopLoop();if(view==='write')write()}hush();if(view==='round')cue(1);push()}});
 window.claude?.hot?.snapshot?.(()=>({view,bar}));
-if(PWA){addEventListener('popstate',()=>{if(['meet','round','done','school'].includes(view))show('home')});navigator.serviceWorker?.register('sw.js');navigator.storage?.persist?.()}
+if(PWA){addEventListener('popstate',()=>{if(['meet','round','done','school'].includes(view))show('home')});
+ /* fetch new versions when the app is opened or brought back; swap to them on the start page, never mid-round */
+ const sw=navigator.serviceWorker;if(sw){let had=!!sw.controller,fresh=false;renew=()=>{if(fresh&&view==='home'&&!document.hidden&&!$('about').open){fresh=false;location.reload()}};
+  sw.addEventListener('controllerchange',()=>{if(had){fresh=true;renew()}had=true});
+  const look4=sw.register('sw.js',{updateViaCache:'none'});look4.catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)look4.then(x=>x.update()).catch(()=>{}).then(()=>renew())});$('about').addEventListener('close',()=>renew())}
+ navigator.storage?.persist?.()}
 $('info').onclick=()=>$('about').showModal();
 $('about').onclick=e=>{const b=e.target.closest('button');if(e.target===$('about')||b?.id==='abX')$('about').close();else if(b?.dataset.copy){const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1800)},pickText=()=>getSelection().selectAllChildren(b.previousElementSibling);navigator.clipboard?.writeText?navigator.clipboard.writeText(b.dataset.copy).then(ok,pickText):pickText()}};
 $('flags').innerHTML=flags();route();speak();
