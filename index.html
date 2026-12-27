@@ -79,6 +79,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
  <div class="bar"><i id="goalB"></i></div>
  <button class="go" id="cont" style="min-height:56px;font-size:18px"></button><button id="mix" style="background:var(--soft)">Mix: practise the tricky ones</button></section>
  <section class="card stack" id="tale" style="gap:8px"></section>
+ <section class="card stack" id="tale2" style="gap:8px"></section>
  <div id="worlds" class="stack"></div>
 </main>
 <main id="meet" class="stack" hidden></main>
@@ -93,7 +94,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 <main id="me" class="stack" hidden></main>
 <main id="shop" class="stack" hidden></main>
 <nav id="nav"><button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z"/></svg>Train</button><button data-v="write"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/></svg>Write</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l1 11H4ZM8.500 9V7a3.500 3.500 0 0 1 7 0v2"/></svg>Shop</button><button data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-10"/></svg>Progress</button></nav>
-<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.501</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
+<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.502</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -104,6 +105,60 @@ let toastT;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clea
 const PWA=document.documentElement.dataset.app==='1';
 /* ---------- language: every text is written in English and shown through this table ---------- */
 const SV={
+ "Same notes, new home": "Samma toner, nytt hem",
+ "White keys from D to D. What is the scale called?": "Vita tangenter från D till D. Vad heter skalan?",
+ "A scale is a staircase of notes. It starts at home and climbs up to the next home.": "En skala är en trappa av toner. Den börjar hemma och klättrar upp till nästa hem.",
+ "Play only white keys, from C to C. That is Ionian, better known as the major scale.": "Spela bara vita tangenter, från C till C. Det är jonisk, mer känd som vanlig dur.",
+ "The same white keys, but start and end on D. Now D feels like home. That is Dorian!": "Samma vita tangenter, men börja och sluta på D. Nu känns D som hemma. Det är dorisk!",
+ "Start on G instead and you get Mixolydian. Same notes, new home, new feeling!": "Börja på G i stället, så blir det mixolydisk. Samma toner, nytt hem, ny känsla!",
+ "Ionian": "Jonisk",
+ "Those odd names": "De konstiga namnen",
+ "What does mixo mean?": "Vad betyder mixo?",
+ "Ionian, Dorian, Aeolian: the names come from peoples in ancient Greece.": "Jonisk, dorisk, eolisk: namnen kommer från folk i antikens Grekland.",
+ "Phrygia and Lydia were old kingdoms in what is now Turkey.": "Frygien och Lydien var gamla riken i det som nu är Turkiet.",
+ "Mixo means mixed. So Mixolydian is “mixed Lydian”!": "Mixo betyder blandad. Mixolydisk är alltså ”blandad lydisk”!",
+ "Musicians borrowed the names much later. They don’t tell you how a scale sounds. They are just names!": "Musiker lånade namnen långt senare. De säger inget om hur skalan låter. De är bara namn!",
+ "Mixed": "Blandad",
+ "Happy": "Glad",
+ "High": "Hög",
+ "The happy family": "Den glada familjen",
+ "Who gets smaller in Mixolydian?": "Vem blir mindre i mixolydisk?",
+ "Ionian is the plain major scale. Big Thea makes it happy.": "Jonisk är den vanliga durskalan. Stora Tess gör den glad.",
+ "Lydian: the fourth moves one key up, and gets bigger. Dreamy, almost floating!": "Lydisk: fyran går en tangent upp och blir större. Drömskt, nästan svävande!",
+ "Mixolydian: big Sven moves one key down, and gets smaller. Still happy, but more rock!": "Mixolydisk: stora Seppo går en tangent ner och blir mindre. Fortfarande glad, men mer rock!",
+ "The sad family": "Den ledsna familjen",
+ "What makes Dorian brighter than plain minor?": "Vad gör dorisk ljusare än vanlig moll?",
+ "Aeolian is the plain minor scale. Small Thea makes it sad.": "Eolisk är den vanliga mollskalan. Lilla Tess gör den ledsen.",
+ "Dorian: the sixth moves one key up. A bit of light in the dark!": "Dorisk: sexan går en tangent upp. Lite ljus i mörkret!",
+ "Phrygian: the second moves one key down, close to Ruth. Dark and exciting!": "Frygisk: tvåan går en tangent ner, tätt intill Greta. Mörkt och spännande!",
+ "A higher second": "En högre tvåa",
+ "A higher fifth": "En högre kvint",
+ "A higher sixth": "En högre sexa",
+ "Mixolydian or Dorian?": "Mixolydisk eller dorisk?",
+ "Which note is different in Mixolydian and Dorian?": "Vilken ton skiljer mixolydisk och dorisk?",
+ "Here is Mixolydian. Listen: it sounds happy, with small Sven at the top.": "Här är mixolydisk. Lyssna: den låter glad, med lille Seppo högt upp.",
+ "And here is Dorian. Only one singer has moved! Can you see who?": "Och här är dorisk. Bara en sångare har flyttat sig! Ser du vem?",
+ "It’s Thea! Big Thea: Mixolydian. Small Thea: Dorian. Everything else is the same.": "Det är Tess! Stor Tess: mixolydisk. Liten Tess: dorisk. Allt annat är likadant.",
+ "So listen for Thea. Is she happy? Mixolydian! Is she sad? Dorian!": "Så lyssna efter Tess. Är hon glad? Mixolydisk! Är hon ledsen? Dorisk!",
+ "The third": "Tersen",
+ "The fifth": "Kvinten",
+ "The seventh": "Septiman",
+ "From light to dark": "Från ljus till mörk",
+ "Which scale is the brightest?": "Vilken skala är ljusast?",
+ "Lydian is the brightest of them all. Now we turn down the light, one singer at a time.": "Lydisk är ljusast av alla. Nu dämpar vi ljuset, en sångare i taget.",
+ "The fourth moves down: Ionian, plain major.": "Fyran går ner: jonisk, vanlig dur.",
+ "Sven moves down: Mixolydian.": "Seppo går ner: mixolydisk.",
+ "Thea moves down, and the sun goes behind a cloud: Dorian.": "Tess går ner, och solen går i moln: dorisk.",
+ "The sixth moves down: Aeolian, plain minor.": "Sexan går ner: eolisk, vanlig moll.",
+ "The second moves down: Phrygian.": "Tvåan går ner: frygisk.",
+ "Last of all, Finn moves down: Locrian, the darkest one. Nobody feels at home here!": "Sist går Kvintus ner: lokrisk, den mörkaste. Här känner sig ingen hemma!",
+ "Three extra scales": "Tre extra skalor",
+ "How many notes are there in a pentatonic scale?": "Hur många toner finns i en pentatonisk skala?",
+ "Harmonic minor: plain minor, but Sven moves one key up. Hear how he pulls towards home!": "Harmonisk moll: vanlig moll, men Seppo går en tangent upp. Hör hur han drar mot hemma!",
+ "Pentatonic: penta means five. The second and the sixth take a break. Almost impossible to play wrong!": "Pentatonisk: penta betyder fem. Tvåan och sexan tar rast. Nästan omöjligt att spela fel!",
+ "Blues scale: the pentatonic plus one gritty note, ♭5. That is the blue note!": "Bluesskala: den pentatoniska plus en smutsig ton, ♭5. Den kallas blue note!",
+ "Scale school": "Skalskolan",
+ "What is Mixolydian, and why is it called that?": "Vad är mixolydisk, och varför heter det så?",
  "Ruth stands on 1. Let’s count up the scale: 1, 2, 3, 4, 5, 6, 7.": "Greta står på 1. Vi räknar uppåt i skalan: 1, 2, 3, 4, 5, 6, 7.",
  "After 7 we meet Ruth again, one floor up. That is 8: the same note, only higher.": "Efter 7 möter vi Greta igen, en våning upp. Det är 8: samma ton, bara högre.",
  "We keep counting. The next note is 9. This is where Nina lives!": "Vi fortsätter att räkna. Nästa ton är 9. Där bor Nonna!",
@@ -895,7 +950,7 @@ const seen=()=>Object.values(LV).filter(l=>st.stars[l.id]!==undefined);
 function home(){const td=num(st.days[day()]);$('goalT').textContent=Math.min(td,GOAL)+' of '+GOAL+' answers'+(td>=GOAL?', done':'');$('goalB').style.width=Math.min(100,td/GOAL*100)+'%';
  const nl=nextLv();$('cont').textContent=nl?(seen().length?'Next: ':'Start: ')+nl.w+', '+nl.n:'Play a mix';$('mix').hidden=!seen().length||!nl;
  drawChoir($('homeStage'),60);
- $('tale').innerHTML=schoolCard();
+ $('tale').innerHTML=schoolCard(0,BOOK,'Choir school','Why is it called sus, dim or 9? Meet the choir.');$('tale2').innerHTML=schoolCard(BOOK,TALE.length,'Scale school','What is Mixolydian, and why is it called that?');
  $('worlds').innerHTML=W.map(([w,d,ls])=>`<section class="card stack" style="gap:8px"><div><h2>${w}</h2><p class="small">${d}</p></div><div class="lv">${ls.map(([id],i)=>{const l=LV[id],o=open(l),k=num(st.stars[id]);return`<button data-l="${id}" class="${!o?'lock':l===nl?'nx':k?'got':''}" aria-label="${l.n}, ${o?k+' of 3 stars':'locked'}"><span class="nd">${o?i+1:'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.600"/></svg>'}</span><span class="st">${o?[1,2,3].map(j=>STAR(j<=k,1)).join(''):''}</span><span>${l.n}</span></button>`}).join('')}</div></section>`).join('')}
 const PATH=['n1','c1','n2','k1','i1','r1','k3','c2','n3','i2','r2','m1','k2','c3','r3','n4','m2','r4','k4','i3','c4','r5','m3','k5','m4'],nextLv=()=>PATH.map(i=>LV[i]).find(l=>open(l)&&!num(st.stars[l.id]));
 $('cont').onclick=()=>{const l=nextLv();l?meet(l):$('mix').onclick()};
@@ -903,7 +958,7 @@ $('hud').onclick=e=>{if(e.target.closest('button')&&view!=='round')location.hash
 document.addEventListener('pointerdown',e=>{const k=e.target.closest?.('.k');if(!k)return;audio();tone(+k.dataset.m,ac.currentTime+.01,.5,.32,st.inst,out);k.classList.add('lit');setTimeout(()=>k.classList.remove('lit'),350)});
 $('worlds').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=LV[b.dataset.l];open(l)?meet(l):toast('First get a star in “'+LV[l.prev].n+'”')};
 $('mix').onclick=()=>{const s=seen();if(!s.length)return meet(LV.n1);const c=[];s.forEach(l=>l.pool.forEach(x=>c.push([l,x,num(rec(x).e)+Math.random()*.35])));c.sort((a,b)=>a[2]-b[2]);const u=new Set(),qs=[];for(const[l,x]of c)if(!u.has(x)&&qs.length<10){u.add(x);qs.push([l,x])}while(qs.length<10){const[l,x]=pick(c);qs.push([l,x])}begin(null,shuf(qs))};
-const STORY={n1:0,c1:2,c2:3,c3:4,c4:6,k3:1,k4:7};
+const STORY={n1:0,c1:2,c2:3,c3:4,c4:6,k3:1,k4:7,m1:8,m2:12,m3:13,m4:14};
 function meet(l){show('meet');$('meet').innerHTML=`<div class="row"><button data-b>Back</button></div><h1 style="font-size:28px">${l.n}</h1><div id="mst"></div>${l.id in STORY?'<button data-story>Story: why that name?</button>':''}<p>${{deg:'You hear a scale, then one note. Name its place in the scale.',num:'You hear a key, then one chord. Name it.',prog:'Example in C: 2-5-1 is Dm, G, C.',int:'Two notes. How far apart?',chord:'One chord. Name its type.',mode:'One scale. Name it.',key:'Name the lit key.',spell:'Name the lit chord.',diat:'Name the chord.'}[l.t]}</p><button class="go" data-s>Start</button><div class="meet">${l.pool.map(x=>`<button data-x="${x}"><b>${I[x].n}</b><span>${I[x].feel}</span></button>`).join('')}</div>`;
  drawChoir($('mst'),60);$('meet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('b'in b.dataset)show('home');else if('story'in b.dataset)school(STORY[l.id]);else if('s'in b.dataset)begin(l);else{const x=b.dataset.x,it=I[x];let ev,hi={};
   if(it.t==='key'){const n=60+num(x.slice(1));hi[n]=it.n.slice(0,2);ev=[{t:0,d:1.2,n:[n]}]}
@@ -1038,7 +1093,7 @@ $('shop').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.
  const y=scrollY;shop();scrollTo(0,y)};
 
 /* ---------- choir school: a story told by the singers ---------- */
-const WHO=['Ruth','Thea','Finn','Sven','Nina'],SEMI={'1':0,'♭3':3,'3':4,'2':2,'4':5,'♭5':6,'5':7,'♯5':8,'♭♭7':9,'♭7':10,'7':11,'9':14},EIGHT=[0,2,4,5,7,9,11];
+const WHO=['Ruth','Thea','Finn','Sven','Nina'],SEMI={'1':0,'♭3':3,'3':4,'2':2,'4':5,'♭5':6,'5':7,'♯5':8,'♭♭7':9,'♭7':10,'7':11,'9':14,'♭2':1,'♯4':6,'♭6':8,'6':9,'8':12},EIGHT=[0,2,4,5,7,9,11];
 /* slide: [text, singers' places, how it sounds]; the last row of a chapter is its question */
 const TALE=[
 ['Meet the choir',[['This is Ruth. She is the root. The chord gets its first name from her. She stands on C, so it’s a C chord.','1'],['Count up the scale from Ruth: 1, 2, 3, 4, 5, 6, 7. Those numbers are the whole secret.','1','count7'],['Thea stands on 3. She is called the third.','1 3'],['Finn stands on 5. He is called the fifth. Three singers make a triad!','1 3 5']],['Who stands on 3 (the third)?',['Ruth','Thea','Finn'],1,'1 3 5','1 3 5']],
@@ -1048,9 +1103,17 @@ const TALE=[
 ['Sven joins',[['Sven wants to sing too. He stands on 7, one key below Ruth’s high note. Dreamy! That is Cmaj7.','1 3 5 7'],['Sven moves one key down, to ♭7, and gets smaller. Now it’s bluesy. That is plain C7.','1 3 5 ♭7','move'],['Easy to remember: 7 = small Sven. maj7 = big Sven.','1 3 5 ♭7','swap'],['Small Thea and small Sven together: Cm7. Smooth!','1 ♭3 5 ♭7','move']],['Sven is small. What is the chord called?',['Cmaj7','C7','Csus4'],1,'1 3 5 ♭7','1 3 5 ♭7']],
 ['Nina upstairs',[['Ruth stands on 1. Let’s count up the scale: 1, 2, 3, 4, 5, 6, 7.','1','count7'],['After 7 we meet Ruth again, one floor up. That is 8: the same note, only higher.','1','octave'],['We keep counting. The next note is 9. This is where Nina lives!','1 - - - 9','count9'],['Listen to 2, and then 9. It’s the same note! 9 is just one floor higher.','1 - - - 9','pair 2 9'],['One floor is 7 steps in the scale. So go 7 steps back from 9 and you land on 2.','1 - - - 9','link 2 9']],['9 is the same note as which number?',['2','4','6'],0,'1 - - - 9','1 - - - 9']],
 ['Why 9?',[['Here is happy C major: Ruth, Thea and Finn.','1 3 5'],['Nina joins in from upstairs. Now it’s called Cadd9. Add means that she is added.','1 3 5 - 9','move'],['Why not just say 2? Because in sus2, Thea leaves her place and goes to 2.','1 2 5','from 1 3 5'],['With a 9, Thea stays on 3, and Nina sings above her.','1 3 5 - 9','move'],['If small Sven joins too, it’s called C9. Now the whole gang sings!','1 3 5 ♭7 9','move'],['There are notes even higher up. Go 7 steps back from 11 and you land on 4.','1','link 4 11'],['And 7 steps back from 13 you land on 6. The same trick every time!','1','link 6 13']],['Who sings in C9, but not in Cadd9?',['Thea','Sven','Finn'],1,'1 3 5 - 9','1 3 5 ♭7 9']],
-['Read any chord',[['Every name is a recipe. Read it from left to right. C: Ruth stands on C.','1 3 5'],['m: Thea gets smaller. Cm.','1 ♭3 5','move'],['7: small Sven joins. Cm7.','1 ♭3 5 ♭7','move'],['♭5: Finn gets smaller. Cm7♭5. Scary name, easy recipe!','1 ♭3 ♭5 ♭7','move'],['One more: Cdim7. Everyone squeezes, and Sven gets extra small: one more key down.','1 ♭3 ♭5 ♭♭7','move']],['Fm7: who got smaller?',['Only Finn','Only Ruth','Thea and Sven'],2,'1 3 5 7','1 ♭3 5 ♭7']]];
+['Read any chord',[['Every name is a recipe. Read it from left to right. C: Ruth stands on C.','1 3 5'],['m: Thea gets smaller. Cm.','1 ♭3 5','move'],['7: small Sven joins. Cm7.','1 ♭3 5 ♭7','move'],['♭5: Finn gets smaller. Cm7♭5. Scary name, easy recipe!','1 ♭3 ♭5 ♭7','move'],['One more: Cdim7. Everyone squeezes, and Sven gets extra small: one more key down.','1 ♭3 ♭5 ♭♭7','move']],['Fm7: who got smaller?',['Only Finn','Only Ruth','Thea and Sven'],2,'1 3 5 7','1 ♭3 5 ♭7']],
+['Same notes, new home',[['A scale is a staircase of notes. It starts at home and climbs up to the next home.','1 2 3 4 5 6 7 8','scale'],['Play only white keys, from C to C. That is Ionian, better known as the major scale.','C:1 2 3 4 5 6 7 8','scale'],['The same white keys, but start and end on D. Now D feels like home. That is Dorian!','D:1 2 ♭3 4 5 6 ♭7 8','scale'],['Start on G instead and you get Mixolydian. Same notes, new home, new feeling!','G:1 2 3 4 5 6 ♭7 8','scale']],['White keys from D to D. What is the scale called?',['Ionian','Dorian','Mixolydian'],1,'D:1 2 ♭3 4 5 6 ♭7 8','D:1 2 ♭3 4 5 6 ♭7 8']],
+['Those odd names',[['Ionian, Dorian, Aeolian: the names come from peoples in ancient Greece.','1 2 ♭3 4 5 6 ♭7 8','scale'],['Phrygia and Lydia were old kingdoms in what is now Turkey.','1 ♭2 ♭3 4 5 ♭6 ♭7 8','scale'],['Mixo means mixed. So Mixolydian is “mixed Lydian”!','1 2 3 4 5 6 ♭7 8','scale'],['Musicians borrowed the names much later. They don’t tell you how a scale sounds. They are just names!','1 2 3 4 5 6 7 8','scale']],['What does mixo mean?',['Mixed','Happy','High'],0,'1 2 3 4 5 6 ♭7 8','1 2 3 4 5 6 ♭7 8']],
+['The happy family',[['Ionian is the plain major scale. Big Thea makes it happy.','1 2 3 4 5 6 7 8','scale @3'],['Lydian: the fourth moves one key up, and gets bigger. Dreamy, almost floating!','1 2 3 ♯4 5 6 7 8','scale 1 2 3 4 5 6 7 8'],['Mixolydian: big Sven moves one key down, and gets smaller. Still happy, but more rock!','1 2 3 4 5 6 ♭7 8','scale 1 2 3 4 5 6 7 8']],['Who gets smaller in Mixolydian?',['Thea','Finn','Sven'],2,'1 2 3 4 5 6 7 8','1 2 3 4 5 6 ♭7 8']],
+['The sad family',[['Aeolian is the plain minor scale. Small Thea makes it sad.','1 2 ♭3 4 5 ♭6 ♭7 8','scale @♭3'],['Dorian: the sixth moves one key up. A bit of light in the dark!','1 2 ♭3 4 5 6 ♭7 8','scale 1 2 ♭3 4 5 ♭6 ♭7 8'],['Phrygian: the second moves one key down, close to Ruth. Dark and exciting!','1 ♭2 ♭3 4 5 ♭6 ♭7 8','scale 1 2 ♭3 4 5 ♭6 ♭7 8']],['What makes Dorian brighter than plain minor?',['A higher second','A higher fifth','A higher sixth'],2,'1 2 ♭3 4 5 ♭6 ♭7 8','1 2 ♭3 4 5 6 ♭7 8']],
+['Mixolydian or Dorian?',[['Here is Mixolydian. Listen: it sounds happy, with small Sven at the top.','1 2 3 4 5 6 ♭7 8','scale @♭7'],['And here is Dorian. Only one singer has moved! Can you see who?','1 2 ♭3 4 5 6 ♭7 8','scale?1 2 3 4 5 6 ♭7 8'],['It’s Thea! Big Thea: Mixolydian. Small Thea: Dorian. Everything else is the same.','1 2 ♭3 4 5 6 ♭7 8','ab 3 ♭3'],['So listen for Thea. Is she happy? Mixolydian! Is she sad? Dorian!','1 2 3 4 5 6 ♭7 8','scale 1 2 ♭3 4 5 6 ♭7 8']],['Which note is different in Mixolydian and Dorian?',['The third','The fifth','The seventh'],0,'1 2 3 4 5 6 ♭7 8','1 2 ♭3 4 5 6 ♭7 8']],
+['From light to dark',[['Lydian is the brightest of them all. Now we turn down the light, one singer at a time.','1 2 3 ♯4 5 6 7 8','scale'],['The fourth moves down: Ionian, plain major.','1 2 3 4 5 6 7 8','scale 1 2 3 ♯4 5 6 7 8'],['Sven moves down: Mixolydian.','1 2 3 4 5 6 ♭7 8','scale 1 2 3 4 5 6 7 8'],['Thea moves down, and the sun goes behind a cloud: Dorian.','1 2 ♭3 4 5 6 ♭7 8','scale 1 2 3 4 5 6 ♭7 8'],['The sixth moves down: Aeolian, plain minor.','1 2 ♭3 4 5 ♭6 ♭7 8','scale 1 2 ♭3 4 5 6 ♭7 8'],['The second moves down: Phrygian.','1 ♭2 ♭3 4 5 ♭6 ♭7 8','scale 1 2 ♭3 4 5 ♭6 ♭7 8'],['Last of all, Finn moves down: Locrian, the darkest one. Nobody feels at home here!','1 ♭2 ♭3 4 ♭5 ♭6 ♭7 8','scale 1 ♭2 ♭3 4 5 ♭6 ♭7 8']],['Which scale is the brightest?',['Dorian','Lydian','Locrian'],1,'1 2 3 4 5 6 7 8','1 2 3 ♯4 5 6 7 8']],
+['Three extra scales',[['Harmonic minor: plain minor, but Sven moves one key up. Hear how he pulls towards home!','1 2 ♭3 4 5 ♭6 7 8','scale 1 2 ♭3 4 5 ♭6 ♭7 8'],['Pentatonic: penta means five. The second and the sixth take a break. Almost impossible to play wrong!','1 ♭3 4 5 ♭7 8','scale 1 2 ♭3 4 5 ♭6 ♭7 8'],['Blues scale: the pentatonic plus one gritty note, ♭5. That is the blue note!','1 ♭3 4 ♭5 5 ♭7 8','scale 1 ♭3 4 5 ♭7 8']],['How many notes are there in a pentatonic scale?',['5','7','8'],0,'1 ♭3 4 5 ♭7 8','1 ♭3 4 5 ♭7 8']]];
+const BOOK=8; /* chapters from here on belong to Scale school */
 let sl=null;
-const MARK=[0,1,2,3,4,5,7,6];
+const MARK=[0,1,2,3,4,5,7,6,8,9,10,11,12,13,14];
 const sizes=x=>x.split(' ').map(k=>k.startsWith('♭♭')?.64:k[0]==='♭'?.78:k[0]==='♯'?1.22:1);
 /* minor thirds make the choir sad, no third at all leaves them unsure */
 const mood=x=>{const k=x.split(' '),v=choir.el.querySelector('svg');v.classList.toggle('sad',k.includes('♭3'));v.classList.toggle('meh',k.includes('5')&&k.includes('1')&&!k.includes('3')&&!k.includes('♭3')&&(k.includes('2')||k.includes('4')))};
@@ -1062,7 +1125,18 @@ function sit(now,from,anon){const hi={};if(now)now.split(' ').forEach(k=>{if(k!=
  zoom();choir.reveal=true;choir.fixed=place(now);if(from){choir.size=sizes(from);seat(place(from));void choir.el.offsetWidth}choir.size=sizes(now);mood(now);seat(choir.fixed)}
 const zoom=wide=>{const v=choir.el.querySelector('svg');v.setAttribute('viewBox',wide?'-16 44 342 168':'-16 54 246 158');v.querySelector('.scn').setAttribute('transform','translate(-20 0) scale(1.06 1)');v.querySelector('.k').insertAdjacentHTML('beforebegin','<rect x="-23.500" y="150" width="23" height="62" rx="4" fill="#fff" stroke="#5b7a8a"/>')};
 const both=(n,t=0,d=1.4)=>({t,d,n:n.filter(x=>x!=null)});
+/* a whole scale: every singer keeps the colour from the chord story, friends take 4, 6 and the high 8 */
+const SEAT={1:0,3:1,5:2,7:3,2:4,4:5,6:6,8:7},HOME={C:60,D:62,G:67};
+function lineup(x){const m=x.match(/^([CDG]):(.*)/),root=m?HOME[m[1]]:60,k=(m?m[2]:x).split(' '),at=Array(8).fill(null),z=Array(8).fill(1),tag=Array(8).fill('');
+ k.forEach(t=>{let i=SEAT[t.slice(-1)];if(at[i]!=null)i=6;if(t==='♭5'&&k.includes('5'))i=6;at[i]=root+SEMI[t];z[i]=t[0]==='♭'?.8:t[0]==='♯'?1.2:1;tag[i]=t});return{root,k,at,z,tag,white:!!m}}
+const isScale=x=>x.split(' ').length>5;
+function climb(x,from,hush1){const a=lineup(x),tip=from?.[0]==='@'&&from.slice(1),b=from&&!tip&&lineup(from),hi={},wide=a.root>62;a.k.forEach(t=>{const n=a.root+SEMI[t];hi[n]=a.white?KEYN[n%12]:t});drawChoir($('scst'),60,hi);zoom(wide);choir.reveal=true;choir.fixed=a.at;
+ if(b){choir.size=b.z;seat(b.at);void choir.el.offsetWidth}choir.size=a.z;choir.el.querySelector('svg').classList.toggle('sad',a.k.includes('♭3'));seat(a.at);
+ a.at.forEach((n,i)=>{if(n==null||(b?n===b.at[i]:a.tag[i]!==tip))return;const X=kx(n,60),who=i<4&&!hush1&&WHO[i];choir.el.querySelector('svg').insertAdjacentHTML('beforeend',`<path class="mk" d="M${X-8} 94h5v-9h6v9h5l-8 11Z" fill="#e8590c" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"/>${who?`<text class="nm" style="font-size:11px" x="${Math.min(X,196)}" y="79">${who}</text>`:''}`)});
+ return a.k.map((t,i)=>({t:i*.34,d:i===a.k.length-1?1.4:.34,n:[a.root+SEMI[t]],b:i===0||i===a.k.length-1?a.root-12:0}))}
 function tell(){const[,slides]=TALE[sl.c],[,pos,how]=slides[sl.i],now=place(pos),prev=sl.i?slides[sl.i-1][1]:null,seq=n=>n.filter(x=>x!=null).map((x,i)=>({t:i*.45,d:.45,n:[x]}));
+ if(how?.startsWith('scale')){play(climb(pos,how.slice(6),how[5]==='?'));return}
+ if(how?.startsWith('ab')){const[,u,v]=how.split(' '),A=60+SEMI[u],B=60+SEMI[v];climb('1 2 3 4 5 6 ♭7 8');play([{t:0,d:1.1,n:[60,A]},{t:1.4,d:1.6,n:[60,B]}]);timers.push(setTimeout(()=>{climb(pos,'1 2 3 4 5 6 ♭7 8');light([60,B]);sing([60,B])},1450));return}
  if(how==='move'||how==='swap'||how?.startsWith('from')){const was=how==='swap'?'1 3 5 7':how==='move'?prev:how.slice(5);sit(was);play([both(place(was),0,1),both(now,1.35,1.8)]);timers.push(setTimeout(()=>{sit(pos,was);light(now.filter(x=>x!=null));sing(now.filter(x=>x!=null))},1400));return}
  sit(pos);if(how?.startsWith('count')){const k=how==='count9'?[...EIGHT,12,14]:EIGHT;const hi={};k.forEach((v,i)=>hi[60+v]=String(i+1));drawChoir($('scst'),60,hi);zoom();choir.reveal=true;choir.fixed=now;signs(now);seat(now);play(k.map((v,i)=>({t:i*.42,d:.45,n:[60+v]})))}
  else if(how==='octave'){drawChoir($('scst'),60,{60:'1',72:'8'});zoom();choir.reveal=true;choir.fixed=now;signs(now);seat(now);play([{t:0,d:.9,n:[60]},{t:1.2,d:1.6,n:[72]}]);timers.push(setTimeout(()=>{choir.fixed=[72];seat([72]);sing([72])},1230))}
@@ -1076,15 +1150,15 @@ function lesson(){const[name,slides,quiz]=TALE[sl.c],n=slides.length+1;
  $('school').innerHTML=`<div class="row" style="flex-wrap:nowrap"><button id="scq" aria-label="Back">✕</button><div id="sdots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<=(sl.q?n-1:sl.i)?'y':''}"></i>`).join('')}</div></div><h2 style="text-align:center">${name}</h2><div id="scst"></div>
  ${sl.q?`<div class="card"><p class="txt" id="sct">${quiz[0]}</p></div><div class="pads three dn">${quiz[1].map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div>`:`<div class="card"><p class="txt" id="sct" aria-live="polite">${slides[sl.i][0]}</p></div>`}
  <div class="foot">${sl.q?'':`<button id="scb" ${sl.i?'':'disabled'}>Back</button><button id="scp">Play again</button><button id="scn" class="go">Next</button>`}</div>`;
- if(sl.q){hush();sit(quiz[3],null,sl.c===0);play([both(place(quiz[3]))])}else tell()}
+ if(sl.q){hush();if(isScale(quiz[3]))play(climb(quiz[3]));else{sit(quiz[3],null,sl.c===0);play([both(place(quiz[3]))])}}else tell()}
 $('school').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[,slides,quiz]=TALE[sl.c];
  if(b.id==='scq')show('home');else if(b.id==='scp')tell();else if(b.id==='scb'){sl.i--;lesson()}else if(b.id==='scn'){if(sl.i<slides.length-1)sl.i++;else sl.q=true;lesson()}
  else if(b.dataset.go==='next')school(sl.c+1);else if(b.dataset.go==='home')show('home');
  else if(b.dataset.o!=null&&!sl.done){if(+b.dataset.o!==quiz[2]){b.className='no';b.disabled=true;toast('Try again');return}
-  sl.done=true;b.className='ok';const first=!num(st.school[MARK[sl.c]]);if(first){st.school[MARK[sl.c]]=1;st.xp+=30;save();coins(b)}$('sct').textContent='Chapter done!';$('toast').hidden=true;sit(quiz[4],quiz[3]);play([both(place(quiz[4]),0,1.6)]);party();
-  $('school').querySelector('.foot').innerHTML=(sl.c<TALE.length-1?'<button data-go="next" class="go">Next chapter</button>':'')+'<button data-go="home">All levels</button>'}};
-const schoolCard=()=>{const nx=TALE.findIndex((_,i)=>!num(st.school[MARK[i]]));return`<div><h2>Choir school</h2><p class="small">Why is it called sus, dim or 9? Meet the choir.</p></div><div class="lv">${TALE.map(([n],i)=>`<button data-c="${i}" class="${num(st.school[MARK[i]])?'got':i===nx?'nx':''}" aria-label="${i+1}, ${n}"><span class="nd">${num(st.school[MARK[i]])?'✓':i+1}</span><span>${n}</span></button>`).join('')}</div>`};
-$('tale').onclick=e=>{const b=e.target.closest('[data-c]');if(b)school(+b.dataset.c)};
+  sl.done=true;b.className='ok';const first=!num(st.school[MARK[sl.c]]);if(first){st.school[MARK[sl.c]]=1;st.xp+=30;save();coins(b)}$('sct').textContent='Chapter done!';$('toast').hidden=true;if(isScale(quiz[4]))play(climb(quiz[4],quiz[3]===quiz[4]?'':quiz[3]));else{sit(quiz[4],quiz[3]);play([both(place(quiz[4]),0,1.6)])}party();
+  $('school').querySelector('.foot').innerHTML=(sl.c<TALE.length-1&&sl.c!==BOOK-1?'<button data-go="next" class="go">Next chapter</button>':'')+'<button data-go="home">All levels</button>'}};
+const schoolCard=(from,to,h,sub)=>{const L=TALE.slice(from,to),nx=L.findIndex((_,i)=>!num(st.school[MARK[from+i]]));return`<div><h2>${h}</h2><p class="small">${sub}</p></div><div class="lv">${L.map(([n],i)=>{const ok=num(st.school[MARK[from+i]]);return`<button data-c="${from+i}" class="${ok?'got':i===nx?'nx':''}" aria-label="${i+1}, ${n}"><span class="nd">${ok?'✓':i+1}</span><span>${n}</span></button>`}).join('')}</div>`};
+$('tale').onclick=$('tale2').onclick=e=>{const b=e.target.closest('[data-c]');if(b)school(+b.dataset.c)};
 
 /* ---------- progress ---------- */
 let resetArm=0;
