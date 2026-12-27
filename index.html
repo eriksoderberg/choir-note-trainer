@@ -93,7 +93,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 <main id="me" class="stack" hidden></main>
 <main id="shop" class="stack" hidden></main>
 <nav id="nav"><button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z"/></svg>Train</button><button data-v="write"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/></svg>Write</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l1 11H4ZM8.500 9V7a3.500 3.500 0 0 1 7 0v2"/></svg>Shop</button><button data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-10"/></svg>Progress</button></nav>
-<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.5</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
+<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.6</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -104,6 +104,21 @@ let toastT;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clea
 const PWA=document.documentElement.dataset.app==='1';
 /* ---------- language: every text is written in English and shown through this table ---------- */
 const SV={
+ "Ruth stands on 1. Let’s count up the scale: 1, 2, 3, 4, 5, 6, 7.": "Greta står på 1. Vi räknar uppåt i skalan: 1, 2, 3, 4, 5, 6, 7.",
+ "After 7 we meet Ruth again, one floor up. That is 8: the same note, only higher.": "Efter 7 möter vi Greta igen, en våning upp. Det är 8: samma ton, bara högre.",
+ "We keep counting. The next note is 9. This is where Nina lives!": "Vi fortsätter att räkna. Nästa ton är 9. Där bor Nonna!",
+ "Listen to 2, and then 9. It’s the same note! 9 is just one floor higher.": "Lyssna på 2 och sedan 9. Det är samma ton! 9 ligger bara en våning högre upp.",
+ "One floor is 7 steps in the scale. So go 7 steps back from 9 and you land on 2.": "En våning är 7 steg i skalan. Går du 7 steg tillbaka från 9 landar du på 2.",
+ "Here is happy C major: Ruth, Thea and Finn.": "Här är glada C-dur: Greta, Tess och Kvintus.",
+ "Nina joins in from upstairs. Now it’s called Cadd9. Add means that she is added.": "Nonna sjunger med uppifrån. Nu heter det Cadd9. Add betyder att hon läggs till.",
+ "Why not just say 2? Because in sus2, Thea leaves her place and goes to 2.": "Varför säger vi inte bara 2? Jo, i sus2 lämnar Tess sin plats och går till 2.",
+ "With a 9, Thea stays on 3, and Nina sings above her.": "Med en 9:a står Tess kvar på 3, och Nonna sjunger ovanför.",
+ "If small Sven joins too, it’s called C9. Now the whole gang sings!": "Kommer lille Seppo också med heter det C9. Nu sjunger hela gänget!",
+ "There are notes even higher up. Go 7 steps back from 11 and you land on 4.": "Det finns toner ännu högre upp. Gå 7 steg tillbaka från 11 så landar du på 4.",
+ "And 7 steps back from 13 you land on 6. The same trick every time!": "Och 7 steg tillbaka från 13 landar du på 6. Samma knep varje gång!",
+ "9 is the same note as which number?": "9 är samma ton som vilken siffra?",
+ "Who sings in C9, but not in Cadd9?": "Vem sjunger i C9, men inte i Cadd9?",
+ "Why 9?": "Varför 9?",
  "Ruth": "Greta",
  "Thea": "Tess",
  "Finn": "Kvintus",
@@ -189,11 +204,6 @@ const SV={
  "Easy to remember: 7 = small Sven. maj7 = big Sven.": "Lätt att minnas: 7 = liten Seppo. maj7 = stor Seppo.",
  "Small Thea and small Sven together: Cm7. Smooth!": "Liten Tess och liten Seppo ihop: Cm7. Mjukt!",
  "Sven is small. What is the chord called?": "Seppo är liten. Vad heter ackordet?",
- "The scale doesn’t stop at 7. On 8 it’s Ruth again, one floor up. And 9? That is 2, upstairs!": "Skalan slutar inte på 7. På 8 är det Greta igen, en våning upp. Och 9? Det är 2, en våning upp!",
- "The trick: take away 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.": "Tricket: dra bort 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.",
- "Nina lives up on 9. In C9 the whole gang sings, small Sven too.": "Nonna bor uppe på 9. I C9 sjunger hela gänget, lille Seppo också.",
- "In Cadd9, Sven stays home. Add means: just add Nina.": "I Cadd9 stannar Seppo hemma. Add betyder: lägg bara till Nonna.",
- "11 is the same note as which number?": "11 är samma ton som vilken siffra?",
  "Every name is a recipe. Read it from left to right. C: Ruth stands on C.": "Varje namn är ett recept. Läs från vänster till höger. C: Greta står på C.",
  "m: Thea gets smaller. Cm.": "m: Tess blir mindre. Cm.",
  "7: small Sven joins. Cm7.": "7: lille Seppo kommer. Cm7.",
@@ -893,7 +903,7 @@ $('hud').onclick=e=>{if(e.target.closest('button')&&view!=='round')location.hash
 document.addEventListener('pointerdown',e=>{const k=e.target.closest?.('.k');if(!k)return;audio();tone(+k.dataset.m,ac.currentTime+.01,.5,.32,st.inst,out);k.classList.add('lit');setTimeout(()=>k.classList.remove('lit'),350)});
 $('worlds').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=LV[b.dataset.l];open(l)?meet(l):toast('First get a star in “'+LV[l.prev].n+'”')};
 $('mix').onclick=()=>{const s=seen();if(!s.length)return meet(LV.n1);const c=[];s.forEach(l=>l.pool.forEach(x=>c.push([l,x,num(rec(x).e)+Math.random()*.35])));c.sort((a,b)=>a[2]-b[2]);const u=new Set(),qs=[];for(const[l,x]of c)if(!u.has(x)&&qs.length<10){u.add(x);qs.push([l,x])}while(qs.length<10){const[l,x]=pick(c);qs.push([l,x])}begin(null,shuf(qs))};
-const STORY={n1:0,c1:2,c2:3,c3:4,c4:5,k3:1,k4:6};
+const STORY={n1:0,c1:2,c2:3,c3:4,c4:6,k3:1,k4:7};
 function meet(l){show('meet');$('meet').innerHTML=`<div class="row"><button data-b>Back</button></div><h1 style="font-size:28px">${l.n}</h1><div id="mst"></div>${l.id in STORY?'<button data-story>Story: why that name?</button>':''}<p>${{deg:'You hear a scale, then one note. Name its place in the scale.',num:'You hear a key, then one chord. Name it.',prog:'Example in C: 2-5-1 is Dm, G, C.',int:'Two notes. How far apart?',chord:'One chord. Name its type.',mode:'One scale. Name it.',key:'Name the lit key.',spell:'Name the lit chord.',diat:'Name the chord.'}[l.t]}</p><button class="go" data-s>Start</button><div class="meet">${l.pool.map(x=>`<button data-x="${x}"><b>${I[x].n}</b><span>${I[x].feel}</span></button>`).join('')}</div>`;
  drawChoir($('mst'),60);$('meet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('b'in b.dataset)show('home');else if('story'in b.dataset)school(STORY[l.id]);else if('s'in b.dataset)begin(l);else{const x=b.dataset.x,it=I[x];let ev,hi={};
   if(it.t==='key'){const n=60+num(x.slice(1));hi[n]=it.n.slice(0,2);ev=[{t:0,d:1.2,n:[n]}]}
@@ -1036,9 +1046,11 @@ const TALE=[
 ['Squeeze and stretch',[['It’s a sad day. Thea is already small.','1 ♭3 5'],['Finn moves one key down too, and gets smaller. Everyone is squeezed together! Diminished means “made smaller”: Cdim.','1 ♭3 ♭5','move'],['Back to happy C major. Finn feels brave…','1 3 5'],['…moves one key up, and gets bigger! Now it’s stretched. Augmented means “made bigger”: Caug.','1 3 ♯5','move']],['What happens to Finn in a dim chord?',['He gets bigger','He gets smaller','He goes home'],1,'1 ♭3 5','1 ♭3 ♭5']],
 ['Hanging Thea',[['Happy C major again. But Thea is restless.','1 3 5'],['She climbs to 4 and hangs there! Sus is short for suspended: hanging. Csus4.','1 4 5','move'],['You can hear that she wants to come down. Ahh, home on 3.','1 3 5','move'],['She can hang on 2 as well: Csus2. No Thea on 3, so it’s neither happy nor sad.','1 2 5','move']],['Where does Thea hang in sus4?',['On 2','On 3','On 4'],2,'1 - 5','1 4 5']],
 ['Sven joins',[['Sven wants to sing too. He stands on 7, one key below Ruth’s high note. Dreamy! That is Cmaj7.','1 3 5 7'],['Sven moves one key down, to ♭7, and gets smaller. Now it’s bluesy. That is plain C7.','1 3 5 ♭7','move'],['Easy to remember: 7 = small Sven. maj7 = big Sven.','1 3 5 ♭7','swap'],['Small Thea and small Sven together: Cm7. Smooth!','1 ♭3 5 ♭7','move']],['Sven is small. What is the chord called?',['Cmaj7','C7','Csus4'],1,'1 3 5 ♭7','1 3 5 ♭7']],
-['Nina upstairs',[['The scale doesn’t stop at 7. On 8 it’s Ruth again, one floor up. And 9? That is 2, upstairs!','1 - - - 9','count9'],['The trick: take away 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.','1 - - - 9','two'],['Nina lives up on 9. In C9 the whole gang sings, small Sven too.','1 3 5 ♭7 9'],['In Cadd9, Sven stays home. Add means: just add Nina.','1 3 5 - 9','move']],['11 is the same note as which number?',['2','4','6'],1,'1 3 5','1 4 5']],
+['Nina upstairs',[['Ruth stands on 1. Let’s count up the scale: 1, 2, 3, 4, 5, 6, 7.','1','count7'],['After 7 we meet Ruth again, one floor up. That is 8: the same note, only higher.','1','octave'],['We keep counting. The next note is 9. This is where Nina lives!','1 - - - 9','count9'],['Listen to 2, and then 9. It’s the same note! 9 is just one floor higher.','1 - - - 9','pair 2 9'],['One floor is 7 steps in the scale. So go 7 steps back from 9 and you land on 2.','1 - - - 9','link 2 9']],['9 is the same note as which number?',['2','4','6'],0,'1 - - - 9','1 - - - 9']],
+['Why 9?',[['Here is happy C major: Ruth, Thea and Finn.','1 3 5'],['Nina joins in from upstairs. Now it’s called Cadd9. Add means that she is added.','1 3 5 - 9','move'],['Why not just say 2? Because in sus2, Thea leaves her place and goes to 2.','1 2 5','from 1 3 5'],['With a 9, Thea stays on 3, and Nina sings above her.','1 3 5 - 9','move'],['If small Sven joins too, it’s called C9. Now the whole gang sings!','1 3 5 ♭7 9','move'],['There are notes even higher up. Go 7 steps back from 11 and you land on 4.','1','link 4 11'],['And 7 steps back from 13 you land on 6. The same trick every time!','1','link 6 13']],['Who sings in C9, but not in Cadd9?',['Thea','Sven','Finn'],1,'1 3 5 - 9','1 3 5 ♭7 9']],
 ['Read any chord',[['Every name is a recipe. Read it from left to right. C: Ruth stands on C.','1 3 5'],['m: Thea gets smaller. Cm.','1 ♭3 5','move'],['7: small Sven joins. Cm7.','1 ♭3 5 ♭7','move'],['♭5: Finn gets smaller. Cm7♭5. Scary name, easy recipe!','1 ♭3 ♭5 ♭7','move'],['One more: Cdim7. Everyone squeezes, and Sven gets extra small: one more key down.','1 ♭3 ♭5 ♭♭7','move']],['Fm7: who got smaller?',['Only Finn','Only Ruth','Thea and Sven'],2,'1 3 5 7','1 ♭3 5 ♭7']]];
 let sl=null;
+const MARK=[0,1,2,3,4,5,7,6];
 const sizes=x=>x.split(' ').map(k=>k.startsWith('♭♭')?.64:k[0]==='♭'?.78:k[0]==='♯'?1.22:1);
 /* minor thirds make the choir sad, no third at all leaves them unsure */
 const mood=x=>{const k=x.split(' '),v=choir.el.querySelector('svg');v.classList.toggle('sad',k.includes('♭3'));v.classList.toggle('meh',k.includes('5')&&k.includes('1')&&!k.includes('3')&&!k.includes('♭3')&&(k.includes('2')||k.includes('4')))};
@@ -1048,12 +1060,16 @@ function signs(at,z=[]){let up=false;choir.el.querySelectorAll('.cr').forEach((c
 function sit(now,from,anon){const hi={};if(now)now.split(' ').forEach(k=>{if(k!=='-')hi[60+SEMI[k]]=k});drawChoir($('scst'),60,hi);
  if(!anon)signs(place(now),sizes(now));
  zoom();choir.reveal=true;choir.fixed=place(now);if(from){choir.size=sizes(from);seat(place(from));void choir.el.offsetWidth}choir.size=sizes(now);mood(now);seat(choir.fixed)}
-const zoom=()=>{const v=choir.el.querySelector('svg');v.setAttribute('viewBox','-16 54 246 158');v.querySelector('.scn').setAttribute('transform','translate(-20 0) scale(1.06 1)');v.querySelector('.k').insertAdjacentHTML('beforebegin','<rect x="-23.500" y="150" width="23" height="62" rx="4" fill="#fff" stroke="#5b7a8a"/>')};
+const zoom=wide=>{const v=choir.el.querySelector('svg');v.setAttribute('viewBox',wide?'-16 44 342 168':'-16 54 246 158');v.querySelector('.scn').setAttribute('transform','translate(-20 0) scale(1.06 1)');v.querySelector('.k').insertAdjacentHTML('beforebegin','<rect x="-23.500" y="150" width="23" height="62" rx="4" fill="#fff" stroke="#5b7a8a"/>')};
 const both=(n,t=0,d=1.4)=>({t,d,n:n.filter(x=>x!=null)});
 function tell(){const[,slides]=TALE[sl.c],[,pos,how]=slides[sl.i],now=place(pos),prev=sl.i?slides[sl.i-1][1]:null,seq=n=>n.filter(x=>x!=null).map((x,i)=>({t:i*.45,d:.45,n:[x]}));
- if(how==='move'||how==='swap'){const was=how==='swap'?'1 3 5 7':prev;sit(was);play([both(place(was),0,1),both(now,1.35,1.8)]);timers.push(setTimeout(()=>{sit(pos,was);light(now.filter(x=>x!=null));sing(now.filter(x=>x!=null))},1400));return}
+ if(how==='move'||how==='swap'||how?.startsWith('from')){const was=how==='swap'?'1 3 5 7':how==='move'?prev:how.slice(5);sit(was);play([both(place(was),0,1),both(now,1.35,1.8)]);timers.push(setTimeout(()=>{sit(pos,was);light(now.filter(x=>x!=null));sing(now.filter(x=>x!=null))},1400));return}
  sit(pos);if(how?.startsWith('count')){const k=how==='count9'?[...EIGHT,12,14]:EIGHT;const hi={};k.forEach((v,i)=>hi[60+v]=String(i+1));drawChoir($('scst'),60,hi);zoom();choir.reveal=true;choir.fixed=now;signs(now);seat(now);play(k.map((v,i)=>({t:i*.42,d:.45,n:[60+v]})))}
- else if(how==='two')play([{t:0,d:.8,n:[62]},{t:.9,d:1.3,n:[74]}]);
+ else if(how==='octave'){drawChoir($('scst'),60,{60:'1',72:'8'});zoom();choir.reveal=true;choir.fixed=now;signs(now);seat(now);play([{t:0,d:.9,n:[60]},{t:1.2,d:1.6,n:[72]}]);timers.push(setTimeout(()=>{choir.fixed=[72];seat([72]);sing([72])},1230))}
+ else if(how?.startsWith('pair')||how?.startsWith('link')){const[kind,lo,hi]=how.split(' '),A=60+EIGHT[lo-1],B=72+EIGHT[hi-8],wide=hi>9;drawChoir($('scst'),60,{60:'1',[A]:lo,[B]:hi});zoom(wide);choir.reveal=true;choir.fixed=now;signs(now);seat(now);
+  /* the arc shows the 7 steps back */
+  if(kind==='link'){const xa=kx(A,60),xb=kx(B,60),top=wide?92:62,yb=wide?144:98;choir.el.querySelector('svg').insertAdjacentHTML('beforeend',`<g class="arc"><path d="M${xb} ${yb}C${xb} ${top-14} ${xa} ${top-14} ${xa} 140" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M${xb} ${yb}C${xb} ${top-14} ${xa} ${top-14} ${xa} 140" fill="none" stroke="#e8590c" stroke-width="3.500" stroke-linecap="round"/><path d="M${xa-6} 137h12l-6 10Z" fill="#e8590c" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/><g transform="translate(${(xa+xb)/2} ${top+6})"><rect x="-24" y="-11" width="48" height="21" rx="10.500" fill="#e8590c" stroke="#fff" stroke-width="2"/><text text-anchor="middle" y="4.500" font-size="13" font-weight="800" fill="#fff">− 7</text></g></g>`)}
+  play(kind==='link'?[{t:0,d:1,n:[B]},{t:1.2,d:1.5,n:[A]}]:[{t:0,d:1,n:[A]},{t:1.2,d:1.5,n:[B]}])}
  else{const a=seq(now);play(a.length>1?[...a,both(now,a.length*.45)]:[{...a[0],d:1.3}])}}
 function school(c){sl={c,i:0,q:false,done:false};show('school');lesson()}
 function lesson(){const[name,slides,quiz]=TALE[sl.c],n=slides.length+1;
@@ -1065,9 +1081,9 @@ $('school').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[,s
  if(b.id==='scq')show('home');else if(b.id==='scp')tell();else if(b.id==='scb'){sl.i--;lesson()}else if(b.id==='scn'){if(sl.i<slides.length-1)sl.i++;else sl.q=true;lesson()}
  else if(b.dataset.go==='next')school(sl.c+1);else if(b.dataset.go==='home')show('home');
  else if(b.dataset.o!=null&&!sl.done){if(+b.dataset.o!==quiz[2]){b.className='no';b.disabled=true;toast('Try again');return}
-  sl.done=true;b.className='ok';const first=!num(st.school[sl.c]);if(first){st.school[sl.c]=1;st.xp+=30;save();coins(b)}$('sct').textContent='Chapter done!';$('toast').hidden=true;sit(quiz[4],quiz[3]);play([both(place(quiz[4]),0,1.6)]);party();
+  sl.done=true;b.className='ok';const first=!num(st.school[MARK[sl.c]]);if(first){st.school[MARK[sl.c]]=1;st.xp+=30;save();coins(b)}$('sct').textContent='Chapter done!';$('toast').hidden=true;sit(quiz[4],quiz[3]);play([both(place(quiz[4]),0,1.6)]);party();
   $('school').querySelector('.foot').innerHTML=(sl.c<TALE.length-1?'<button data-go="next" class="go">Next chapter</button>':'')+'<button data-go="home">All levels</button>'}};
-const schoolCard=()=>{const nx=TALE.findIndex((_,i)=>!num(st.school[i]));return`<div><h2>Choir school</h2><p class="small">Why is it called sus, dim or 9? Meet the choir.</p></div><div class="lv">${TALE.map(([n],i)=>`<button data-c="${i}" class="${num(st.school[i])?'got':i===nx?'nx':''}" aria-label="${i+1}, ${n}"><span class="nd">${num(st.school[i])?'✓':i+1}</span><span>${n}</span></button>`).join('')}</div>`};
+const schoolCard=()=>{const nx=TALE.findIndex((_,i)=>!num(st.school[MARK[i]]));return`<div><h2>Choir school</h2><p class="small">Why is it called sus, dim or 9? Meet the choir.</p></div><div class="lv">${TALE.map(([n],i)=>`<button data-c="${i}" class="${num(st.school[MARK[i]])?'got':i===nx?'nx':''}" aria-label="${i+1}, ${n}"><span class="nd">${num(st.school[MARK[i]])?'✓':i+1}</span><span>${n}</span></button>`).join('')}</div>`};
 $('tale').onclick=e=>{const b=e.target.closest('[data-c]');if(b)school(+b.dataset.c)};
 
 /* ---------- progress ---------- */
