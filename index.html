@@ -94,7 +94,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 <main id="me" class="stack" hidden></main>
 <main id="shop" class="stack" hidden></main>
 <nav id="nav"><button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z"/></svg>Train</button><button data-v="write"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/></svg>Write</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l1 11H4ZM8.500 9V7a3.500 3.500 0 0 1 7 0v2"/></svg>Shop</button><button data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-10"/></svg>Progress</button></nav>
-<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.509</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
+<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.510</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -901,16 +901,15 @@ function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)(
  const r=ac.createConvolver(),g=ac.createGain();r.buffer=b;g.gain.value=.16;out.connect(r).connect(g).connect(c);
  noise=ac.createBuffer(1,ac.sampleRate*.3|0,ac.sampleRate);const z=noise.getChannelData(0);for(let i=0;i<z.length;i++)z[i]=Math.random()*2-1}
  if(ac.state!=='running')ac.resume();return ac}
-/* many headphones switch off about a second after the sound ends. After silence the choir breathes in before it sings: if the headphones swallow the start, they swallow the breath and not the attack */
+/* many headphones switch off about a second after the sound ends and swallow the next attack. After silence a very soft 20 ms blip wakes them, then the note follows while they are awake */
 let quietAt=0;
-function inhale(to){const t=ac.currentTime;if(t<quietAt)return .33;const L=quietAt?.75:1,n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;n.loop=true;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(700,t);f.frequency.linearRampToValueAtTime(1700,t+L);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.1);g.gain.linearRampToValueAtTime(.12,t+L*.75);g.gain.linearRampToValueAtTime(.03,t+L);g.gain.linearRampToValueAtTime(0,t+L+.08);n.connect(f).connect(g).connect(to);n.start(t);n.stop(t+L+.1);return L}
+function nudge(to){const t=ac.currentTime+.01;if(t<quietAt)return .33;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.02,t+.008);g.gain.setValueAtTime(.02,t+.012);g.gain.linearRampToValueAtTime(0,t+.02);o.connect(g).connect(to);o.start(t);o.stop(t+.03);return quietAt?.4:.6}
 function hush(){timers.forEach(clearTimeout);timers=[];if(bus){const b=bus;bus=null;b.gain.setTargetAtTime(0,ac.currentTime,.02);setTimeout(()=>b.disconnect(),200)}sing([],1)}
 function tone(mi,t,d,v,inst,to){const p=V[inst]||V.keys,f=440*2**((mi-69)/12),g=ac.createGain(),lp=ac.createBiquadFilter(),end=t+d;lp.type='lowpass';lp.frequency.setValueAtTime(Math.max(p.lp[0],f*2.5),t);lp.frequency.exponentialRampToValueAtTime(Math.max(p.lp[1],f*1.5),t+p.dec);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+p.a);g.gain.setTargetAtTime(v*p.sus,t+p.a,p.dec/2);g.gain.setTargetAtTime(0,end,.07);lp.connect(g).connect(to);
  p.w.forEach(([ty,r,a,de])=>{const o=ac.createOscillator(),k=ac.createGain();o.type=ty;o.frequency.value=f*r;o.detune.value=de;k.gain.value=a;o.connect(k).connect(lp);o.start(t);o.stop(end+.5)})}
 /* events: {t,n:[midi],d,b:bass,show} */
-function play(ev){audio();hush();bus=ac.createGain();bus.connect(out);lead=inhale(bus);const t0=ac.currentTime+lead;let end=0;
+function play(ev){audio();hush();bus=ac.createGain();bus.connect(out);lead=nudge(bus);const t0=ac.currentTime+lead;let end=0;
  ev.forEach(e=>{const v=.42/Math.sqrt(e.n.length);e.n.forEach(x=>tone(x,t0+e.t,e.d,v*(e.v||1),st.inst,bus));if(e.b)tone(e.b,t0+e.t,e.d,.26,st.inst,bus);
   timers.push(wait(()=>sing(e.n,0,e.quiet,e.show),(e.t+.08)*1000));end=Math.max(end,e.t+e.d)});timers.push(wait(()=>sing([],1),end*1000+80));quietAt=t0+end+.3}
 
@@ -1102,7 +1101,7 @@ function drum(t,k){if(k==='k'){const o=ac.createOscillator(),g=ac.createGain();o
 const chordHits=(s,i)=>s.feel==='held'?(i===0?[8]:null):s.feel==='pulse'?([0,3,6].includes(i)?[i===6?2:3]:null):[1];
 const noteLen=(m,i)=>{let n=1;while(n<4&&i+n<8&&m[i+n]==null)n++;return n};
 function go(m){if(loop?.mode===m)stopLoop();else if(loop){loop.mode=m;loop.b=bar}else startLoop(m);write()}
-function startLoop(m){audio();hush();choir=null;const g=ac.createGain();g.connect(out);at=null;const L=inhale(g);loop={g,mode:m,b:m==='bar'?bar:0,i:0,t:ac.currentTime+L,h:[]};loop.id=setInterval(sched,30);sched()}
+function startLoop(m){audio();hush();choir=null;const g=ac.createGain();g.connect(out);at=null;const L=nudge(g);loop={g,mode:m,b:m==='bar'?bar:0,i:0,t:ac.currentTime+L,h:[]};loop.id=setInterval(sched,30);sched()}
 function sched(){while(loop&&loop.t<ac.currentTime+.16){const s=song,e=30/s.bpm,n=s.bars.length,bi=loop.b%n,i=loop.i,b=s.bars[bi],c=chord(s,b),t=loop.t,h=chordHits(s,i),v=cv(c);
  if(i===0||(i===4&&s.feel!=='held'))tone(bs(c.r),t,e*(s.feel==='held'?7.6:3.6),.3,st.inst,loop.g);
  if(h){if(s.feel==='arp')tone(v[i%v.length],t,e*1.5,.18,st.inst,loop.g);else v.forEach(x=>tone(x,t,e*h[0]*.92,.3/Math.sqrt(v.length),st.inst,loop.g))}
