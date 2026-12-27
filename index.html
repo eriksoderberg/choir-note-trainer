@@ -94,7 +94,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 <main id="me" class="stack" hidden></main>
 <main id="shop" class="stack" hidden></main>
 <nav id="nav"><button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z"/></svg>Train</button><button data-v="write"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/></svg>Write</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l1 11H4ZM8.500 9V7a3.500 3.500 0 0 1 7 0v2"/></svg>Shop</button><button data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-10"/></svg>Progress</button></nav>
-<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.502</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
+<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.503</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -313,12 +313,12 @@ const SV={
  "Minor third": "Liten ters",
  "Minor sixth": "Liten sext",
  "Minor seventh": "Liten septima",
- "Root major": "Ettan, dur",
- "Second minor": "Tvåan, moll",
- "Third minor": "Trean, moll",
- "Fourth major": "Fyran, dur",
- "Fifth major": "Femman, dur",
- "Sixth minor": "Sexan, moll",
+ "Home (1)": "Hemma (1)",
+ "Second (2), minor": "Tvåan, moll",
+ "Third (3), minor": "Trean, moll",
+ "Fourth (4)": "Fyran",
+ "Fifth (5)": "Femman",
+ "Sixth (6), minor": "Sexan, moll",
  "Root chord": "Ettan",
  "Second chord": "Tvåan",
  "Third chord": "Trean",
@@ -581,7 +581,7 @@ const SV={
  "Tap again to delete": "Tryck igen för att radera",
  "Tap again to erase coins, stars and stats. Songs stay.": "Tryck igen för att radera mynt, stjärnor och statistik. Låtarna finns kvar.",
  "Which note of the scale?": "Vilken ton i skalan?",
- "Which chord of the key?": "Vilket ackord i tonarten?",
+ "Which step is this chord on?": "Vilket steg står ackordet på?",
  "How far apart?": "Hur långt isär?",
  "Which chord type?": "Vilken ackordtyp?",
  "Which scale?": "Vilken skala?",
@@ -595,7 +595,7 @@ const SV={
  "Back": "Tillbaka",
  "Start": "Starta",
  "You hear a scale, then one note. Name its place in the scale.": "Du hör en skala, sedan en ton. Var i skalan ligger den?",
- "You hear a key, then one chord. Name it.": "Du hör en tonart, sedan ett ackord. Vilket?",
+ "You hear the home chord, then another chord. Which step of the scale is it on?": "Du hör hemackordet, sedan ett annat ackord. Vilket steg i skalan står det på?",
  "Example in C: 2-5-1 is Dm, G, C.": "Exempel i C: 2-5-1 är Dm, G, C.",
  "Two notes. How far apart?": "Två toner. Hur långt isär?",
  "One chord. Name its type.": "Ett ackord. Vilken typ?",
@@ -664,7 +664,7 @@ const SV={
  "Use": "Använd"
  };
 const low={root:'grundtonen',second:'sekunden',third:'tersen',fourth:'kvarten',fifth:'kvinten',sixth:'sexten',seventh:'septiman',octave:'oktaven','minor third':'lilla tersen','minor sixth':'lilla sexten','minor seventh':'lilla septiman'},ky=q=>q==='major'?'dur':'moll',lc=x=>x[0].toLowerCase()+x.slice(1),
-RX=[[/^Buy for (\d+)$/,a=>'Köp för '+a],[/^Trying on: (.+)$/,a=>'Provar: '+lc(tr(a))],[/^Chapter (\d+)$/,a=>'Kapitel '+a],[/^(\d+), (.+)$/,(a,b)=>a+', '+tr(b)],[/^(Next|Start): (.+?), (.+)$/,(a,b,c)=>(a==='Next'?'Nästa: ':'Börja: ')+tr(b)+', '+lc(tr(c))],
+RX=[[/^Home chord: (\S+) major$/,a=>'Hemackord: '+a+'-dur'],[/^(\S+) stands on step (\d) in (\S+) major$/,(a,b,c)=>a+' står på steg '+b+' i '+c+'-dur'],[/^Buy for (\d+)$/,a=>'Köp för '+a],[/^Trying on: (.+)$/,a=>'Provar: '+lc(tr(a))],[/^Chapter (\d+)$/,a=>'Kapitel '+a],[/^(\d+), (.+)$/,(a,b)=>a+', '+tr(b)],[/^(Next|Start): (.+?), (.+)$/,(a,b,c)=>(a==='Next'?'Nästa: ':'Börja: ')+tr(b)+', '+lc(tr(c))],
 [/^(\d+) of (\d+) answers(, done)?$/,(a,b,c)=>a+' av '+b+' svar'+(c?', klart':'')],
 [/^(\S+) is the (.+) of (\S+) (major|minor)$/,(a,b,c,d)=>a+' är '+(low[b]||b)+' i '+c+'-'+ky(d)],
 [/^Listen: (\S+) (major|minor) scale$/,(a,b)=>'Lyssna: '+a+'-'+ky(b)+'skala'],[/^Listen: (\S+) (major|minor)$/,(a,b)=>'Lyssna: '+a+'-'+ky(b)],
@@ -761,7 +761,7 @@ DU=['End phrases here.','Good passing note.','Hold it to state the mood.','Use i
 [0,2,4,5,7,9,11,12].forEach((s,i)=>add('deg',[['d'+(i+1),DN[i],[0,s],[1,i+1],DF[i],DU[i]]]));
 [0,2,3,5,7,8,10,12].forEach((s,i)=>{add('deg',[['n'+(i+1),[2,5,6].includes(i)?'Minor '+DN[i].toLowerCase():DN[i],[0,s],[1,i+1],i===6?'Drifts up to the octave.':i===5?'Falls to the fifth.':DF[i],DU[i]]]);I['n'+(i+1)].minor=1});
 const Q={maj:[0,4,7],min:[0,3,7],dim:[0,3,6]};
-[['Root major',0,'maj','Home.','Start or finish here.'],['Second minor',2,'min','A gentle lift away from home.','Leads naturally to the fifth chord.'],['Third minor',4,'min','Between home and away, a bit hidden.','A soft link from the root chord to the sixth or fourth.'],['Fourth major',5,'maj','Opens outward.','The classic lift into a chorus.'],['Fifth major',7,'maj','Tension that wants home.','Place it right before the root chord.'],['Sixth minor',9,'min','Home’s sad twin.','Swap it for the root chord to surprise the listener.']].forEach(([n,s,q,f,u],i)=>I['c'+i]={id:'c'+i,t:'num',n,pr:[[s,q]],feel:f,use:u});
+[['Home (1)',0,'maj','Home.','Start or finish here.'],['Second (2), minor',2,'min','A gentle lift away from home.','Leads naturally to the fifth chord.'],['Third (3), minor',4,'min','Between home and away, a bit hidden.','A soft link from the root chord to the sixth or fourth.'],['Fourth (4)',5,'maj','Opens outward.','The classic lift into a chorus.'],['Fifth (5)',7,'maj','Tension that wants home.','Place it right before the root chord.'],['Sixth (6), minor',9,'min','Home’s sad twin.','Swap it for the root chord to surprise the listener.']].forEach(([n,s,q,f,u],i)=>I['c'+i]={id:'c'+i,t:'num',n,pr:[[s,q]],feel:f,use:u});
 const P=(id,n,pr,feel,use,minor)=>I[id]={id,t:'prog',ro:n.replace(/ \(.*/,''),n:n.replace(/[iv]+/gi,(x,i)=>i<(n+'(').indexOf('(')?{i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7}[x.toLowerCase()]:x).replace(/ (?=[♭\d])/g,'-'),pr,feel,use,minor};
 const M='maj',m='min';
 P('p1','I V vi IV',[[0,M],[7,M],[9,m],[5,M]],'The big pop loop. Never quite ends.','Write long melody notes over it.');
@@ -893,8 +893,8 @@ const WK=[0,.5,1,1.5,2,3,3.5,4,4.5,5,5.5,6],blk=x=>[1,3,6,8,10].includes(mod(x,1
 let choir=null;
 const kx=(x,s)=>{const o=Math.floor((x-s)/12);return(o*7+WK[mod(x,12)])*24+12};
 function critter(i,c=CC[i%8],w=look()){return`<g class="cr" data-i="${i}"><g class="b"><g transform="translate(0 ${-(SHOES[w.shoes]?.[3]||0)})"><g class="toy">${TOYS[w.toy]?.[2]||''}</g>${HAIR[w.hair]?.[3]||''}${w.shoes?'':'<ellipse cx="-5" cy="-1.500" rx="4.500" ry="2.500" fill="#0b2a3c"/><ellipse cx="5" cy="-1.500" rx="4.500" ry="2.500" fill="#0b2a3c"/>'}<path d="M-12-7V-20a12 12.500 0 0 1 24 0V-7a5 5 0 0 1-5 5H-7a-5 5 0 0 1-5-5Z" fill="${c}"/><path d="M6-30.800A12 12.500 0 0 1 12-20V-7a5 5 0 0 1-5 5H3q5-4 5-14 0-9-2-14.800Z" fill="#0b2a3c" opacity=".14"/><g class="ey"><circle cx="-4.500" cy="-21" r="3.600" fill="#fff"/><circle cx="4.500" cy="-21" r="3.600" fill="#fff"/><circle cx="-4" cy="-20.700" r="2.100" fill="#0b2a3c"/><circle cx="4" cy="-20.700" r="2.100" fill="#0b2a3c"/><circle cx="-3.300" cy="-21.500" r=".7" fill="#fff"/><circle cx="4.700" cy="-21.500" r=".7" fill="#fff"/></g><circle cx="-8.500" cy="-15" r="1.900" fill="#ff4f6d" opacity=".45"/><circle cx="8.500" cy="-15" r="1.900" fill="#ff4f6d" opacity=".45"/><path class="sm" d="M-4-14q4 4.500 8 0" fill="none" stroke="#0b2a3c" stroke-width="1.700" stroke-linecap="round"/><path class="fl" d="M-3.500-12.500H3.500" stroke="#0b2a3c" stroke-width="1.700" stroke-linecap="round"/><g class="sd"><path class="fr" d="M-3.800-10.500q3.800-4.200 7.600 0" fill="none" stroke="#0b2a3c" stroke-width="1.700" stroke-linecap="round"/><path d="M-8.500-25l5-2.400M8.500-25l-5-2.400" stroke="#0b2a3c" stroke-width="1.500" stroke-linecap="round"/><path class="tear" d="M7.500-17.500q2.200 3 0 4.200-2.200-1.200 0-4.200Z" fill="#4db8ff" stroke="#fff" stroke-width=".5"/></g><g class="m"><ellipse cx="0" cy="-11.500" rx="3.800" ry="4.300" fill="#7a1233"/><ellipse cx="0" cy="-9" rx="2.300" ry="1.500" fill="#ff7d8d"/></g>${HAIR[w.hair]?.[2]||''}${FACE[w.face]?.[2]||''}${HATS[w.hat]?.[2]||''}</g>${w.shoes&&SHOES[w.shoes]?`<g transform="translate(-5.300 .5) scale(-1 1)">${SHOES[w.shoes][2]}</g><g transform="translate(5.300 .5)">${SHOES[w.shoes][2]}</g>`:''}</g></g>`}
-function drawChoir(el,start,hi={},n=3){let w='',b='';for(let i=0;i<=24;i++){const x=start+i,X=kx(x,start),h=x in hi;if(!blk(x))w+=`<rect class="k" data-m="${x}" x="${X-11.5}" y="150" width="23" height="62" rx="4" fill="${h?'#ffd84a':'#ffffff'}" stroke="#5b7a8a" stroke-width="1"/>${h&&hi[x]?`<text x="${X}" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#0b2a3c">${hi[x]}</text>`:''}`;else b+=`<rect class="k" data-m="${x}" x="${X-8}" y="150" width="16" height="36" rx="3" fill="${h?'#ffd84a':'#0b2a3c'}" stroke="#0b2a3c" stroke-width="1.500"/>${h&&hi[x]?`<text x="${X}" y="180" text-anchor="middle" font-size="${hi[x].length>2?9:11}" font-weight="800" fill="#0b2a3c">${hi[x]}</text>`:''}`}
- el.innerHTML=`<svg class="stage" style="background:${SCENES[look().scene][2]}" viewBox="0 0 360 212" role="img" aria-label="Choir on a piano keyboard${Object.values(hi).filter(Boolean).length?', showing '+Object.values(hi).join(', '):''}"><g class="scn">${SCENES[look().scene][3]}</g>${w}${b}${Array.from({length:8},(_,i)=>critter(i)).join('')}</svg>`;
+function drawChoir(el,start,hi={},n=3){let w='',b='';for(let i=0;i<=24;i++){const x=start+i,X=kx(x,start),pl=hi[x]?.[0]==='~',h=x in hi&&!pl,tx=pl?hi[x].slice(1):hi[x];if(!blk(x))w+=`<rect class="k" data-m="${x}" x="${X-11.5}" y="150" width="23" height="62" rx="4" fill="${h?'#ffd84a':'#ffffff'}" stroke="#5b7a8a" stroke-width="1"/>${tx?`<text x="${X}" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="${pl?'#5b7a8a':'#0b2a3c'}">${tx}</text>`:''}`;else b+=`<rect class="k" data-m="${x}" x="${X-8}" y="150" width="16" height="36" rx="3" fill="${h?'#ffd84a':'#0b2a3c'}" stroke="#0b2a3c" stroke-width="1.500"/>${tx?`<text x="${X}" y="180" text-anchor="middle" font-size="${tx.length>2?9:11}" font-weight="800" fill="${pl?'#fff':'#0b2a3c'}">${tx}</text>`:''}`}
+ el.innerHTML=`<svg class="stage" style="background:${SCENES[look().scene][2]}" viewBox="0 0 360 212" role="img" aria-label="Choir on a piano keyboard${Object.values(hi).filter(Boolean).length?', showing '+Object.values(hi).filter(Boolean).join(', ').replace(/~/g,''):''}"><g class="scn">${SCENES[look().scene][3]}</g>${w}${b}${Array.from({length:8},(_,i)=>critter(i)).join('')}</svg>`;
  choir={el,start,n,reveal:false};seat(null)}
 function seat(notes){if(!choir)return;const g=choir.el.querySelectorAll('.cr');choir.el.querySelector('svg').classList.toggle('small',!!notes);g.forEach((c,i)=>{let x,y=150,s=1,sh;if(notes){const k=notes[i];sh=i<notes.length&&k!=null;x=sh?kx(k,choir.start):180;y=152;if(notes.length>5)s=.62}else{sh=i<choir.n;s=2;x=180+(i-(choir.n-1)/2)*78;y=138}
  c.style.opacity=sh?1:0;if(notes&&choir.size)s*=choir.size[i]||1;c.style.transform=`translate(${x}px,${y}px) scale(${s})`})}
@@ -907,12 +907,12 @@ function sing(notes,off,quiet,shw){if(!choir)return;light(!off&&(choir.reveal||q
 
 /* ---------- questions ---------- */
 const vo=(r,iv)=>iv.map(s=>60+mod(r+s,12)).sort((a,b)=>a-b),bs=r=>{const p=mod(r,12);return p<4?48+p:36+p};
-const cad=(r,mi)=>[[0,mi?m:M],[5,mi?m:M],[7,M],[0,mi?m:M]].map(([s,q],i)=>({t:i*.5,d:.45,n:vo(r+s,Q[q]),b:bs(r+s),v:.75,quiet:1}));
 const scaleIn=(r,mi,q=1)=>(mi?[0,2,3,5,7,8,10,12]:[0,2,4,5,7,9,11,12]).map((x,i)=>({t:i*.24*q,d:i===7?.5*q:.24*q,n:[r+x],v:.6,quiet:1}));
 const chd=(rn,rm,q)=>({n:I[q].iv.map(s=>rm+s),nm:I[q].iv.map((s,i)=>spell(rn,I[q].dg[i],s))});
 const SX={maj:'',min:'m',dim:'dim',sus4:'sus4',maj7:'maj7',m7:'m7',dom7:'7'};
 const GQ=[M,m,m,M,M,m,'dim'];
-function ask(l,id,fx,fast){const it=I[id],t=it.t;let[rn,rm]=fx||pick(ROOTS);if(it.minor||(it.iv&&['chord','mode'].includes(t)&&(it.iv.includes(3)||it.iv.includes(1)))||(t==='spell'&&I[it.q].iv.includes(3)))rn={'D♭':'C♯','A♭':'G♯'}[rn]||rn;const q={id,l,t,it};
+const rng3=(r,iv)=>iv.map(a=>r+a);
+function ask(l,id,fx,fast){const it=I[id],t=it.t;let[rn,rm]=fx||pick(ROOTS);if(t==='num'){if(rm%12>8)[rn,rm]=ROOTS.find(z=>z[1]%12===(rm%12)-7)||['C',60];rm=60+rm%12}if(it.minor||(it.iv&&['chord','mode'].includes(t)&&(it.iv.includes(3)||it.iv.includes(1)))||(t==='spell'&&I[it.q].iv.includes(3)))rn={'D♭':'C♯','A♭':'G♯'}[rn]||rn;const q={id,l,t,it};
  const others=l.pool.filter(x=>x!==id).map(x=>({x,w:(1+num(st.conf[id+'>'+x]))*(.4+Math.random())})).sort((a,b)=>b.w-a.w).slice(0,3).map(o=>o.x);
  q.opts=shuf([id,...others]).map(x=>({k:x,n:I[x].n}));q.ans=id;q.start=rm<60||(t==='deg'&&rm===60)?48:60;
  const ev={
@@ -920,7 +920,7 @@ function ask(l,id,fx,fast){const it=I[id],t=it.t;let[rn,rm]=fx||pick(ROOTS);if(i
  chord:x=>[{t:0,d:2,n:I[x].iv.map(s=>rm+s)}],
  mode:x=>{const v=I[x].iv.map(s=>rm+s),a=[...v,...[...v].reverse().slice(1)];return a.map((n,i)=>({t:i*.27,d:i===a.length-1?1.2:.27,n:[n],b:i%v.length===0?rm-12:0}))},
  deg:x=>[...scaleIn(rm,I[x].minor,fast?.6:1),{t:fast?1.75:2.75,d:1.5,n:[rm+I[x].iv[1]]}],
- num:x=>[...cad(rm),{t:2.4,d:1.7,n:vo(rm+I[x].pr[0][0],Q[I[x].pr[0][1]]),b:bs(rm+I[x].pr[0][0])}],
+ num:x=>{const[s0,k]=I[x].pr[0];return[{t:0,d:1.3,n:rng3(rm,Q.maj),b:rm-12,v:.85,quiet:1},{t:1.7,d:1.8,n:rng3(rm+s0,Q[k]),b:rm+s0-12}]},
  prog:x=>I[x].pr.map(([s,k],i)=>({t:i*.95,d:i===3?1.4:.9,n:vo(rm+s,Q[k]),b:bs(rm+s)}))}[t];
  q.ev=ev;
  const names=(iv,dg)=>iv.map((s,i)=>spell(rn,dg[i],s));
@@ -930,8 +930,8 @@ function ask(l,id,fx,fast){const it=I[id],t=it.t;let[rn,rm]=fx||pick(ROOTS);if(i
  if(['int','chord','mode'].includes(t)){const nm=names(it.iv,it.dg);q.hi={};it.iv.forEach((s,i)=>q.hi[rm+s]=nm[i]);q.info=(t==='chord'?rn+' '+it.n.toLowerCase():t==='mode'?rn+' '+it.n:nm.join(' to '))+(t==='chord'?': '+nm.join(' '):'')}
  if(t==='deg'){q.p='';q.now=['Listen: '+rn+(it.minor?' minor':' major')+' scale','Which note of the scale?'];q.opts.sort((a,b)=>+a.k.slice(1)-b.k.slice(1));q.h='Hint';const sc=it.minor?[0,2,3,5,7,8,10,12]:[0,2,4,5,7,9,11,12],i=it.dg[1]-1,pa=i===7?[7]:i<=3?sc.map((_,j)=>j).slice(0,i+1).reverse():sc.map((_,j)=>j).slice(i);
   q.hev=()=>pa.map((j,k)=>({t:k*.5,d:k===pa.length-1?1.2:.5,n:[rm+sc[j]]}));q.hi={[rm]:rn,[rm+it.iv[1]]:spell(rn,it.dg[1],it.iv[1])};q.info=spell(rn,it.dg[1],it.iv[1])+' is the '+it.n.toLowerCase()+' of '+rn+(it.minor?' minor':' major')}
- if(t==='num'||t==='prog'){q.p=t==='num'?'':'Which progression?';if(t==='num'){q.now=['Listen: '+rn+' major','Which chord of the key?'];q.opts.sort((a,b)=>a.k.slice(1)-b.k.slice(1))};q.h='Hint';const pr=it.pr,off=t==='num'?0:.95;q.hev=()=>pr.map(([s],i)=>({t:i*off,d:.9,n:[60+mod(rm+s,12)]}));q.start=60;q.hi={};
-  const dg={0:1,1:2,2:2,3:3,4:3,5:4,7:5,8:6,9:6,10:7},cn=pr.map(([s,k])=>spell(rn,dg[s],s)+(k===m?'m':''));if(t==='num')vo(rm+pr[0][0],Q[pr[0][1]]).forEach(x=>q.hi[x]='');q.info=rn+(it.minor?' minor':' major')+': '+cn.join(' ')}
+ if(t==='num'||t==='prog'){q.p=t==='num'?'':'Which progression?';if(t==='num'){q.now=['Home chord: '+rn+' major','Which step is this chord on?'];q.steps={};[0,2,4,5,7,9,11].forEach((a,j)=>q.steps[rm+a]='~'+(j+1));q.opts.sort((a,b)=>a.k.slice(1)-b.k.slice(1))};q.h='Hint';const pr=it.pr,off=t==='num'?0:.95;q.hev=t==='num'?()=>{const up=[0,2,4,5,7,9,11].filter(a=>a<=pr[0][0]);return up.map((a,i)=>({t:i*.45,d:i===up.length-1?1.3:.45,n:[rm+a]}))}:()=>pr.map(([s],i)=>({t:i*off,d:.9,n:[60+mod(rm+s,12)]}));q.start=60;q.hi={};
+  const dg={0:1,1:2,2:2,3:3,4:3,5:4,7:5,8:6,9:6,10:7},cn=pr.map(([s,k])=>spell(rn,dg[s],s)+(k===m?'m':''));if(t==='num'){Object.assign(q.hi,q.steps);rng3(rm+pr[0][0],Q[pr[0][1]]).forEach((x,j)=>q.hi[x]=j?'':String(dg[pr[0][0]]))}q.info=t==='num'?cn[0]+' stands on step '+dg[pr[0][0]]+' in '+rn+' major':rn+(it.minor?' minor':' major')+': '+cn.join(' ')}
  if(t==='key'){const x=60+num(id.slice(1))+(Math.random()<.5?12:0);q.p='Which note?';q.start=60;q.pre={[x]:''};q.hi={[x]:it.n.length>1?it.n.slice(0,2):it.n};q.ev=k=>[{t:0,d:1.2,n:[k===id?x:60+num(k.slice(1))]}];q.info=it.n}
  if(t==='spell'){const wq=['maj','min','dim','sus4'].includes(it.q)?['maj','min','dim','sus4']:['maj7','m7','dom7'],c=chd(rn,rm,it.q);q.p='Which chord?';q.pre={};q.hi={};c.n.forEach((x,i)=>{q.pre[x]='';q.hi[x]=c.nm[i]});
   const lab=(r,k)=>r+SX[k],o=new Map([[lab(rn,it.q),[rm,it.q]]]);const cand=shuf([...wq.filter(k=>k!==it.q).map(k=>[rn,rm,k]),...shuf(ROOTS.filter(r=>r[1]%12!==rm%12)).slice(0,3).map(r=>[r[0],r[1],it.q])]);for(const[r,mi,k]of cand)if(o.size<4)o.set(lab(r,k),[mi,k]);
@@ -959,7 +959,7 @@ document.addEventListener('pointerdown',e=>{const k=e.target.closest?.('.k');if(
 $('worlds').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=LV[b.dataset.l];open(l)?meet(l):toast('First get a star in “'+LV[l.prev].n+'”')};
 $('mix').onclick=()=>{const s=seen();if(!s.length)return meet(LV.n1);const c=[];s.forEach(l=>l.pool.forEach(x=>c.push([l,x,num(rec(x).e)+Math.random()*.35])));c.sort((a,b)=>a[2]-b[2]);const u=new Set(),qs=[];for(const[l,x]of c)if(!u.has(x)&&qs.length<10){u.add(x);qs.push([l,x])}while(qs.length<10){const[l,x]=pick(c);qs.push([l,x])}begin(null,shuf(qs))};
 const STORY={n1:0,c1:2,c2:3,c3:4,c4:6,k3:1,k4:7,m1:8,m2:12,m3:13,m4:14};
-function meet(l){show('meet');$('meet').innerHTML=`<div class="row"><button data-b>Back</button></div><h1 style="font-size:28px">${l.n}</h1><div id="mst"></div>${l.id in STORY?'<button data-story>Story: why that name?</button>':''}<p>${{deg:'You hear a scale, then one note. Name its place in the scale.',num:'You hear a key, then one chord. Name it.',prog:'Example in C: 2-5-1 is Dm, G, C.',int:'Two notes. How far apart?',chord:'One chord. Name its type.',mode:'One scale. Name it.',key:'Name the lit key.',spell:'Name the lit chord.',diat:'Name the chord.'}[l.t]}</p><button class="go" data-s>Start</button><div class="meet">${l.pool.map(x=>`<button data-x="${x}"><b>${I[x].n}</b><span>${I[x].feel}</span></button>`).join('')}</div>`;
+function meet(l){show('meet');$('meet').innerHTML=`<div class="row"><button data-b>Back</button></div><h1 style="font-size:28px">${l.n}</h1><div id="mst"></div>${l.id in STORY?'<button data-story>Story: why that name?</button>':''}<p>${{deg:'You hear a scale, then one note. Name its place in the scale.',num:'You hear the home chord, then another chord. Which step of the scale is it on?',prog:'Example in C: 2-5-1 is Dm, G, C.',int:'Two notes. How far apart?',chord:'One chord. Name its type.',mode:'One scale. Name it.',key:'Name the lit key.',spell:'Name the lit chord.',diat:'Name the chord.'}[l.t]}</p><button class="go" data-s>Start</button><div class="meet">${l.pool.map(x=>`<button data-x="${x}"><b>${I[x].n}</b><span>${I[x].feel}</span></button>`).join('')}</div>`;
  drawChoir($('mst'),60);$('meet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('b'in b.dataset)show('home');else if('story'in b.dataset)school(STORY[l.id]);else if('s'in b.dataset)begin(l);else{const x=b.dataset.x,it=I[x];let ev,hi={};
   if(it.t==='key'){const n=60+num(x.slice(1));hi[n]=it.n.slice(0,2);ev=[{t:0,d:1.2,n:[n]}]}
   else if(it.t==='spell'){I[it.q].iv.forEach((s,i)=>hi[60+s]=spell('C',I[it.q].dg[i],s));ev=[{t:0,d:1.8,n:I[it.q].iv.map(s=>60+s)}]}
@@ -973,7 +973,7 @@ const HEAR=['deg','int','chord','mode','num','prog'],lightsOn=l=>st.lights?.[l.i
 const lamp=()=>{const l=R.q.l,on=lightsOn(l);$('lamp').hidden=!HEAR.includes(l.t);$('lamp').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0Z"/></svg>'+(on?'On':'Off');$('lamp').setAttribute('aria-label','Key lights '+(on?'on':'off'));$('lamp').setAttribute('aria-pressed',on)};
 function begin(l,qs){R={l,qs,log:[],i:0,ok:0,combo:0,top:0,xp:0,miss:[],last:null,back:[],key:l&&['n1','n2'].includes(l.id)?pick(ROOTS):null};show('round');nextQ()}
 function nextQ(){if(R.i>=10)return finish();const bk=R.l&&R.back.findIndex(b=>b[1]<=R.i&&b[0]!==R.last),[l,id]=R.qs?R.qs[R.i]:[R.l,bk>=0?R.back.splice(bk,1)[0][0]:weak(R.l.pool,R.last)];R.last=id;R.q=ask(l,id,R.key,R.key&&R.i>0);$('pads').className='pads';R.a=null;R.hp=false;const q=R.q;R.lit=HEAR.includes(q.t)&&lightsOn(q.l);R.eye=R.lit;lamp();dots();$('cheer').textContent='';$('combo').textContent=R.combo>1?R.combo+' in a row':'';
- drawChoir($('stage'),q.start,q.pre||{});if(q.pre){choir.reveal=true;fix(q.pre)}
+ drawChoir($('stage'),q.start,q.pre||q.steps||{});if(q.pre){choir.reveal=true;fix(q.pre)}
  $('say').innerHTML=`<h2 id="cue">${q.p}</h2>`;$('pads').innerHTML=q.opts.map((o,i)=>`<button data-k="${i}">${o.n}</button>`).join('');$('again').hidden=!!q.mute;$('help').hidden=!q.hev;$('help').textContent=q.h||'';$('next').hidden=true;if(!q.mute)playQ();else hush()}
 const cue=on=>{const q=R?.q;if(!q?.now||R.a||!$('cue'))return;$('cue').textContent=q.now[on];[...$('pads').children].forEach(b=>b.disabled=!on)};
 function playQ(){const q=R.q,ev=q.ev(q.ans);play(ev);if(q.now&&!R.a){cue(0);timers.push(setTimeout(()=>cue(1),(ev.at(-1).t+.08)*1000))}}
@@ -981,10 +981,10 @@ $('lamp').onclick=()=>{const l=R.q.l,on=!lightsOn(l);st.lights={...st.lights,[l.
 $('again').onclick=playQ;$('help').onclick=()=>{if(!R.a)R.hp=true;play(R.q.hev().map(e=>({...e,show:1})));cue(1)};$('next').onclick=()=>{R.i++;nextQ()};
 $('quit').onclick=()=>{home();show('home')};
 $('pads').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=R.q.opts[+b.dataset.k];if(R.a){[...$('pads').children].forEach(x=>x.classList.remove('play'));listen(o.k);return}answer(o.k)};
-function listen(k){const q=R.q;if(k===q.ans){reveal()}else{const ev=q.ev(k),hi={},all=['chord','int','mode','spell'].includes(q.t)||q.t==='key';if(all)ev.forEach(x=>x.n.forEach(n=>hi[n]=''));drawChoir($('stage'),q.start,hi);choir.reveal=true;face(k);if(q.t==='mode')fix(hi)}play(solo(q.ev(k)))}
+function listen(k){const q=R.q;if(k===q.ans){reveal()}else{const ev=q.ev(k),hi={...q.steps},all=['chord','int','mode','spell'].includes(q.t)||q.t==='key';if(all)ev.forEach(x=>x.n.forEach(n=>hi[n]=''));drawChoir($('stage'),q.start,hi);choir.reveal=true;face(k);if(q.t==='mode')fix(hi)}play(solo(q.ev(k)))}
 const solo=ev=>{const a=ev.filter(e=>!e.quiet);return a.map(e=>({...e,t:e.t-a[0].t}))};
 const face=k=>{const iv=I[k]?.t==='chord'&&I[k].iv,v=choir?.el.querySelector('svg');if(iv&&v){v.classList.toggle('sad',iv.includes(3));v.classList.toggle('meh',!iv.includes(3)&&!iv.includes(4))}};
-function reveal(){const q=R.q;drawChoir($('stage'),q.start,q.hi);choir.reveal=true;face(q.t==='spell'?q.it.q:q.id);if(['mode','int','deg','key'].includes(q.t))fix(q.hi);else if(Object.keys(q.hi).length)seat(Object.keys(q.hi).map(Number))}
+function reveal(){const q=R.q;drawChoir($('stage'),q.start,q.hi);choir.reveal=true;face(q.t==='spell'?q.it.q:q.id);if(['mode','int','deg','key'].includes(q.t))fix(q.hi);else{const on=Object.keys(q.hi).filter(x=>q.hi[x][0]!=='~');if(on.length)seat(on.map(Number))}}
 function answer(k){const q=R.q,ok=k===q.ans,r={...rec(q.id)};R.a=k;R.log.push(ok);r.n++;if(ok)r.ok++;r.e=num(r.e)*.75+(ok?(R.hp||R.eye?.7:1):0)*.25;st.items[q.id]=r;
  let g=0;if(ok){R.ok++;R.combo++;R.top=Math.max(R.top,R.combo);g=(HEAR.includes(q.t)&&!R.eye?15:10)+Math.min(10,(R.combo-1)*2);if(R.hp)g=Math.round(g/2)}else{R.combo=0;R.miss.push([q,k]);R.back.push([q.id,R.i+3]);if(I[k]){const c=q.id+'>'+k;st.conf[c]=num(st.conf[c])+1}}
  R.xp+=g;const L0=lvl();st.xp+=g;const d=day();st.days[d]=num(st.days[d])+1;tick();if(lvl()>L0){const u=Object.values(INST).find(x=>x[1]===lvl());toast('Level '+lvl()+(u?'. New instrument: '+u[0]:' reached'))}save();
