@@ -47,7 +47,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 #hud button{background:none;padding:0;display:flex;min-height:44px;align-items:center}#lamp{display:flex;align-items:center;gap:5px}#lamp svg{width:20px;height:20px}#lamp[aria-pressed=true]{background:var(--gold)}#wh{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0}
 .pads .ok{background:var(--good);color:var(--on)}.pads .no{background:var(--bad);color:var(--on)}.pads small{display:block;font-weight:600}
 #round{flex:1;display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
-.foot{display:flex;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:8px 0;margin-top:auto}.foot button{flex:1}
+.foot{display:flex;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:8px 0;margin-top:auto}.foot button{flex:1}.foot #prev{flex:0 0 48px;font-size:26px;line-height:1;padding:0 0 4px}.foot:has(#prev:not([hidden])) button{padding-left:4px;padding-right:4px}.foot:has(#prev:not([hidden])):has(#next:not([hidden])){gap:8px}
 .meet{display:grid;gap:8px}.meet button{text-align:left;display:grid;gap:2px;font-weight:400;border-radius:16px;padding:12px 16px}
 .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bars button{padding:6px 2px;min-height:56px;font-weight:800;line-height:1.2}
 .bars small,.pal small{display:block;font-weight:600;font-size:13px}.on{background:var(--blue)!important;color:var(--on)}
@@ -87,14 +87,14 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 <main id="round" hidden>
  <div class="row" style="flex-wrap:nowrap"><button id="quit" aria-label="Leave round">✕</button><div id="dots" role="img"></div><button id="lamp" class="small" style="padding:8px 10px;white-space:nowrap"></button><b id="combo" hidden></b></div>
  <div id="wrap"><div id="stage"></div><div id="cheer"></div></div><div id="say" aria-live="polite"></div><div class="pads" id="pads"></div>
- <div class="foot"><button id="again">Play again</button><button id="help"></button><button id="next" class="go" hidden>Next</button></div>
+ <div class="foot"><button id="prev" aria-label="Back" hidden>‹</button><button id="again">Play again</button><button id="help"></button><button id="next" class="go" hidden>Next</button></div>
 </main>
 <main id="done" class="stack" hidden></main>
 <main id="write" class="stack" hidden></main>
 <main id="me" class="stack" hidden></main>
 <main id="shop" class="stack" hidden></main>
 <nav id="nav"><button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z"/></svg>Train</button><button data-v="write"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/></svg>Write</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l1 11H4ZM8.500 9V7a3.500 3.500 0 0 1 7 0v2"/></svg>Shop</button><button data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-10"/></svg>Progress</button></nav>
-<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.516</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
+<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.517</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -105,6 +105,8 @@ let toastT;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clea
 const PWA=document.documentElement.dataset.app==='1';
 /* ---------- language: every text is written in English and shown through this table ---------- */
 const SV={
+ "Thea hangs on 4 instead of 3.": "Tess hänger på 4 i stället för 3.",
+ "Thea hangs on 2 instead of 3.": "Tess hänger på 2 i stället för 3.",
  "Here is a C chord. Ruth stands lowest. This is called root position.": "Här är ett C-ackord. Greta står lägst. Det kallas grundläge.",
  "Ruth jumps up one floor. Now Thea is lowest. This is the first inversion!": "Greta hoppar upp en våning. Nu står Tess lägst. Det kallas första omvändningen!",
  "Thea jumps up too. Now Finn is lowest: the second inversion.": "Tess hoppar också upp. Nu står Kvintus lägst: andra omvändningen.",
@@ -886,7 +888,7 @@ STAR=(on=1,lt)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5.20
 FIRE='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 2c2 8 12 11 12 22a13 13 0 0 1-26 0c0-6 4-8 5-14 4 1 5 4 5 6 3-3 5-8 4-14Z" fill="#ff7a1a"/><path d="M20 20c1 4 6 5 6 10a6 6 0 0 1-12 0c0-4 4-5 6-10Z" fill="#ffd84a"/></svg>';
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function hud(pop){$('hud').innerHTML=`<span>${STAR()}${Object.values(st.stars).reduce((a,b)=>a+num(b),0)}</span><span class="${pop?'bump':''}" id="hc"><button aria-label="Shop">${COIN}${wallet()}</button></span><span>${FIRE}${streakNow()}</span>`}
-const dots=()=>{$('dots').setAttribute('aria-label','Question '+(R.i+1)+' of 10, '+R.ok+' right');$('dots').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<R.log.length?(R.log[i]?'y':'n'):i===R.i?'c':''}"></i>`).join('')};
+const dots=()=>{$('dots').setAttribute('aria-label','Question '+(R.v+1)+' of 10, '+R.ok+' right');$('dots').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<R.log.length?(R.log[i]?'y':'n'):''}${i===R.v&&(i>=R.log.length||R.v<R.i)?' c':''}"></i>`).join('')};
 const cheer=ok=>{const c=$('cheer');c.textContent=ok?(R.combo>=3?R.combo+' in a row!':pick(['Yes!','Great!','Nice!','Good ear!'])):pick(['Almost!','So close!','Keep going!']);c.className='';void c.offsetWidth;c.className='go2'};
 function coins(from){if(calm()||!from)return hud();const a=from.getBoundingClientRect(),b=$('hc').getBoundingClientRect();for(let i=0;i<6;i++){const e=document.createElement('div');e.className='fly';e.innerHTML=COIN;const x=a.left+a.width/2+(Math.random()-.5)*90,y=a.top+a.height/2;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);const dx=b.left+8-x,dy=b.top+8-y;e.animate([{transform:'scale(.3)'},{transform:`translate(${dx*.2+(Math.random()-.5)*120}px,${dy*.35}px) scale(1.3)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.8)`}],{duration:650,delay:i*60,easing:'ease-in-out',fill:'both'}).onfinish=()=>{e.remove();if(i===0||i===5)hud(1)}}}
 
@@ -1009,15 +1011,18 @@ const fix=hi=>{choir.fixed=Object.keys(hi).map(Number);seat(choir.fixed)};
 /* ---------- round ---------- */
 const HEAR=['inv','deg','int','chord','mode','num','prog'],lightsOn=l=>st.lights?.[l.id]??(!l.prev&&l.t!=='num'&&num(st.stars[l.id])<3);
 const lamp=()=>{const l=R.q.l,on=lightsOn(l);$('lamp').hidden=!HEAR.includes(l.t);$('lamp').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0Z"/></svg>'+(on?'On':'Off');$('lamp').setAttribute('aria-label','Key lights '+(on?'on':'off'));$('lamp').setAttribute('aria-pressed',on)};
-function begin(l,qs){R={l,qs,log:[],i:0,ok:0,combo:0,top:0,xp:0,miss:[],last:null,back:[],key:l&&['n1','n2'].includes(l.id)?pick(ROOTS):null};show('round');nextQ()}
-function nextQ(){if(R.i>=10)return finish();const bk=R.l&&R.back.findIndex(b=>b[1]<=R.i&&b[0]!==R.last),[l,id]=R.qs?R.qs[R.i]:[R.l,bk>=0?R.back.splice(bk,1)[0][0]:weak(R.l.pool,R.last)];R.last=id;R.q=ask(l,id,R.key,R.key&&R.i>0);$('pads').className='pads';R.a=null;R.hp=false;const q=R.q;R.lit=HEAR.includes(q.t)&&lightsOn(q.l);R.eye=R.lit;lamp();dots();$('cheer').textContent='';$('combo').textContent=R.combo>1?R.combo+' in a row':'';
+function begin(l,qs){R={l,qs,log:[],i:0,ok:0,combo:0,top:0,xp:0,miss:[],last:null,back:[],hist:[],key:l&&['n1','n2'].includes(l.id)?pick(ROOTS):null};show('round');nextQ()}
+function nextQ(){if(R.i>=10)return finish();const bk=R.l&&R.back.findIndex(b=>b[1]<=R.i&&b[0]!==R.last),[l,id]=R.qs?R.qs[R.i]:[R.l,bk>=0?R.back.splice(bk,1)[0][0]:weak(R.l.pool,R.last)];R.last=id;R.hist[R.i]={q:ask(l,id,R.key,R.key&&R.i>0)};openQ(R.i)}
+/* show question v of this round. One that is answered comes back with its answer, to look at and listen to: nothing is scored again */
+function openQ(v){const h=R.hist[v],q=R.q=h.q;R.v=v;$('pads').className='pads';R.a=null;R.hp=!!h.hp;R.lit=HEAR.includes(q.t)&&lightsOn(q.l);R.eye=R.lit||!!h.eye;$('prev').hidden=!v;lamp();dots();$('cheer').textContent='';$('combo').textContent=R.combo>1?R.combo+' in a row':'';
  drawChoir($('stage'),q.start,q.pre||(q.steps?Object.fromEntries(Object.entries(q.steps).filter(e=>e[1]==='~1')):{})); /* only home is marked until the answer is given */
 if(q.pre){choir.reveal=true;fix(q.pre)}
- $('say').innerHTML=`<h2 id="cue">${q.p}</h2>`;$('pads').innerHTML=q.opts.map((o,i)=>`<button data-k="${i}">${o.n}</button>`).join('');$('again').hidden=!!q.mute;$('help').hidden=!q.hev;$('help').textContent=q.h||'';$('next').hidden=true;if(!q.mute)playQ();else hush()}
+ $('say').innerHTML=`<h2 id="cue">${q.p}</h2>`;$('pads').innerHTML=q.opts.map((o,i)=>`<button data-k="${i}">${o.n}</button>`).join('');$('again').hidden=!!q.mute;$('help').hidden=!q.hev;$('help').textContent=q.h||'';$('next').hidden=true;if(h.a){R.a=h.a;$('combo').textContent='';marks(h.a);play(solo(q.ev(q.ans)))}else if(!q.mute)playQ();else hush()}
+const leave=()=>{const h=R.hist[R.v];if(!h.a){h.hp=R.hp;h.eye=R.eye}};
 const cue=on=>{const q=R?.q;if(!q?.now||R.a||!$('cue'))return;$('cue').textContent=q.now[on];[...$('pads').children].forEach(b=>b.disabled=!on)};
 function playQ(){const q=R.q,ev=q.ev(q.ans);play(ev);if(q.now&&!R.a){cue(0);timers.push(wait(()=>cue(1),(ev.at(-1).t+.08)*1000))}}
 $('lamp').onclick=()=>{const l=R.q.l,on=!lightsOn(l);st.lights={...st.lights,[l.id]:on};save();R.lit=on;if(on&&!R.a)R.eye=true;lamp();toast(on?'Key lights on':'By ear: +5 coins');if(!R.a)playQ()};
-$('again').onclick=playQ;$('help').onclick=()=>{if(!R.a)R.hp=true;play(R.q.hev().map(e=>({...e,show:1})));cue(1)};$('next').onclick=()=>{R.i++;nextQ()};
+$('again').onclick=playQ;$('help').onclick=()=>{if(!R.a)R.hp=true;play(R.q.hev().map(e=>({...e,show:1})));cue(1)};$('next').onclick=()=>{if(R.v<R.i)openQ(R.v+1);else{R.i++;nextQ()}};$('prev').onclick=()=>{if(R.v){leave();openQ(R.v-1)}};
 $('quit').onclick=()=>{home();show('home')};
 $('pads').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=R.q.opts[+b.dataset.k];if(R.a){[...$('pads').children].forEach(x=>x.classList.remove('play'));listen(o.k);return}answer(o.k)};
 function listen(k){const q=R.q;if(k===q.ans){reveal()}else{const ev=q.ev(k),hi={...q.steps},all=['inv','chord','int','mode','spell'].includes(q.t)||q.t==='key';if(all)ev.forEach(x=>x.n.forEach(n=>hi[n]=''));drawChoir($('stage'),q.start,hi);choir.reveal=true;face(k);if(q.t==='mode')fix(hi);if(q.who)stand(q,k)}play(solo(q.ev(k)))}
@@ -1028,13 +1033,18 @@ const stand=(q,k)=>{choir.fixed=q.place(k);seat(choir.fixed);choir.el.querySelec
 /* green keys: the answer was right. Gold is neutral, never a verdict */
 const right=()=>choir.el.querySelector('svg').classList.add('right');
 function reveal(){const q=R.q;drawChoir($('stage'),q.start,q.hi);if(R.a===q.ans)right();choir.reveal=true;face(q.t==='spell'?q.it.q:q.id);if(q.who){stand(q,q.ans);return}if(['mode','int','deg','key'].includes(q.t))fix(q.hi);else{const on=Object.keys(q.hi).filter(x=>q.hi[x][0]!=='~');if(on.length)seat(on.map(Number))}}
-function answer(k){const q=R.q,ok=k===q.ans,r={...rec(q.id)};R.a=k;R.log.push(ok);r.n++;if(ok)r.ok++;r.e=num(r.e)*.75+(ok?(R.hp||R.eye?.7:1):0)*.25;st.items[q.id]=r;
+/* the answered look: green and red buttons, what it was, and Next */
+/* a sus chord has no third: say where Thea went */
+const sus=q=>{const c=q.t==='spell'?I[q.it.q]:q.it,v=c?.t==='chord'?c.iv:null;return!v||v.includes(3)||v.includes(4)?'':v.includes(5)?'<p>Thea hangs on 4 instead of 3.</p>':v.includes(2)?'<p>Thea hangs on 2 instead of 3.</p>':''};
+function marks(k){const q=R.q,ok=k===q.ans;
+ reveal();[...$('pads').children].forEach((b,i)=>{const o=q.opts[i];if(o.k===q.ans)b.className='ok';else if(o.k===k)b.className='no';b.innerHTML=o.n+(o.k===q.ans||o.k===k?`<small>${o.k===q.ans?(ok?'Correct':'Answer'):'You chose'}</small>`:'<small>▶</small>')});
+ $('say').innerHTML=`<div class="card stack" style="gap:6px;padding:14px 16px"><div class="row sp" style="flex-wrap:nowrap"><h3>${q.info}</h3><button id="tipB" class="small" style="background:var(--soft)">Tip</button></div>${sus(q)}<p id="tipT">${q.it.feel}</p></div>`;$('tipB').onclick=()=>{$('tipT').textContent=q.it.use;$('tipB').hidden=true};
+ $('again').hidden=false;$('help').hidden=!q.hev;$('next').hidden=false;$('next').textContent=R.v===9?'Finish':'Next';$('next').focus({preventScroll:true});$('pads').className='pads dn';}
+function answer(k){const q=R.q,ok=k===q.ans,r={...rec(q.id)};R.a=R.hist[R.v].a=k;R.log.push(ok);r.n++;if(ok)r.ok++;r.e=num(r.e)*.75+(ok?(R.hp||R.eye?.7:1):0)*.25;st.items[q.id]=r;
  let g=0;if(ok){R.ok++;R.combo++;R.top=Math.max(R.top,R.combo);g=(HEAR.includes(q.t)&&!R.eye?15:10)+Math.min(10,(R.combo-1)*2);if(R.hp)g=Math.round(g/2)}else{R.combo=0;R.miss.push([q,k]);R.back.push([q.id,R.i+3]);if(I[k]){const c=q.id+'>'+k;st.conf[c]=num(st.conf[c])+1}}
  R.xp+=g;const L0=lvl();st.xp+=g;const d=day();st.days[d]=num(st.days[d])+1;tick();if(lvl()>L0){const u=Object.values(INST).find(x=>x[1]===lvl());toast('Level '+lvl()+(u?'. New instrument: '+u[0]:' reached'))}save();
- reveal();[...$('pads').children].forEach((b,i)=>{const o=q.opts[i];if(o.k===q.ans)b.className='ok';else if(o.k===k)b.className='no';b.innerHTML=o.n+(o.k===q.ans||o.k===k?`<small>${o.k===q.ans?(ok?'Correct':'Answer'):'You chose'}</small>`:'<small>▶</small>')});
+ marks(k);try{navigator.vibrate?.(ok?25:[15,50,15])}catch(e){}
  $('combo').textContent=ok?'+'+g:'';dots();cheer(ok);if(ok)coins([...$('pads').children][q.opts.findIndex(o=>o.k===k)],g);else hud();
- $('say').innerHTML=`<div class="card stack" style="gap:6px;padding:14px 16px"><div class="row sp" style="flex-wrap:nowrap"><h3>${q.info}</h3><button id="tipB" class="small" style="background:var(--soft)">Tip</button></div><p id="tipT">${q.it.feel}</p></div>`;$('tipB').onclick=()=>{$('tipT').textContent=q.it.use;$('tipB').hidden=true};
- $('again').hidden=false;$('help').hidden=!q.hev;$('next').hidden=false;$('next').textContent=R.i===9?'Finish':'Next';$('next').focus({preventScroll:true});$('pads').className='pads dn';try{navigator.vibrate?.(ok?25:[15,50,15])}catch(e){}
  if(ok){party();play(solo(q.ev(q.ans)))}else if(q.t==='prog')play(solo(q.ev(q.ans)));else{const cut=e=>q.t==='mode'?e.slice(0,e.length+1>>1):e,A=cut(solo(q.ev(k))),B=cut(solo(q.ev(q.ans))),off=Math.min(2.6,A.at(-1).t+Math.min(.9,A.at(-1).d))+.35,el=[k,q.ans].map(z=>$('pads').children[q.opts.findIndex(o=>o.k===z)]);
  play([...A.map(e=>({...e,d:Math.min(e.d,1)})),...B.map(e=>({...e,t:e.t+off}))]);el[0].classList.add('play');timers.push(wait(()=>{el[0].classList.remove('play');el[1].classList.add('play')},off*1000),wait(()=>el[1].classList.remove('play'),(off+B.at(-1).t+1)*1000))}}
 function finish(){const s=R.ok===10?3:R.ok>=9?2:R.ok>=7?1:0,l=R.l;let nw='';if(l){const was=num(st.stars[l.id]);st.stars[l.id]=Math.max(was,s);if(!was&&s){const u=[...Object.values(FL).filter(f=>f[2]===l.id).map(f=>f[0]+' chords'),...Object.keys(MD).filter(k=>MD[k]===l.id).map(k=>I[k].n)];nw=u.length?'Unlocked in Write: '+u.join(', ')+'.':l.next?'“'+LV[l.next].n+'” is open.':''}save()}
