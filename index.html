@@ -159,13 +159,13 @@ const SV={
  "Finn stands on 5. He is called the fifth. Three singers make a triad!": "Finn står på 5. Han kallas kvinten. Tre sångare blir en treklang!",
  "Who stands on 3?": "Vem står på 3?",
  "All smiles: this is C major. From Rut to Tess is 4 keys, counting black ones too.": "Alla ler: det här är C-dur. Från Rut till Tess är det 4 tangenter, även de svarta räknas.",
- "Now Tess takes one step down, to ♭3. The whole choir turns sad. This is C minor.": "Nu tar Tess ett steg ner, till ♭3. Hela kören blir ledsen. Det här är C-moll.",
+ "Now Tess moves one key down, to ♭3. The whole choir turns sad. This is C minor.": "Nu går Tess en tangent ner, till ♭3. Hela kören blir ledsen. Det här är C-moll.",
  "We write it Cm. The little m means: Tess stepped down.": "Vi skriver Cm. Det lilla m:et betyder: Tess klev ner.",
  "Who decides if a chord is happy or sad?": "Vem bestämmer om ett ackord är glatt eller ledset?",
  "It’s a sad day. Tess is already low.": "Det är en ledsen dag. Tess står redan lågt.",
- "Finn steps down too. Everyone is squeezed together! Diminished means “made smaller”: Cdim.": "Finn kliver också ner. Alla kläms ihop! Dim betyder förminskat: Cdim.",
+ "Finn moves one key down too. Everyone is squeezed together! Diminished means “made smaller”: Cdim.": "Finn går också en tangent ner. Alla kläms ihop! Dim betyder förminskat: Cdim.",
  "Back to happy C major. Finn feels brave…": "Tillbaka till glada C-dur. Finn känner sig modig…",
- "…and steps up! Now it’s stretched. Augmented means “made bigger”: Caug.": "…och kliver upp! Nu är det utsträckt. Aug betyder överstigande, alltså större: Caug.",
+ "…and moves one key up! Now it’s stretched. Augmented means “made bigger”: Caug.": "…och går en tangent upp! Nu är det utsträckt. Aug betyder överstigande, alltså större: Caug.",
  "What does Finn do in a dim chord?": "Vad gör Finn i ett dim-ackord?",
  "He steps down": "Han kliver ner",
  "He steps up": "Han kliver upp",
@@ -179,7 +179,7 @@ const SV={
  "On 3": "På 3",
  "On 4": "På 4",
  "Siv wants to sing too. She stands on 7, one key below Rut’s high note. Dreamy! That is Cmaj7.": "Siv vill också sjunga. Hon står på 7, en tangent under Ruts höga ton. Drömskt! Det är Cmaj7.",
- "Siv takes one step down, to ♭7. Now it’s bluesy. That is plain C7.": "Siv tar ett steg ner, till ♭7. Nu blir det bluesigt. Det är vanliga C7.",
+ "Siv moves one key down, to ♭7. Now it’s bluesy. That is plain C7.": "Siv går en tangent ner, till ♭7. Nu blir det bluesigt. Det är vanliga C7.",
  "Easy to remember: 7 = low Siv. maj7 = high Siv.": "Lätt att minnas: 7 = låg Siv. maj7 = hög Siv.",
  "Sad Tess and low Siv together: Cm7. Smooth!": "Ledsen Tess och låg Siv ihop: Cm7. Mjukt!",
  "Siv is low. What is the chord called?": "Siv står lågt. Vad heter ackordet?",
@@ -192,7 +192,7 @@ const SV={
  "m: Tess steps down. Cm.": "m: Tess kliver ner. Cm.",
  "7: low Siv joins. Cm7.": "7: låga Siv kommer. Cm7.",
  "♭5: Finn steps down. Cm7♭5. Scary name, easy recipe!": "♭5: Finn kliver ner. Cm7♭5. Läskigt namn, lätt recept!",
- "One more: Cdim7. Everyone squeezes, and Siv takes one extra step down.": "En till: Cdim7. Alla kläms ihop, och Siv tar ett extra steg ner.",
+ "One more: Cdim7. Everyone squeezes, and Siv moves one extra key down.": "En till: Cdim7. Alla kläms ihop, och Siv går en extra tangent ner.",
  "Fm7: who has stepped down?": "Fm7: vem har klivit ner?",
  "Tess and Siv": "Tess och Siv",
  "Only Finn": "Bara Finn",
@@ -863,7 +863,7 @@ function ask(l,id,fx,fast){const it=I[id],t=it.t;let[rn,rm]=fx||pick(ROOTS);if(i
   const dg={0:1,1:2,2:2,3:3,4:3,5:4,7:5,8:6,9:6,10:7},cn=pr.map(([s,k])=>spell(rn,dg[s],s)+(k===m?'m':''));if(t==='num')vo(rm+pr[0][0],Q[pr[0][1]]).forEach(x=>q.hi[x]='');q.info=rn+(it.minor?' minor':' major')+': '+cn.join(' ')}
  if(t==='key'){const x=60+num(id.slice(1))+(Math.random()<.5?12:0);q.p='Which note?';q.start=60;q.pre={[x]:''};q.hi={[x]:it.n.length>1?it.n.slice(0,2):it.n};q.ev=k=>[{t:0,d:1.2,n:[k===id?x:60+num(k.slice(1))]}];q.info=it.n}
  if(t==='spell'){const wq=['maj','min','dim','sus4'].includes(it.q)?['maj','min','dim','sus4']:['maj7','m7','dom7'],c=chd(rn,rm,it.q);q.p='Which chord?';q.pre={};q.hi={};c.n.forEach((x,i)=>{q.pre[x]='';q.hi[x]=c.nm[i]});
-  const lab=(r,k)=>r+SX[k],o=new Map([[lab(rn,it.q),[rm,it.q]]]);const cand=shuf([...wq.filter(k=>k!==it.q).map(k=>[rn,rm,k]),...shuf(ROOTS.filter(r=>r[0]!==rn)).slice(0,3).map(r=>[r[0],r[1],it.q])]);for(const[r,mi,k]of cand)if(o.size<4)o.set(lab(r,k),[mi,k]);
+  const lab=(r,k)=>r+SX[k],o=new Map([[lab(rn,it.q),[rm,it.q]]]);const cand=shuf([...wq.filter(k=>k!==it.q).map(k=>[rn,rm,k]),...shuf(ROOTS.filter(r=>r[1]%12!==rm%12)).slice(0,3).map(r=>[r[0],r[1],it.q])]);for(const[r,mi,k]of cand)if(o.size<4)o.set(lab(r,k),[mi,k]);
   q.ans=lab(rn,it.q);q.opts=shuf([...o.keys()]).map(k=>({k,n:k}));q.ev=k=>{const[mi,z]=o.get(k||q.ans);return[{t:0,d:1.8,n:I[z].iv.map(s=>mi+s)}]};q.info=q.ans+': '+c.nm.join(' ')}
  if(t==='diat'){const g=it.g,ks=GQ.map((k,i)=>spell(rn,i+1,MAJ[i])+SX[k]),c=chd(ks[g].replace(/m$|dim$/,''),60+mod(rm+MAJ[g],12),GQ[g]);q.p=it.n+' in '+rn+' major?';q.ans=ks[g];q.opts=shuf([ks[g],...shuf(ks.filter((_,i)=>i!==g)).slice(0,3)]).map(k=>({k,n:k}));q.start=60;
   q.ev=k=>{const i=ks.indexOf(k||q.ans);return[{t:0,d:1.8,n:vo(rm+MAJ[i],Q[GQ[i]]),b:bs(rm+MAJ[i])}]};q.hi={};vo(rm+MAJ[g],Q[GQ[g]]).forEach(x=>q.hi[x]='');q.info=ks[g]+': '+c.nm.join(' ');q.mute=1}
@@ -936,7 +936,7 @@ const scale=s=>I[s.mode].iv.slice(0,7),sc=(s,i)=>scale(s)[mod(i,7)]+12*Math.floo
 const nn=(s,i)=>spell(rn(s),mod(i,7)+1,sc(s,i));
 function chord(s,b){const iv=FL[b.q][1].map(o=>sc(s,b.c+o)-sc(s,b.c)),r=s.root+sc(s,b.c),T=[sc(s,b.c+2)-sc(s,b.c),sc(s,b.c+4)-sc(s,b.c)],mn=T[0]===3,f=T[1]-7,tri=mn?(f<0?'dim':'m'):(f>0?'aug':f<0?'(♭5)':''),se=sc(s,b.c+6)-sc(s,b.c),ni=sc(s,b.c+8)-sc(s,b.c),nr=nn(s,b.c);
  const s7=mn?(f<0?(se===9?'dim7':'m7♭5'):(se===11?'m(maj7)':'m7')):(se===11?'maj7':'7')+(f>0?'♯5':f<0?'♭5':'');let x=tri;const a=acc(ni-14);
- if(b.q==='sev')x=s7;if(b.q==='add9')x=tri+'(add'+a+'9)';if(b.q==='nin')x=ni===14&&['maj7','m7','7'].includes(s7)?s7.replace('7','9'):s7+'('+a+'9)';if(b.q==='sus2')x='sus'+acc(iv[1]-2)+'2'+(f<0?'♭5':'');if(b.q==='sus4')x='sus'+acc(iv[1]-5)+'4'+(f<0?'♭5':'');
+ if(b.q==='sev')x=s7;if(b.q==='add9')x=tri+'(add'+a+'9)';if(b.q==='nin')x=ni===14&&['maj7','m7','7'].includes(s7)?s7.replace('7','9'):s7+'('+a+'9)';if(b.q==='sus2')x='sus'+acc(iv[1]-2)+'2'+(f<0?'♭5':f>0?'♯5':'');if(b.q==='sus4')x='sus'+acc(iv[1]-5)+'4'+(f<0?'♭5':f>0?'♯5':'');
  const R0=acc(sc(s,b.c)-MAJ[b.c])+(b.c+1);return{iv,r,name:nr+x,num:R0,notes:FL[b.q][1].map(o=>nn(s,b.c+o)),deg:FL[b.q][1].map(o=>mod(b.c+o,7))}}
 const mbase=s=>67+mod(s.root-7,12),cv=c=>c.iv.map(x=>55+mod(c.r+x-55,12)).sort((a,b)=>a-b);
 const starter=()=>cleanSong({id:'s'+Date.now().toString(36),name:'First loop',root:9,mode:'aeo',bpm:96,feel:'pulse',beat:true,t:0,bars:[{c:0,q:'tri',m:[0,null,2,null,4,null,2,null]},{c:5,q:'tri',m:[5,null,null,4,2,null,null,null]},{c:2,q:'tri',m:[4,null,2,null,4,null,6,null]},{c:6,q:'tri',m:[6,null,null,5,3,null,null,null]}]});
@@ -1025,12 +1025,12 @@ const WHO=['Rut','Tess','Finn','Siv','Nina'],SEMI={'1':0,'♭3':3,'3':4,'2':2,'4
 /* slide: [text, singers' places, how it sounds]; the last row of a chapter is its question */
 const TALE=[
 ['Meet the choir',[['This is Rut. She is the root. The chord gets its first name from her. She stands on C, so it’s a C chord.','1'],['Count up the scale from Rut: 1, 2, 3, 4, 5, 6, 7. Those numbers are the whole secret.','1','count7'],['Tess stands on 3. She is called the third.','1 3'],['Finn stands on 5. He is called the fifth. Three singers make a triad!','1 3 5']],['Who stands on 3?',['Rut','Tess','Finn'],1]],
-['Happy or sad',[['All smiles: this is C major. From Rut to Tess is 4 keys, counting black ones too.','1 3 5'],['Now Tess takes one step down, to ♭3. The whole choir turns sad. This is C minor.','1 ♭3 5','move'],['We write it Cm. The little m means: Tess stepped down.','1 ♭3 5']],['Who decides if a chord is happy or sad?',['Rut','Tess','Finn'],1]],
-['Squeeze and stretch',[['It’s a sad day. Tess is already low.','1 ♭3 5'],['Finn steps down too. Everyone is squeezed together! Diminished means “made smaller”: Cdim.','1 ♭3 ♭5','move'],['Back to happy C major. Finn feels brave…','1 3 5'],['…and steps up! Now it’s stretched. Augmented means “made bigger”: Caug.','1 3 ♯5','move']],['What does Finn do in a dim chord?',['He steps up','He steps down','He goes home'],1]],
+['Happy or sad',[['All smiles: this is C major. From Rut to Tess is 4 keys, counting black ones too.','1 3 5'],['Now Tess moves one key down, to ♭3. The whole choir turns sad. This is C minor.','1 ♭3 5','move'],['We write it Cm. The little m means: Tess stepped down.','1 ♭3 5']],['Who decides if a chord is happy or sad?',['Rut','Tess','Finn'],1]],
+['Squeeze and stretch',[['It’s a sad day. Tess is already low.','1 ♭3 5'],['Finn moves one key down too. Everyone is squeezed together! Diminished means “made smaller”: Cdim.','1 ♭3 ♭5','move'],['Back to happy C major. Finn feels brave…','1 3 5'],['…and moves one key up! Now it’s stretched. Augmented means “made bigger”: Caug.','1 3 ♯5','move']],['What does Finn do in a dim chord?',['He steps up','He steps down','He goes home'],1]],
 ['Hanging Tess',[['Happy C major again. But Tess is restless.','1 3 5'],['She climbs to 4 and hangs there! Sus is short for suspended: hanging. Csus4.','1 4 5','move'],['You can hear that she wants to come down. Ahh, home on 3.','1 3 5','move'],['She can hang on 2 as well: Csus2. No Tess on 3, so it’s neither happy nor sad.','1 2 5','move']],['Where does Tess hang in sus4?',['On 2','On 3','On 4'],2]],
-['Siv joins',[['Siv wants to sing too. She stands on 7, one key below Rut’s high note. Dreamy! That is Cmaj7.','1 3 5 7'],['Siv takes one step down, to ♭7. Now it’s bluesy. That is plain C7.','1 3 5 ♭7','move'],['Easy to remember: 7 = low Siv. maj7 = high Siv.','1 3 5 ♭7','swap'],['Sad Tess and low Siv together: Cm7. Smooth!','1 ♭3 5 ♭7','move']],['Siv is low. What is the chord called?',['Cmaj7','C7','Csus4'],1]],
+['Siv joins',[['Siv wants to sing too. She stands on 7, one key below Rut’s high note. Dreamy! That is Cmaj7.','1 3 5 7'],['Siv moves one key down, to ♭7. Now it’s bluesy. That is plain C7.','1 3 5 ♭7','move'],['Easy to remember: 7 = low Siv. maj7 = high Siv.','1 3 5 ♭7','swap'],['Sad Tess and low Siv together: Cm7. Smooth!','1 ♭3 5 ♭7','move']],['Siv is low. What is the chord called?',['Cmaj7','C7','Csus4'],1]],
 ['Nina upstairs',[['The scale doesn’t stop at 7. On 8 it’s Rut again, one floor up. And 9? That is 2, upstairs!','1 - - - 9','count9'],['The trick: take away 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.','1 - - - 9','two'],['Nina lives up on 9. In C9 the whole gang sings, low Siv too.','1 3 5 ♭7 9'],['In Cadd9, Siv stays home. Add means: just add Nina.','1 3 5 - 9','move']],['11 is the same note as which number?',['2','4','6'],1]],
-['Read any chord',[['Every name is a recipe. Read it from left to right. C: Rut stands on C.','1 3 5'],['m: Tess steps down. Cm.','1 ♭3 5','move'],['7: low Siv joins. Cm7.','1 ♭3 5 ♭7','move'],['♭5: Finn steps down. Cm7♭5. Scary name, easy recipe!','1 ♭3 ♭5 ♭7','move'],['One more: Cdim7. Everyone squeezes, and Siv takes one extra step down.','1 ♭3 ♭5 ♭♭7','move']],['Fm7: who has stepped down?',['Only Finn','Only Rut','Tess and Siv'],2]]];
+['Read any chord',[['Every name is a recipe. Read it from left to right. C: Rut stands on C.','1 3 5'],['m: Tess steps down. Cm.','1 ♭3 5','move'],['7: low Siv joins. Cm7.','1 ♭3 5 ♭7','move'],['♭5: Finn steps down. Cm7♭5. Scary name, easy recipe!','1 ♭3 ♭5 ♭7','move'],['One more: Cdim7. Everyone squeezes, and Siv moves one extra key down.','1 ♭3 ♭5 ♭♭7','move']],['Fm7: who has stepped down?',['Only Finn','Only Rut','Tess and Siv'],2]]];
 let sl=null;
 const place=x=>x.split(' ').map(k=>k==='-'?null:60+SEMI[k]);
 function sit(now,from){const hi={};if(now)now.split(' ').forEach(k=>{if(k!=='-')hi[60+SEMI[k]]=k});drawChoir($('scst'),60,hi);
