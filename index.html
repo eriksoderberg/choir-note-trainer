@@ -93,7 +93,7 @@ nav button{background:none;display:grid;justify-items:center;gap:1px;font-size:1
 <main id="me" class="stack" hidden></main>
 <main id="shop" class="stack" hidden></main>
 <nav id="nav"><button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z"/></svg>Train</button><button data-v="write"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/></svg>Write</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l1 11H4ZM8.500 9V7a3.500 3.500 0 0 1 7 0v2"/></svg>Shop</button><button data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-10"/></svg>Progress</button></nav>
-<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.2</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
+<dialog id="about" aria-labelledby="abT"><h2 id="abT">Choir</h2><p style="margin-top:10px">Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!</p><a class="go" id="abP" href="https://www.paypal.me/eriksoderberg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M17 10.500h1.500a2.700 2.700 0 0 1 0 5.500H17M8 6q-1-1.500 0-3M12.500 6q-1-1.500 0-3"/></svg><span>Buy the choir a coffee</span></a><dl><div><dt>Feedback:</dt><dd><span>erik.ekss@gmail.com</span><button data-copy="erik.ekss@gmail.com">Copy</button></dd></div></dl><p class="small">Developed by Erik Söderberg 2026</p><p class="small" id="ver" style="margin-bottom:14px">Version 1.3</p><button id="abX" style="width:100%;background:var(--soft)">Close</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -104,6 +104,11 @@ let toastT;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clea
 const PWA=document.documentElement.dataset.app==='1';
 /* ---------- language: every text is written in English and shown through this table ---------- */
 const SV={
+ "Ruth": "Greta",
+ "Thea": "Tess",
+ "Finn": "Kvintus",
+ "Sven": "Seppo",
+ "Nina": "Nonna",
  "About Choir": "Om Choir",
  "Developed by Erik Söderberg 2026": "Utvecklat av Erik Söderberg 2026",
  "Identifying notes on paper is good, but I also wanted to identify them just by hearing them. So I made this little choir to practise with. I hope you enjoy it too!": "Att känna igen noter på papper är bra, men jag ville också kunna känna igen dem bara genom att höra dem. Så jag gjorde den här lilla kören att öva med. Hoppas att du också gillar den!",
@@ -146,58 +151,58 @@ const SV={
  "Meet the choir": "Träffa kören",
  "Happy or sad": "Glad eller ledsen",
  "Squeeze and stretch": "Krymp och sträck",
- "Hanging Tess": "Hängande Tess",
- "Siv joins": "Siv kommer",
- "Nina upstairs": "Nina där uppe",
+ "Hanging Thea": "Hängande Tess",
+ "Sven joins": "Seppo kommer",
+ "Nina upstairs": "Nonna där uppe",
  "Read any chord": "Läs alla ackord",
  "Chapter done!": "Kapitlet klart!",
  "Next chapter": "Nästa kapitel",
  "Try again": "Försök igen",
  "Story: why that name?": "Sagan: varför heter det så?",
- "This is Rut. She is the root. The chord gets its first name from her. She stands on C, so it’s a C chord.": "Det här är Rut. Hon är grundtonen. Ackordet får sitt förnamn av henne. Hon står på C, så det är ett C-ackord.",
- "Count up the scale from Rut: 1, 2, 3, 4, 5, 6, 7. Those numbers are the whole secret.": "Räkna uppåt i skalan från Rut: 1, 2, 3, 4, 5, 6, 7. De siffrorna är hela hemligheten.",
- "Tess stands on 3. She is called the third.": "Tess står på 3. Hon kallas tersen.",
- "Finn stands on 5. He is called the fifth. Three singers make a triad!": "Finn står på 5. Han kallas kvinten. Tre sångare blir en treklang!",
+ "This is Ruth. She is the root. The chord gets its first name from her. She stands on C, so it’s a C chord.": "Det här är Greta. Hon är grundtonen. Ackordet får sitt förnamn av henne. Hon står på C, så det är ett C-ackord.",
+ "Count up the scale from Ruth: 1, 2, 3, 4, 5, 6, 7. Those numbers are the whole secret.": "Räkna uppåt i skalan från Greta: 1, 2, 3, 4, 5, 6, 7. De siffrorna är hela hemligheten.",
+ "Thea stands on 3. She is called the third.": "Tess står på 3. Hon kallas tersen.",
+ "Finn stands on 5. He is called the fifth. Three singers make a triad!": "Kvintus står på 5. Han kallas kvinten. Tre sångare blir en treklang!",
  "Who stands on 3 (the third)?": "Vem står på 3 (tersen)?",
- "All smiles: this is C major. From Rut to Tess is 4 keys, counting black ones too.": "Alla ler: det här är C-dur. Från Rut till Tess är det 4 tangenter, även de svarta räknas.",
- "Now Tess moves one key down, to ♭3. The whole choir turns sad. This is C minor.": "Nu går Tess en tangent ner, till ♭3. Hela kören blir ledsen. Det här är C-moll.",
- "We write it Cm. The little m means: Tess stepped down.": "Vi skriver Cm. Det lilla m:et betyder: Tess klev ner.",
+ "All smiles: this is C major. From Ruth to Thea is 4 keys, counting black ones too.": "Alla ler: det här är C-dur. Från Greta till Tess är det 4 tangenter, även de svarta räknas.",
+ "Now Thea moves one key down, to ♭3. The whole choir turns sad. This is C minor.": "Nu går Tess en tangent ner, till ♭3. Hela kören blir ledsen. Det här är C-moll.",
+ "We write it Cm. The little m means: Thea stepped down.": "Vi skriver Cm. Det lilla m:et betyder: Tess klev ner.",
  "Who decides if a chord is happy or sad?": "Vem bestämmer om ett ackord är glatt eller ledset?",
- "It’s a sad day. Tess is already low.": "Det är en ledsen dag. Tess står redan lågt.",
- "Finn moves one key down too. Everyone is squeezed together! Diminished means “made smaller”: Cdim.": "Finn går också en tangent ner. Alla kläms ihop! Dim betyder förminskat: Cdim.",
- "Back to happy C major. Finn feels brave…": "Tillbaka till glada C-dur. Finn känner sig modig…",
+ "It’s a sad day. Thea is already low.": "Det är en ledsen dag. Tess står redan lågt.",
+ "Finn moves one key down too. Everyone is squeezed together! Diminished means “made smaller”: Cdim.": "Kvintus går också en tangent ner. Alla kläms ihop! Dim betyder förminskat: Cdim.",
+ "Back to happy C major. Finn feels brave…": "Tillbaka till glada C-dur. Kvintus känner sig modig…",
  "…and moves one key up! Now it’s stretched. Augmented means “made bigger”: Caug.": "…och går en tangent upp! Nu är det utsträckt. Aug betyder överstigande, alltså större: Caug.",
- "What does Finn do in a dim chord?": "Vad gör Finn i ett dim-ackord?",
+ "What does Finn do in a dim chord?": "Vad gör Kvintus i ett dim-ackord?",
  "He steps down": "Han kliver ner",
  "He steps up": "Han kliver upp",
  "He goes home": "Han går hem",
- "Happy C major again. But Tess is restless.": "Glada C-dur igen. Men Tess är rastlös.",
+ "Happy C major again. But Thea is restless.": "Glada C-dur igen. Men Tess är rastlös.",
  "She climbs to 4 and hangs there! Sus is short for suspended: hanging. Csus4.": "Hon klättrar till 4 och hänger där! Sus är kort för suspended: hängande. Csus4.",
  "You can hear that she wants to come down. Ahh, home on 3.": "Du hör att hon vill ner. Ahh, hemma på 3.",
- "She can hang on 2 as well: Csus2. No Tess on 3, so it’s neither happy nor sad.": "Hon kan hänga på 2 också: Csus2. Ingen Tess på 3, så det är varken glatt eller ledset.",
- "Where does Tess hang in sus4?": "Var hänger Tess i sus4?",
+ "She can hang on 2 as well: Csus2. No Thea on 3, so it’s neither happy nor sad.": "Hon kan hänga på 2 också: Csus2. Ingen Tess på 3, så det är varken glatt eller ledset.",
+ "Where does Thea hang in sus4?": "Var hänger Tess i sus4?",
  "On 2": "På 2",
  "On 3": "På 3",
  "On 4": "På 4",
- "Siv wants to sing too. She stands on 7, one key below Rut’s high note. Dreamy! That is Cmaj7.": "Siv vill också sjunga. Hon står på 7, en tangent under Ruts höga ton. Drömskt! Det är Cmaj7.",
- "Siv moves one key down, to ♭7. Now it’s bluesy. That is plain C7.": "Siv går en tangent ner, till ♭7. Nu blir det bluesigt. Det är vanliga C7.",
- "Easy to remember: 7 = low Siv. maj7 = high Siv.": "Lätt att minnas: 7 = låg Siv. maj7 = hög Siv.",
- "Sad Tess and low Siv together: Cm7. Smooth!": "Ledsen Tess och låg Siv ihop: Cm7. Mjukt!",
- "Siv is low. What is the chord called?": "Siv står lågt. Vad heter ackordet?",
- "The scale doesn’t stop at 7. On 8 it’s Rut again, one floor up. And 9? That is 2, upstairs!": "Skalan slutar inte på 7. På 8 är det Rut igen, en våning upp. Och 9? Det är 2, en våning upp!",
+ "Sven wants to sing too. He stands on 7, one key below Ruth’s high note. Dreamy! That is Cmaj7.": "Seppo vill också sjunga. Han står på 7, en tangent under Gretas höga ton. Drömskt! Det är Cmaj7.",
+ "Sven moves one key down, to ♭7. Now it’s bluesy. That is plain C7.": "Seppo går en tangent ner, till ♭7. Nu blir det bluesigt. Det är vanliga C7.",
+ "Easy to remember: 7 = low Sven. maj7 = high Sven.": "Lätt att minnas: 7 = låg Seppo. maj7 = hög Seppo.",
+ "Sad Thea and low Sven together: Cm7. Smooth!": "Ledsen Tess och låg Seppo ihop: Cm7. Mjukt!",
+ "Sven is low. What is the chord called?": "Seppo står lågt. Vad heter ackordet?",
+ "The scale doesn’t stop at 7. On 8 it’s Ruth again, one floor up. And 9? That is 2, upstairs!": "Skalan slutar inte på 7. På 8 är det Greta igen, en våning upp. Och 9? Det är 2, en våning upp!",
  "The trick: take away 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.": "Tricket: dra bort 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.",
- "Nina lives up on 9. In C9 the whole gang sings, low Siv too.": "Nina bor uppe på 9. I C9 sjunger hela gänget, låga Siv också.",
- "In Cadd9, Siv stays home. Add means: just add Nina.": "I Cadd9 stannar Siv hemma. Add betyder: lägg bara till Nina.",
+ "Nina lives up on 9. In C9 the whole gang sings, low Sven too.": "Nonna bor uppe på 9. I C9 sjunger hela gänget, låge Seppo också.",
+ "In Cadd9, Sven stays home. Add means: just add Nina.": "I Cadd9 stannar Seppo hemma. Add betyder: lägg bara till Nonna.",
  "11 is the same note as which number?": "11 är samma ton som vilken siffra?",
- "Every name is a recipe. Read it from left to right. C: Rut stands on C.": "Varje namn är ett recept. Läs från vänster till höger. C: Rut står på C.",
- "m: Tess steps down. Cm.": "m: Tess kliver ner. Cm.",
- "7: low Siv joins. Cm7.": "7: låga Siv kommer. Cm7.",
- "♭5: Finn steps down. Cm7♭5. Scary name, easy recipe!": "♭5: Finn kliver ner. Cm7♭5. Läskigt namn, lätt recept!",
- "One more: Cdim7. Everyone squeezes, and Siv moves one extra key down.": "En till: Cdim7. Alla kläms ihop, och Siv går en extra tangent ner.",
+ "Every name is a recipe. Read it from left to right. C: Ruth stands on C.": "Varje namn är ett recept. Läs från vänster till höger. C: Greta står på C.",
+ "m: Thea steps down. Cm.": "m: Tess kliver ner. Cm.",
+ "7: low Sven joins. Cm7.": "7: låge Seppo kommer. Cm7.",
+ "♭5: Finn steps down. Cm7♭5. Scary name, easy recipe!": "♭5: Kvintus kliver ner. Cm7♭5. Läskigt namn, lätt recept!",
+ "One more: Cdim7. Everyone squeezes, and Sven moves one extra key down.": "En till: Cdim7. Alla kläms ihop, och Seppo går en extra tangent ner.",
  "Fm7: who has stepped down?": "Fm7: vem har klivit ner?",
- "Tess and Siv": "Tess och Siv",
- "Only Finn": "Bara Finn",
- "Only Rut": "Bara Rut",
+ "Thea and Sven": "Tess och Seppo",
+ "Only Finn": "Bara Kvintus",
+ "Only Ruth": "Bara Greta",
  "Minor 2nd": "Liten sekund",
  "Major 2nd": "Stor sekund",
  "Minor 3rd": "Liten ters",
@@ -1022,26 +1027,28 @@ $('shop').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.
  const y=scrollY;shop();scrollTo(0,y)};
 
 /* ---------- choir school: a story told by the singers ---------- */
-const WHO=['Rut','Tess','Finn','Siv','Nina'],SEMI={'1':0,'♭3':3,'3':4,'2':2,'4':5,'♭5':6,'5':7,'♯5':8,'♭♭7':9,'♭7':10,'7':11,'9':14},EIGHT=[0,2,4,5,7,9,11];
+const WHO=['Ruth','Thea','Finn','Sven','Nina'],SEMI={'1':0,'♭3':3,'3':4,'2':2,'4':5,'♭5':6,'5':7,'♯5':8,'♭♭7':9,'♭7':10,'7':11,'9':14},EIGHT=[0,2,4,5,7,9,11];
 /* slide: [text, singers' places, how it sounds]; the last row of a chapter is its question */
 const TALE=[
-['Meet the choir',[['This is Rut. She is the root. The chord gets its first name from her. She stands on C, so it’s a C chord.','1'],['Count up the scale from Rut: 1, 2, 3, 4, 5, 6, 7. Those numbers are the whole secret.','1','count7'],['Tess stands on 3. She is called the third.','1 3'],['Finn stands on 5. He is called the fifth. Three singers make a triad!','1 3 5']],['Who stands on 3 (the third)?',['Rut','Tess','Finn'],1,'1 3 5','1 3 5']],
-['Happy or sad',[['All smiles: this is C major. From Rut to Tess is 4 keys, counting black ones too.','1 3 5'],['Now Tess moves one key down, to ♭3. The whole choir turns sad. This is C minor.','1 ♭3 5','move'],['We write it Cm. The little m means: Tess stepped down.','1 ♭3 5']],['Who decides if a chord is happy or sad?',['Rut','Tess','Finn'],1,'1 3 5','1 ♭3 5']],
-['Squeeze and stretch',[['It’s a sad day. Tess is already low.','1 ♭3 5'],['Finn moves one key down too. Everyone is squeezed together! Diminished means “made smaller”: Cdim.','1 ♭3 ♭5','move'],['Back to happy C major. Finn feels brave…','1 3 5'],['…and moves one key up! Now it’s stretched. Augmented means “made bigger”: Caug.','1 3 ♯5','move']],['What does Finn do in a dim chord?',['He steps up','He steps down','He goes home'],1,'1 ♭3 5','1 ♭3 ♭5']],
-['Hanging Tess',[['Happy C major again. But Tess is restless.','1 3 5'],['She climbs to 4 and hangs there! Sus is short for suspended: hanging. Csus4.','1 4 5','move'],['You can hear that she wants to come down. Ahh, home on 3.','1 3 5','move'],['She can hang on 2 as well: Csus2. No Tess on 3, so it’s neither happy nor sad.','1 2 5','move']],['Where does Tess hang in sus4?',['On 2','On 3','On 4'],2,'1 - 5','1 4 5']],
-['Siv joins',[['Siv wants to sing too. She stands on 7, one key below Rut’s high note. Dreamy! That is Cmaj7.','1 3 5 7'],['Siv moves one key down, to ♭7. Now it’s bluesy. That is plain C7.','1 3 5 ♭7','move'],['Easy to remember: 7 = low Siv. maj7 = high Siv.','1 3 5 ♭7','swap'],['Sad Tess and low Siv together: Cm7. Smooth!','1 ♭3 5 ♭7','move']],['Siv is low. What is the chord called?',['Cmaj7','C7','Csus4'],1,'1 3 5 ♭7','1 3 5 ♭7']],
-['Nina upstairs',[['The scale doesn’t stop at 7. On 8 it’s Rut again, one floor up. And 9? That is 2, upstairs!','1 - - - 9','count9'],['The trick: take away 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.','1 - - - 9','two'],['Nina lives up on 9. In C9 the whole gang sings, low Siv too.','1 3 5 ♭7 9'],['In Cadd9, Siv stays home. Add means: just add Nina.','1 3 5 - 9','move']],['11 is the same note as which number?',['2','4','6'],1,'1 3 5','1 4 5']],
-['Read any chord',[['Every name is a recipe. Read it from left to right. C: Rut stands on C.','1 3 5'],['m: Tess steps down. Cm.','1 ♭3 5','move'],['7: low Siv joins. Cm7.','1 ♭3 5 ♭7','move'],['♭5: Finn steps down. Cm7♭5. Scary name, easy recipe!','1 ♭3 ♭5 ♭7','move'],['One more: Cdim7. Everyone squeezes, and Siv moves one extra key down.','1 ♭3 ♭5 ♭♭7','move']],['Fm7: who has stepped down?',['Only Finn','Only Rut','Tess and Siv'],2,'1 3 5 7','1 ♭3 5 ♭7']]];
+['Meet the choir',[['This is Ruth. She is the root. The chord gets its first name from her. She stands on C, so it’s a C chord.','1'],['Count up the scale from Ruth: 1, 2, 3, 4, 5, 6, 7. Those numbers are the whole secret.','1','count7'],['Thea stands on 3. She is called the third.','1 3'],['Finn stands on 5. He is called the fifth. Three singers make a triad!','1 3 5']],['Who stands on 3 (the third)?',['Ruth','Thea','Finn'],1,'1 3 5','1 3 5']],
+['Happy or sad',[['All smiles: this is C major. From Ruth to Thea is 4 keys, counting black ones too.','1 3 5'],['Now Thea moves one key down, to ♭3. The whole choir turns sad. This is C minor.','1 ♭3 5','move'],['We write it Cm. The little m means: Thea stepped down.','1 ♭3 5']],['Who decides if a chord is happy or sad?',['Ruth','Thea','Finn'],1,'1 3 5','1 ♭3 5']],
+['Squeeze and stretch',[['It’s a sad day. Thea is already low.','1 ♭3 5'],['Finn moves one key down too. Everyone is squeezed together! Diminished means “made smaller”: Cdim.','1 ♭3 ♭5','move'],['Back to happy C major. Finn feels brave…','1 3 5'],['…and moves one key up! Now it’s stretched. Augmented means “made bigger”: Caug.','1 3 ♯5','move']],['What does Finn do in a dim chord?',['He steps up','He steps down','He goes home'],1,'1 ♭3 5','1 ♭3 ♭5']],
+['Hanging Thea',[['Happy C major again. But Thea is restless.','1 3 5'],['She climbs to 4 and hangs there! Sus is short for suspended: hanging. Csus4.','1 4 5','move'],['You can hear that she wants to come down. Ahh, home on 3.','1 3 5','move'],['She can hang on 2 as well: Csus2. No Thea on 3, so it’s neither happy nor sad.','1 2 5','move']],['Where does Thea hang in sus4?',['On 2','On 3','On 4'],2,'1 - 5','1 4 5']],
+['Sven joins',[['Sven wants to sing too. He stands on 7, one key below Ruth’s high note. Dreamy! That is Cmaj7.','1 3 5 7'],['Sven moves one key down, to ♭7. Now it’s bluesy. That is plain C7.','1 3 5 ♭7','move'],['Easy to remember: 7 = low Sven. maj7 = high Sven.','1 3 5 ♭7','swap'],['Sad Thea and low Sven together: Cm7. Smooth!','1 ♭3 5 ♭7','move']],['Sven is low. What is the chord called?',['Cmaj7','C7','Csus4'],1,'1 3 5 ♭7','1 3 5 ♭7']],
+['Nina upstairs',[['The scale doesn’t stop at 7. On 8 it’s Ruth again, one floor up. And 9? That is 2, upstairs!','1 - - - 9','count9'],['The trick: take away 7. 9 − 7 = 2. 11 − 7 = 4. 13 − 7 = 6.','1 - - - 9','two'],['Nina lives up on 9. In C9 the whole gang sings, low Sven too.','1 3 5 ♭7 9'],['In Cadd9, Sven stays home. Add means: just add Nina.','1 3 5 - 9','move']],['11 is the same note as which number?',['2','4','6'],1,'1 3 5','1 4 5']],
+['Read any chord',[['Every name is a recipe. Read it from left to right. C: Ruth stands on C.','1 3 5'],['m: Thea steps down. Cm.','1 ♭3 5','move'],['7: low Sven joins. Cm7.','1 ♭3 5 ♭7','move'],['♭5: Finn steps down. Cm7♭5. Scary name, easy recipe!','1 ♭3 ♭5 ♭7','move'],['One more: Cdim7. Everyone squeezes, and Sven moves one extra key down.','1 ♭3 ♭5 ♭♭7','move']],['Fm7: who has stepped down?',['Only Finn','Only Ruth','Thea and Sven'],2,'1 3 5 7','1 ♭3 5 ♭7']]];
 let sl=null;
 const place=x=>x.split(' ').map(k=>k==='-'?null:60+SEMI[k]);
+/* name signs; a sign moves up when the next singer stands close */
+function signs(at){let up=false;choir.el.querySelectorAll('.cr').forEach((c,i)=>{if(!WHO[i])return;up=!up&&i>0&&at[i]!=null&&at[i-1]!=null&&at[i]-at[i-1]<4;c.querySelector('.b').insertAdjacentHTML('beforeend',`<text class="nm" y="${-37-(SHOES[st.shoes]?.[3]||0)-(up?10:0)}">${WHO[i]}</text>`)})}
 function sit(now,from,anon){const hi={};if(now)now.split(' ').forEach(k=>{if(k!=='-')hi[60+SEMI[k]]=k});drawChoir($('scst'),60,hi);
- if(!anon)choir.el.querySelectorAll('.cr').forEach((c,i)=>{if(WHO[i])c.querySelector('.b').insertAdjacentHTML('beforeend',`<text class="nm" y="${-37-(SHOES[st.shoes]?.[3]||0)}">${WHO[i]}</text>`)});
+ if(!anon)signs(place(now));
  zoom();choir.reveal=true;choir.fixed=place(now);if(from){seat(place(from));void choir.el.offsetWidth}seat(choir.fixed)}
-const zoom=()=>choir.el.querySelector('svg').setAttribute('viewBox','0 66 218 146');
+const zoom=()=>choir.el.querySelector('svg').setAttribute('viewBox','0 58 226 154');
 const both=(n,t=0,d=1.4)=>({t,d,n:n.filter(x=>x!=null)});
 function tell(){const[,slides]=TALE[sl.c],[,pos,how]=slides[sl.i],now=place(pos),prev=sl.i?slides[sl.i-1][1]:null,seq=n=>n.filter(x=>x!=null).map((x,i)=>({t:i*.45,d:.45,n:[x]}));
  if(how==='move'||how==='swap'){const was=how==='swap'?'1 3 5 7':prev;sit(was);play([both(place(was),0,1),both(now,1.35,1.8)]);timers.push(setTimeout(()=>{sit(pos,was);light(now.filter(x=>x!=null));sing(now.filter(x=>x!=null))},1400));return}
- sit(pos);if(how?.startsWith('count')){const k=how==='count9'?[...EIGHT,12,14]:EIGHT;const hi={};k.forEach((v,i)=>hi[60+v]=String(i+1));drawChoir($('scst'),60,hi);zoom();choir.reveal=true;choir.fixed=now;choir.el.querySelectorAll('.cr').forEach((c,i)=>{if(WHO[i])c.querySelector('.b').insertAdjacentHTML('beforeend',`<text class="nm" y="${-37-(SHOES[st.shoes]?.[3]||0)}">${WHO[i]}</text>`)});seat(now);play(k.map((v,i)=>({t:i*.42,d:.45,n:[60+v]})))}
+ sit(pos);if(how?.startsWith('count')){const k=how==='count9'?[...EIGHT,12,14]:EIGHT;const hi={};k.forEach((v,i)=>hi[60+v]=String(i+1));drawChoir($('scst'),60,hi);zoom();choir.reveal=true;choir.fixed=now;signs(now);seat(now);play(k.map((v,i)=>({t:i*.42,d:.45,n:[60+v]})))}
  else if(how==='two')play([{t:0,d:.8,n:[62]},{t:.9,d:1.3,n:[74]}]);
  else{const a=seq(now);play(a.length>1?[...a,both(now,a.length*.45)]:[{...a[0],d:1.3}])}}
 function school(c){sl={c,i:0,q:false,done:false};show('school');lesson()}
